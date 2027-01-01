@@ -12,7 +12,8 @@ const open = async (page, dir = 'ltr') => {
     box,
     way: name => page.getByRole('button', { name, exact: true }).click(),
     typed: () => page.locator('ol .piece bdi').allInnerTexts(),
-    screen: () => page.locator('[data-order=screen] b').allInnerTexts().then(all => all.join(' ')),
+    // By where they really are, from the left. The window has to be wide enough for one line.
+    screen: () => page.locator('[data-order=screen] b').evaluateAll(all => all.map(el => [el.getBoundingClientRect().left, el.textContent]).sort((a, b) => a[0] - b[0]).map(b => b[1]).join(' ')),
     verdict: page.locator('.verdict'),
   }
 }
@@ -22,18 +23,18 @@ for (const dir of dirs) {
     const play = await open(page, dir)
     const cases = [
       // text, box, pieces in typed order, and their numbers from the left of the screen
-      ['דנה כהן 4821 joined', 'Left to right', ['דנה כהן', '4821', 'joined'], '2 1 3', 'whichever side'],
-      ['קפה תמר - 3 reviews', 'Left to right', ['קפה תמר -', '3', 'reviews'], '2 1 3', 'whichever side'],
-      ['מה שלומך?', 'Left to right', ['מה שלומך', '?'], '1 2', 'from the left'],
-      ['מה שלומך?', 'Right to left', ['מה שלומך?'], '1', 'nothing can change places'],
-      ['מה שלומך?', 'Auto', ['מה שלומך?'], '1', 'nothing can change places'],
-      ['Hello!', 'Right to left', ['Hello', '!'], '2 1', 'from the right'],
-      ['5 - 3 = 2', 'Right to left', ['5', '-', '3', '=', '2'], '5 4 3 2 1', 'from the right'],
-      ['+1 (555) 010-0199', 'Right to left', ['+1', '(', '555', ')', '010-0199'], '5 4 3 2 1', 'from the right'],
-      ['User 123 דנה sent 5 files!', 'Right to left', ['User 123', 'דנה', 'sent 5 files', '!'], '4 3 2 1', 'from the right'],
-      ['סגור 06:00-23:00', 'Right to left', ['סגור', '06:00-23:00'], '2 1', 'from the right'],
-      ['plain', 'Left to right', ['plain'], '1', 'nothing can change places'],
-      ['', 'Left to right', [], '', 'nothing can change places'],
+      ['דנה כהן 4821 joined', 'ltr', ['דנה כהן', '4821', 'joined'], '2 1 3', 'whichever side'],
+      ['קפה תמר - 3 reviews', 'ltr', ['קפה תמר -', '3', 'reviews'], '2 1 3', 'whichever side'],
+      ['מה שלומך?', 'ltr', ['מה שלומך', '?'], '1 2', 'Backwards. Hebrew and Arabic are read from the right, so the first thing people see is number 2.'],
+      ['מה שלומך?', 'rtl', ['מה שלומך?'], '1', 'nothing can change places'],
+      ['מה שלומך?', 'auto', ['מה שלומך?'], '1', 'nothing can change places'],
+      ['Hello!', 'rtl', ['Hello', '!'], '2 1', 'Backwards. English is read from the left, so the first thing people see is number 2.'],
+      ['5 - 3 = 2', 'rtl', ['5', '-', '3', '=', '2'], '5 4 3 2 1', 'from the right'],
+      ['+1 (555) 010-0199', 'rtl', ['+1', '(', '555', ')', '010-0199'], '5 4 3 2 1', 'from the right'],
+      ['User 123 דנה sent 5 files!', 'rtl', ['User 123', 'דנה', 'sent 5 files', '!'], '4 3 2 1', 'from the right'],
+      ['סגור 06:00-23:00', 'rtl', ['סגור', '06:00-23:00'], '2 1', 'In order. It\'s read from the right'],
+      ['plain', 'ltr', ['plain'], '1', 'nothing can change places'],
+      ['', 'ltr', [], '', 'nothing can change places'],
     ]
     for (const [text, way, typed, screen, says] of cases) {
       await play.box.fill(text)
@@ -44,16 +45,36 @@ for (const dir of dirs) {
     }
   })
 
-  test(`${dir}: the pieces sit where their numbers say`, async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 })
+  test(`${dir}: both rows are on the same side as the text in the box`, async ({ page }) => {
     const play = await open(page, dir)
-    const left = () => page.locator('[data-order=screen] .piece').evaluateAll(all => all.map(el => el.getBoundingClientRect().left))
-    const before = await left()
-    expect(before).toEqual([...before].sort((a, b) => a - b))
-    // The list of what was typed starts from the side that the page starts from.
-    const typed = await page.locator('ol .piece').evaluateAll(all => all.map(el => el.getBoundingClientRect().left))
-    expect(typed).toEqual([...typed].sort((a, b) => dir === 'rtl' ? b - a : a - b))
-    expect(await play.screen()).toBe('2 1 3')
+    const sides = () => page.evaluate(() => {
+      const box = document.querySelector('.orders').getBoundingClientRect()
+      return ['[data-order=screen] .piece', 'ol .piece'].map((s) => {
+        const all = [...document.querySelectorAll(s)].map(el => el.getBoundingClientRect())
+        return Math.min(...all.map(r => r.left)) - box.left < box.right - Math.max(...all.map(r => r.right)) ? 'left' : 'right'
+      })
+    })
+    const typedFromLeft = () => page.locator('ol .piece').evaluateAll(all => all.map(el => el.getBoundingClientRect().left)).then(x => x.every((n, i) => !i || n > x[i - 1]))
+    expect(await sides()).toEqual(['left', 'left'])
+    expect(await typedFromLeft()).toBe(true)
+    await play.way('rtl')
+    await expect.poll(sides).toEqual(['right', 'right'])
+    expect(await typedFromLeft()).toBe(true)
+    await play.way('auto')
+    await expect.poll(sides, 'the text starts with Hebrew').toEqual(['right', 'right'])
+    await play.box.fill('joined 4821 דנה')
+    await expect.poll(sides, 'the text starts with English').toEqual(['left', 'left'])
+  })
+
+  test(`${dir}: what's on the screen looks like the box`, async ({ page }) => {
+    await open(page, dir)
+    const [box, piece] = await page.evaluate(() => ['.play input', '[data-order=screen] bdo'].map((s) => {
+      const { fontSize, fontFamily, fontWeight } = getComputedStyle(document.querySelector(s))
+      return { fontSize, fontFamily, fontWeight }
+    }))
+    expect(piece).toEqual(box)
+    const gap = await page.evaluate(() => document.querySelector('.orders').getBoundingClientRect().top - document.querySelector('.play input').getBoundingClientRect().bottom)
+    expect(gap).toBe(0)
   })
 }
 
@@ -79,9 +100,9 @@ test('screen readers hear the result once, after the typing stops', async ({ pag
   })
   await play.box.fill('')
   await play.box.pressSequentially('Hi there!', { delay: 30 })
-  await play.way('Right to left')
+  await play.way('rtl')
   await page.waitForTimeout(1400)
-  expect(await page.evaluate(() => window.heard)).toEqual([expect.stringContaining('In order, if you read from the right.')])
+  expect(await page.evaluate(() => window.heard)).toEqual([expect.stringContaining('Backwards.')])
 })
 
 test('hidden characters are counted and named, and stay in their box', async ({ page }) => {
@@ -114,8 +135,8 @@ test('typed text is only text: nothing runs, is sent, or is saved', async ({ pag
     'javascript:window.ran=1',
   ]) {
     await play.box.fill(bad)
-    await play.way('Right to left')
-    await play.way('Left to right')
+    await play.way('rtl')
+    await play.way('ltr')
     await page.keyboard.press('Enter')
     await play.box.press('Enter')
   }
@@ -169,7 +190,7 @@ test('pieces don\'t slide when the system asks for less motion', async ({ browse
       window.slid = 0
       document.addEventListener('transitionrun', e => { if (e.target.matches('[data-order] .piece')) window.slid++ })
     })
-    await play.way('Right to left')
+    await play.way('rtl')
     await page.waitForTimeout(400)
     expect(await page.evaluate(() => window.slid) > 0, reducedMotion).toBe(moves)
     await context.close()
