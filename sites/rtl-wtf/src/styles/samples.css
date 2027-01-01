@@ -22,6 +22,12 @@
 .fix > pre { margin-block: 6px 14px; }
 .code-name { color: var(--ink); font-weight: 700; font-size: 1.125rem; }
 
+.photos { display: grid; gap: 28px; }
+.photos figure { margin: 0; }
+.photos img { inline-size: auto; max-block-size: 34rem; }
+.photos figcaption { margin-block-start: 10px; font-size: 1.125rem; line-height: 1.5; }
+.photos figcaption span { color: var(--mute); }
+
 /* Calendars and charts */
 .sample table { table-layout: fixed; line-height: 1.3; }
 .prose .sample :is(th, td) { padding: 6px 0; border: 1px solid #767676; color: #111; text-align: center; }

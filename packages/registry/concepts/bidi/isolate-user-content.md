@@ -10,29 +10,41 @@ affects:
     impact: Their name pulls in the punctuation and numbers next to it, so the line with their name is the one that looks broken.
   - who: Everyone else reading that page
     impact: The numbers can end up next to the wrong thing, and nothing says so.
-summary: When you put a name, a title or any text you didn't write into a sentence, wrap it in <bdi>. Otherwise its direction leaks out, and moves the punctuation and numbers around it.
+summary: Wrap text you didn't write in <bdi> when it goes inside your own sentence. That means anything people type, such as usernames, titles and comments. Otherwise its direction leaks out, and moves the numbers and punctuation around it.
 questions:
   - Why is the username in my notification scrambled?
   - Why did the number jump to the other side of the name?
   - Should I use bdi or dir="auto"?
 samples:
-  - caption: Just dropped in
+  - caption: A place name, dropped into the sentence. The "3" jumps to the other side
     works: false
     dir: ltr
     lang: en
     html: <p>Blue Door - 3 reviews</p><p><span lang="he">קפה תמר</span> - 3 reviews</p>
-  - caption: In a <bdi>
+  - caption: The name in a <bdi>
     works: true
     dir: ltr
     lang: en
     html: <p><bdi>Blue Door</bdi> - 3 reviews</p><p><bdi lang="he">קפה תמר</bdi> - 3 reviews</p>
-explorable: isolation
+  - caption: A username that starts with a number. In Hebrew the start is on the right, but the number is on the left
+    works: false
+    dir: ltr
+    lang: en
+    html: <p>User <b lang="he">123 דנה</b> sent you a message</p>
+  - caption: The username in a <bdi>
+    works: true
+    dir: ltr
+    lang: en
+    html: <p>User <b><bdi lang="he">123 דנה</bdi></b> sent you a message</p>
 detection:
   level: partial
   human_questions:
     - Where do you show names, titles or messages inside a sentence?
-    - Have you tried it with a Hebrew or Arabic name?
+    - Have you tried it with a Hebrew or Arabic name? Try one that starts with a number, and one that ends with an exclamation mark.
 fixes:
+  - context: html
+    before: <p>User {{ username }} sent you a message</p>
+    after: <p>User <bdi>{{ username }}</bdi> sent you a message</p>
   - context: html
     before: <p>{{ name }} - {{ count }} reviews</p>
     after: <p><bdi>{{ name }}</bdi> - {{ count }} reviews</p>
@@ -47,6 +59,8 @@ sources:
   - { title: "W3C: Inline markup and bidirectional text", url: "https://www.w3.org/International/articles/inline-bidi-markup/" }
 related: [bidi.neutral-characters, bidi.dir-auto-on-inputs, bidi.control-characters]
 ---
+
+Most sites have sentences with a gap in them: "User ___ sent you a message". You write the sentence, and somebody else's text fills the gap. You can't know which language it will be in.
 
 Nothing is wrong with the name, or with your sentence. The trouble is what sits between them. Spaces, dashes and numbers have no strong direction of their own, so they take it from their neighbors. Put a Hebrew name next to them, and they join the Hebrew.
 

@@ -35,6 +35,8 @@ export const concept = z.strictObject({
     lang: z.enum(['en', 'he', 'ar', 'fa', 'ur']),
     html: text,
   })).default([]),
+  /** Real-life pictures, from sites/rtl-wtf/public/. */
+  photos: z.array(z.strictObject({ src: z.string().startsWith('/concepts/'), alt: text, caption: text, credit: text })).default([]),
   /** A demo component that the site already has. */
   explorable: text.optional(),
 
