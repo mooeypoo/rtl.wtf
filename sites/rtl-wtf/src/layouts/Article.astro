@@ -9,13 +9,15 @@ interface Props {
   headings?: MarkdownHeading[]
   date?: string
   tags?: string[]
+  /** A page whose visits are never counted. */
+  uncounted?: boolean
   /** The list this page belongs to. */
   back?: { href: string, text: string }
 }
-const { title, description, headings = [], date, tags = [], back } = Astro.props
+const { title, description, headings = [], date, tags = [], back, uncounted } = Astro.props
 const sections = headings.filter(h => h.depth === 2)
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} uncounted={uncounted}>
   <header class="title blue fill">
     <h1>{title}</h1>
     {date && <p>{date}</p>}

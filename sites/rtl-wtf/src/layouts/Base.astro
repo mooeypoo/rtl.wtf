@@ -16,8 +16,10 @@ interface Props {
   home?: boolean
   /** A page with no address of its own, like the 404. */
   unlisted?: boolean
+  /** A page whose visits are never counted. */
+  uncounted?: boolean
 }
-const { title, description = siteDescription, home = false, unlisted = false } = Astro.props
+const { title, description = siteDescription, home = false, unlisted = false, uncounted = false } = Astro.props
 
 const path = unlisted ? '/' : Astro.url.pathname
 const fullTitle = title ? `${title} | ${siteName}` : `${siteName}: feel why right-to-left breaks`
@@ -57,6 +59,7 @@ const menu = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    {__COUNT_VISITS__ && !unlisted && !uncounted && <meta name="count-visits" content={path} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to the content</a>
@@ -73,9 +76,12 @@ const menu = [
       <slot />
     </main>
     <Footer>
-      <p><a href="/explained/">Resources</a> · <a href="/explained/rtlhistory.html">History of RTL</a> · <a href="https://moriel.tech/talks">Talks</a> · <a href="/contact/">Contact</a> · <a href="https://github.com/mooeypoo/rtl.wtf">Source code</a> · Text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+      <p><a href="/explained/">Resources</a> · <a href="/explained/rtlhistory.html">History of RTL</a> · <a href="https://moriel.tech/talks">Talks</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="https://github.com/mooeypoo/rtl.wtf">Source code</a> · Text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
     </Footer>
     <FlipBar href={twinUrl + path} text={isRtl ? 'This breaks my brain. Flip it!' : 'I\'m brave. Show me RTL!'} />
+    <script>
+      import '../counting/start'
+    </script>
   </body>
 </html>
 

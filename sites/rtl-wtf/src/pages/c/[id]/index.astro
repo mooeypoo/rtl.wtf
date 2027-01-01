@@ -70,7 +70,7 @@ const name = Object.fromEntries(sections)
     </div>
   )}
   {explorable && (
-    <div class="try dark">
+    <div class="try dark" data-demo={explorable}>
       {explorable === 'isolation' && <Isolation client:visible={{ rootMargin: '600px' }} />}
       {explorable === 'text-box' && <TextBox client:visible={{ rootMargin: '600px' }} />}
       {explorable === 'mirror-or-not' && <MirrorOrNot client:visible={{ rootMargin: '600px' }} />}

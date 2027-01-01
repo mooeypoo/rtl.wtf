@@ -1,0 +1,32 @@
+---
+import Article from '../../layouts/Article.astro'
+
+// What this page says about statistics has to match what the build really does.
+const counting = __COUNT_VISITS__
+---
+<Article title="What this site knows about you" description="What rtl.wtf and ltr.wtf do with information about visitors." uncounted>
+  <p>Very little. There are no accounts, no ads and no cookies.</p>
+  <p>I'm Moriel Schottlender, and I run rtl.wtf and ltr.wtf. If you have a question, or want something deleted, <a href="https://moriel.tech/contact">write to me</a>.</p>
+
+  <h2 id="typing">What you type in the demos</h2>
+  <p>It stays in your browser. When you flip a playground page, your text goes along to the other site, after the <code>#</code> in the address. Browsers don't send that part to any server, and the page you land on removes it from the address.</p>
+  <p>The sign-up form and the AI chat are pretend. They don't send anything.</p>
+
+  <h2 id="statistics">Visitor statistics</h2>
+  {counting
+    ? <>
+      <p>I use <a href="https://plausible.io">Plausible</a> to count visits to both sites together. It works without cookies. It shows me which pages were opened and for how long, how far down people scrolled, whether they came from a well-known site like a search engine, and the approximate location, browser and type of device.</p>
+      <p>I also count a few things that people do: flipping the page, using a demo for the first time on a page, opening an explanation, and seeing or following a link to my other sites. I only count that a demo was used, and which one. I don't send what you type or choose in it. This page isn't counted.</p>
+      <p>To tell visitors apart within one day, Plausible processes IP addresses and browser information. It says that it doesn't store raw IP addresses. See <a href="https://plausible.io/data-policy">Plausible's data policy</a>.</p>
+    </>
+    : <p>I don't count visits right now.</p>}
+
+  <h2 id="browser">What stays in your browser</h2>
+  <p>If you stop or play the animations, your browser remembers that choice. It doesn't say who you are, and it isn't sent to me. To remove it, clear this site's data in your browser.</p>
+
+  <h2 id="others">Who else is involved</h2>
+  <p>Netlify hosts both sites. To send you a page, it handles your IP address and browser information, and it keeps logs. See <a href="https://www.netlify.com/privacy/">Netlify's privacy policy</a>.</p>
+
+  <h2 id="choices">Your choices</h2>
+  <p>Depending on where you live, you may have a right to see, correct or delete information about you, to object to how it's used, or to complain to a privacy regulator. To ask me about any of it, <a href="https://moriel.tech/contact">write to me</a>.</p>
+</Article>
