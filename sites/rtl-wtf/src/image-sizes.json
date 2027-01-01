@@ -10,47 +10,56 @@
   "/gifs/bill_ted_whoa.gif": {
     "width": 300,
     "height": 150,
-    "light": "/gifs/bill_ted_whoa.webp"
+    "light": "/gifs/bill_ted_whoa.webp",
+    "moving": "/gifs/bill_ted_whoa-moving.webp"
   },
   "/gifs/crying_facepalm_house_of_cards1.gif": {
     "width": 250,
     "height": 250,
-    "light": "/gifs/crying_facepalm_house_of_cards1.webp"
+    "light": "/gifs/crying_facepalm_house_of_cards1.webp",
+    "moving": "/gifs/crying_facepalm_house_of_cards1-moving.webp"
   },
   "/gifs/i_dont_even_ndt-1.gif": {
     "width": 380,
     "height": 286,
-    "light": "/gifs/i_dont_even_ndt-1.webp"
+    "light": "/gifs/i_dont_even_ndt-1.webp",
+    "moving": "/gifs/i_dont_even_ndt-1-moving.webp"
   },
   "/gifs/intriguing_spock.gif": {
     "width": 150,
     "height": 172,
-    "light": "/gifs/intriguing_spock.webp"
+    "light": "/gifs/intriguing_spock.webp",
+    "moving": "/gifs/intriguing_spock-moving.webp"
   },
   "/gifs/mind_blown_nph.gif": {
     "width": 250,
     "height": 138,
-    "light": "/gifs/mind_blown_nph.webp"
+    "light": "/gifs/mind_blown_nph.webp",
+    "moving": "/gifs/mind_blown_nph-moving.webp"
   },
   "/gifs/nevermind_nathan_fillion.gif": {
     "width": 350,
     "height": 197,
-    "light": "/gifs/nevermind_nathan_fillion.webp"
+    "light": "/gifs/nevermind_nathan_fillion.webp",
+    "moving": "/gifs/nevermind_nathan_fillion-moving.webp"
   },
   "/gifs/pmb.gif": {
     "width": 500,
     "height": 500,
-    "light": "/gifs/pmb.webp"
+    "light": "/gifs/pmb.webp",
+    "moving": "/gifs/pmb-moving.webp"
   },
   "/gifs/sam_dean_whoa.gif": {
     "width": 200,
     "height": 148,
-    "light": "/gifs/sam_dean_whoa.webp"
+    "light": "/gifs/sam_dean_whoa.webp",
+    "moving": "/gifs/sam_dean_whoa-moving.webp"
   },
   "/gifs/wtf_eddie_murphy.gif": {
     "width": 108,
     "height": 163,
-    "light": "/gifs/wtf_eddie_murphy.webp"
+    "light": "/gifs/wtf_eddie_murphy.webp",
+    "moving": "/gifs/wtf_eddie_murphy-moving.webp"
   },
   "/inthewild/children-1-to-41.jpg": {
     "width": 1536,

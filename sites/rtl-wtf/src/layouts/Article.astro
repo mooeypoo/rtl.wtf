@@ -74,7 +74,10 @@ const sections = headings.filter(h => h.depth === 2)
   .prose :is(th, td):first-child { padding-inline-start: 0; }
   .prose button { min-block-size: 48px; padding-inline: 18px; border: 2px solid var(--line-strong); border-radius: 8px; background: none; color: var(--ink); font-weight: 700; cursor: pointer; }
   .prose button[aria-pressed="true"] { background: var(--ink); color: var(--on-fill); }
-  .gif { display: grid; gap: 10px; justify-items: start; }
+  .gif { display: flex; gap: 10px; align-items: end; }
+  .gif button { flex: none; inline-size: 44px; min-block-size: 44px; padding: 8px; border-radius: 50%; }
+  .gif svg { display: block; fill: currentcolor; }
+  .gif [data-playing="true"] .play, .gif [data-playing="false"] .stop { display: none; }
   .video :is(img, iframe) { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; border: 0; background: var(--deep); object-fit: contain; }
   .video figcaption { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-block-start: 12px; font-size: 1.125rem; }
 

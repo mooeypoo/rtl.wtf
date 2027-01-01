@@ -1,4 +1,7 @@
 // What may differ between Chrome, Firefox and Safari: where text lands, and the demos.
+import { readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
 import { expect, test } from '@playwright/test'
 import { dirs, origins, wake } from './pages.js'
 
@@ -99,15 +102,55 @@ test('YouTube loads only after pressing play', async ({ page }) => {
   await expect.poll(() => outside[0]).toContain('youtube-nocookie.com/embed/17R_P_oRYnM?autoplay=1&start=2159')
 })
 
-test('GIFs stay still until played, and stop again', async ({ page }) => {
+const gifsOn = async (page) => {
+  const first = page.locator('.gif').first(), last = page.locator('.gif').last()
+  return { first, last, moving: /-moving\.webp$/, still: /(?<!-moving)\.webp$/, src: gif => gif.locator('img') }
+}
+
+test('GIFs play by themselves, and one button stops them all, for good', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'no-preference' })
+  const page = await context.newPage()
   await page.goto(`${origins.ltr}/explained/bidiintro.html`)
-  const gif = page.locator('.gif').first(), button = gif.getByRole('button', { name: 'Play the GIF' })
-  await expect(gif.locator('img')).toHaveAttribute('src', /\.webp$/)
-  await button.click()
-  await expect(gif.locator('img')).toHaveAttribute('src', /\.gif$/)
-  await expect(button).toHaveAttribute('aria-pressed', 'true')
-  await button.click()
-  await expect(gif.locator('img')).toHaveAttribute('src', /\.webp$/)
+  const { first, last, moving, still, src } = await gifsOn(page)
+  await expect(src(last), 'far away, so not loaded').toHaveAttribute('src', still)
+  await first.scrollIntoViewIfNeeded()
+  await expect(src(first)).toHaveAttribute('src', moving)
+  await first.getByRole('button', { name: 'Stop animations' }).click()
+  await expect(src(first)).toHaveAttribute('src', still)
+  await last.scrollIntoViewIfNeeded()
+  await expect(last.getByRole('button', { name: 'Play animations' })).toBeVisible()
+  await expect(src(last)).toHaveAttribute('src', still)
+
+  await page.goto(`${origins.ltr}/talks/2016-11-02-linux-conf-au.html`)
+  await page.locator('.gif').scrollIntoViewIfNeeded()
+  await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible()
+  await expect(src(page.locator('.gif'))).toHaveAttribute('src', still)
+  await context.close()
+})
+
+test('every GIF has a still that shows something', async () => {
+  const folder = new URL('../sites/rtl-wtf/public/gifs/', import.meta.url)
+  for (const name of readdirSync(folder).filter(n => n.endsWith('.gif'))) {
+    const { channels } = await sharp(fileURLToPath(new URL(name.replace('.gif', '.webp'), folder))).stats()
+    expect(channels[3]?.mean ?? 255, name).toBeGreaterThan(250)
+  }
+})
+
+test('GIFs stay still when the system asks for less motion, until played', async ({ page }) => {
+  await page.goto(`${origins.ltr}/explained/bidiintro.html`)
+  const { first, moving, still, src } = await gifsOn(page)
+  await first.scrollIntoViewIfNeeded()
+  await expect(first.getByRole('button', { name: 'Play animations' })).toBeVisible()
+  await expect(src(first)).toHaveAttribute('src', still)
+  await first.getByRole('button').click()
+  await expect(src(first)).toHaveAttribute('src', moving)
+  // Changing the system setting replaces the button's choice.
+  const stored = () => page.evaluate(() => localStorage.getItem('animations'))
+  expect(await stored()).toBe('play')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(stored).toBe(null)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(src(first)).toHaveAttribute('src', still)
 })
 
 test('the isolation tool wraps and isolates each field', async ({ page }) => {
