@@ -1,12 +1,12 @@
 # M4: The playground
 
-**Status:** building, plan approved by Moriel. Mixed text, Isolation and Signing up are ready to try. Started 2027-01-01.
+**Status:** live since 2027-01-01 with Mixed text, Isolation and Signing up. Signs is next, and then the links from other pages.
 
 **Goal:** one place to play with mixed-direction text, one topic at a time, with ready-made Hebrew for people who can't type any.
 
 **Out of scope:** the icon, chat and invisible-character demos (M5), examples in Arabic or Farsi until [someone can review them](../open-questions.md), saving or sharing what someone typed.
 
-Work merges into the `m4` branch. Merging `m4` into `main` publishes it.
+The first three tabs went through an `m4` branch. Since the playground is live, each change is now its own pull request into `main`, and merging it publishes it.
 
 ## What changed after Moriel's first look
 
@@ -24,11 +24,12 @@ They look like tabs, and each one is a page with its own address. So they can be
 |---|---|---|---|
 | **Mixed text** | `/play/` | Type, and compare the order they typed with the order on the screen | Punctuation and numbers |
 | **Isolation** | `/play/isolation/` | Put several pieces in one sentence, and isolate each one | Isolate names and other user text |
-| **Text boxes** | `/play/text-boxes/` | Mostly covered by Signing up now. What's left is a comment that someone writes in two languages. Moriel decides if it still needs a tab | Let text boxes follow the person typing |
 | **Signing up** | `/play/sign-up/` | Fill in a name, an email address, a phone number and a website, and choose the direction of the boxes | Let text boxes follow the person typing |
-| **Signs and numbers** | `/play/signs/` | Read a Hebrew shop sign, say when it's closed, then change the dash and the spaces | Punctuation and numbers |
+| **Signs** | `/play/signs/` | Read a Hebrew shop sign, say when it's closed, then change the dash and the spaces | Punctuation and numbers |
 
-**Every demo belongs here** (Moriel, 2027-01-01), so the playground feels like one section. The home page has three that aren't tabs yet. The text box becomes part of Text boxes. "Mirror it, or not?" and the AI chat get their own tabs in M5. The home page keeps its small versions, and links to the tabs.
+There was going to be a Text boxes tab. Signing up covers it, so it's dropped (Moriel, 2027-01-01).
+
+**Every demo belongs here** (Moriel, 2027-01-01), so the playground feels like one section. The home page has three that aren't tabs yet. Signing up covers the text box. "Mirror it, or not?" and the AI chat get their own tabs in M5. The home page keeps its small versions, and links to the tabs.
 
 ### Mixed text
 
@@ -66,6 +67,21 @@ There's no "mangled" or "not mangled" here (Moriel, 2027-01-01). A finished emai
 
 It's pretend, and says so. It never asks for a password, and nothing is sent.
 
+### Signs
+
+1. A Hebrew sign says `סגור 23:00-06:00`, and people say when the shop is closed.
+2. Then they see both ways to read it, with a bar for the day: 7 hours if they start the hours from the left, and 17 if they start from the right.
+3. They change what's between the numbers, the spaces, the language and the numbers. There's also a toy for ages 6 to 36 months, where nobody gets it wrong.
+
+| Typed after a Hebrew word | On the screen |
+|---|---|
+| `23:00-06:00`, short dash | 23:00 on the left |
+| `23:00 - 06:00`, short dash with spaces | 23:00 on the right |
+| `23:00–06:00`, long dash, with or without spaces | 23:00 on the right |
+| `23:00 עד 06:00`, the word "to" | 23:00 on the right, and it can't be read backwards |
+
+It's the same on both sites and in all three browser engines. The tool measures where the numbers are, and doesn't assume it. This is also the answer to [issue 7](https://github.com/mooeypoo/rtl.wtf/issues/7): numbers move in Hebrew text, and not in English text.
+
 ### Ready-made texts
 
 Most readers can't type Hebrew. Every text box gets a row of buttons that add a text where the cursor is: a Hebrew name, a Hebrew sentence, a name with a number, an English word, a phone number, a price, an emoji. Each Hebrew one has its English meaning next to it. The box starts with an example, and "Start over" brings it back. The three texts from the linux.conf.au talk are among the examples.
@@ -87,7 +103,7 @@ It stays that way, with these rules:
 | Each result is isolated from the page around it, and hidden characters are counted and named | Pasted text can contain invisible characters that rearrange what's near them |
 | Tests type hostile text into every box, and fail if anything runs, is sent or is saved | So a later change can't quietly break this |
 
-**Our packages:** GitHub lists 9 warnings, all in `domutils` and `css-what`. They're used when we build and check the site, they only read our own files, and nothing from them is in the published pages. One has no fix yet, and the other's would mean going back to an older Astro. Look again before M4 is published.
+**Our packages:** GitHub listed 9 warnings, all in `domutils` and `css-what`. They're used when we build and check the site, they only read our own files, and nothing from them is in the published pages. One has no fix yet, and the other's would mean going back to an older Astro. Checked again on 2027-01-01, after publishing: 8 warnings, from the same two packages, and still none in the published pages.
 
 ## Measured before planning
 
@@ -95,7 +111,7 @@ In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each 
 
 ## Acceptance criteria
 
-- [ ] All five topics work on both sites, and on a phone
+- [ ] All four topics work on both sites, and on a phone
 - [ ] The order shown is measured from the page, and tested in all three browser engines
 - [ ] Every rule under "What people type" has a test
 - [ ] Each topic can be enjoyed without typing anything
@@ -121,16 +137,16 @@ In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each 
 - [`tests/playground.spec.js`](../../tests/playground.spec.js) has the order of 16 texts on both sites, and a test for each rule about what people type. It runs in all three browser engines.
 - Emoji get their own look later, see [topics for later](../later.md).
 
-**New Hebrew for Moriel to check:** `דנה כהן 4821 joined`, and the buttons שלום (hello), דנה (Dana, a name) and מה שלומך? (how are you?). In Isolation: במלאי (in stock). In Signing up: דָּנָה (Dana, with vowel marks).
+**New Hebrew for Moriel to check:** `דנה כהן 4821 joined`, and the buttons שלום (hello), דנה (Dana, a name) and מה שלומך? (how are you?). In Isolation: במלאי (in stock). In Signing up: דָּנָה (Dana, with vowel marks). In Signs: לגילאי 6-36 חודשים (for ages 6-36 months).
 
 ## Order of work
 
 1. ☑ The playground page with its tabs, the ready-made texts, the safety rules and **Mixed text**.
 2. ☑ **Isolation**, and the redirect from the old page.
 3. ☑ **Signing up**.
-4. **Text boxes**, if it still needs a tab, then **Signs and numbers**, which covers [issue 7](https://github.com/mooeypoo/rtl.wtf/issues/7).
+4. ☑ **Signs**, which covers [issue 7](https://github.com/mooeypoo/rtl.wtf/issues/7).
 5. Links from the home page, "What is BiDi?" and Resources.
 
-Each one is its own pull request into `m4`, so they can be tried one at a time.
+Each one is its own pull request, so they can be tried one at a time.
 
 The animated BMP article was part of the first plan. It's done early, in [pull request 50](https://github.com/mooeypoo/rtl.wtf/pull/50), because the last talk page needed it.

@@ -1,0 +1,49 @@
+---
+import SignReader from '../../../components/demos/SignReader.vue'
+import { concepts } from '../../../concepts'
+import { pictureOf } from '../../../pictures'
+import Playground from '../../../layouts/Playground.astro'
+
+const { photos } = (await concepts()).find(c => c.id === 'bidi.neutral-characters')!.data
+---
+<Playground
+  title="Play with signs and numbers"
+  description="Read the opening hours on a Hebrew sign, and see how one dash decides when the shop is closed."
+  intro="One dash can close a shop for the night, or for the whole day."
+>
+  <SignReader client:load />
+  <noscript><p>The playground needs JavaScript.</p></noscript>
+  <div class="why">
+    <h2>What does the dash have to do with it?</h2>
+    <p>Hebrew goes from right to left, and the digits in a number go from left to right. Two numbers with something between them could go either way.</p>
+    <p><strong>A short dash sticks to the numbers.</strong> So the browser treats 23:00-06:00 as one piece, and draws it from left to right. <strong>A long dash doesn't, and neither does a space.</strong> Then these are two separate numbers, and they line up from right to left, like the words.</p>
+    <p>So the same hours come out in two different orders, and people have seen both. When they look at a sign, they can't know which one it is.</p>
+  </div>
+  <div class="why">
+    <h2>So what can you do about it?</h2>
+    <p><strong>Write the word.</strong> "From 23:00 to 06:00" can't be read backwards.</p>
+    <p><strong>Don't count on people to work it out.</strong> On a toy, it's easy: nobody thinks it's for ages 36 to 6 months. With opening hours, parking and discounts, both ways make sense, and somebody will show up at a closed door.</p>
+    <p><strong>Math is different.</strong> It goes from left to right in Hebrew too, so <bdi dir="ltr">5 - 3 = 2</bdi> needs its own <code>&lt;bdi dir="ltr"&gt;</code>. <a href="/play/">Try "Math" in Mixed text</a>.</p>
+    <p><strong>What you type stays in your browser.</strong> This page doesn't send it or save it anywhere. When you flip to the other site, your browser takes it along in a part of the address that it never sends, and the page clears it right away.</p>
+    <ul>
+      <li><a href="/c/bidi.neutral-characters/">Punctuation and numbers follow their neighbors</a>, and how to fix it</li>
+      <li><a href="/explained/bidiintro.html">What is BiDi?</a> The whole story</li>
+    </ul>
+  </div>
+  <div class="real">
+    <h2>I took these in real places</h2>
+    <div class="photos">
+      {photos.map(({ src, alt, caption }) => (
+        <figure><img {...pictureOf(src)} alt={alt} loading="lazy" /><figcaption>{caption}</figcaption></figure>
+      ))}
+    </div>
+  </div>
+</Playground>
+
+<style>
+  .real h2 { font-size: clamp(1.7rem, 3vi, 2.3rem); }
+  .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 24px; max-inline-size: 60rem; margin-block-start: 1rem; }
+  figure { margin: 0; }
+  img { display: block; inline-size: 100%; block-size: auto; border-radius: 10px; }
+  figcaption { margin-block-start: 10px; color: var(--soft); font-size: 1.1875rem; line-height: 1.5; }
+</style>
