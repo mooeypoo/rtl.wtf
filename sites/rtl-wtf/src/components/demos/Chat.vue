@@ -39,7 +39,7 @@ onBeforeUnmount(() => clearInterval(timer))
   <div class="demo-body">
     <div class="chat">
       <p class="me" dir="rtl" lang="he">איך מתקינים את זה?</p>
-      <p class="ai" lang="he" :dir="handled ? 'auto' : 'ltr'"><template v-for="(part, i) in shown" :key="i"><code v-if="part.code" :class="{ isolated: handled }" :dir="handled ? 'ltr' : undefined">{{ part.text }}</code><template v-else>{{ part.text }}</template></template></p>
+      <p class="ai" lang="he" :dir="handled ? 'rtl' : 'ltr'"><template v-for="(part, i) in shown" :key="i"><code v-if="part.code" :class="{ isolated: handled }" :dir="handled ? 'ltr' : undefined">{{ part.text }}</code><template v-else>{{ part.text }}</template></template></p>
     </div>
     <fieldset class="pick">
       <legend>How the chat shows the answer</legend>

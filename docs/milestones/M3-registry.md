@@ -2,7 +2,7 @@
 
 **Status:** built and passing its checks. Waiting for Moriel to review the wording. Started 2027-01-01.
 
-**Goal:** 15 things that go wrong, each written once and used everywhere: a page on rtl.wtf, a line in `llms.txt`, and data for the tools to come.
+**Goal:** about 15 things that go wrong, each written once and used everywhere: a page on rtl.wtf, a line in `llms.txt`, and data for the tools to come.
 
 **Out of scope:** new demos (M4, M5), checks that find these problems (M6), samples in Arabic or Farsi.
 
@@ -11,7 +11,7 @@ Work merges into the `m3` branch. Merging `m3` into `main` publishes it.
 ## Acceptance criteria
 
 - [x] Schema, a check that runs on GitHub, and JSON for other tools
-- [x] 15 drafts, with every outside link opened
+- [x] 14 drafts, with every outside link opened
 - [x] A page for each at `/c/<id>/`, and a list at [/c/](../../sites/rtl-wtf/src/pages/c/index.astro)
 - [x] `llms.txt` made from the registry
 - [x] Each home page demo links to its concept
@@ -25,7 +25,7 @@ Work merges into the `m3` branch. Merging `m3` into `main` publishes it.
 
 1. **Hebrew samples.** All of them are new: `bidi.html-dir-lang`, `bidi.isolate-user-content`, `bidi.neutral-characters`, `bidi.code-stays-ltr`, `layout.logical-properties`, `layout.text-align-start`, `layout.transforms-and-positioning`, `layout.direction-of-time`.
 2. **Claims from general knowledge, without a source we could quote:**
-   - `layout.do-not-mirror`: play icons come from tape players, and Arabic question marks face the other way while Hebrew ones don't.
+   - `layout.do-not-mirror`: Arabic question marks face the other way while Hebrew ones don't.
    - `script.font-coverage`: Hebrew and Arabic can look smaller than English at the same size, and not every Arabic font has the Persian and Urdu letters.
    - `ai.agent-physical-css-default`: a lot of the code agents learn from says left and right. Your [What AI assumes](https://moriel.tech/projects/what-ai-assumes) page doesn't mention direction. If those two runs show it, real numbers would be stronger.
 3. **The IDs.** They're permanent after the merge, so now is the time to rename one.
@@ -41,7 +41,7 @@ Moriel shared the slides of an older talk, and they changed three things:
 
 ## Easier to find, 2027-01-01
 
-Moriel found the list too hard to get to. Now it's in the main menu, has its own section on the home page with all 15 links, and is at the end of every page. Each concept links to "What is BiDi?". "Understand" in the menu is now called "Resources", which is what that page is.
+Moriel found the list too hard to get to. Now it's in the main menu, has its own section on the home page with links to them, and is at the end of every page. Each concept links to "What is BiDi?". "Understand" in the menu is now called "Resources", which is what that page is.
 
 ## How readers move around, 2027-01-01
 
@@ -57,6 +57,13 @@ Moriel's read: people want to know what BiDi is, what can go wrong and how to fi
 | "a Moriel project" | "A @MorielTech project", in the footer, with more in About and the intro | Moriel's wording |
 
 **Waiting for Moriel: the talks.** moriel.tech has three of the four, and is missing the 2015 one. The linux.conf.au page here also has text boxes and an animated picture that moriel.tech doesn't. Once those have a place, the talk pages here redirect to moriel.tech. moriel.tech links to two of them, so those links change first.
+
+## Moriel's corrections, 2027-01-01
+
+- **Known language first.** The drafts recommended `dir="auto"` too freely. If the language is known, set `lang` and `dir`. `dir="auto"` and `<bdi>` are for when it isn't, and both guess wrong when Hebrew text starts with an English word.
+- **Control characters:** the page is gone for now. It told people to avoid something they sometimes need. See [topics for later](../later.md).
+- **Icons:** the page now says that some flip, some don't, and some are a choice.
+- **Fonts:** the example shows the same headline in two languages, with and without a Hebrew font.
 
 ## Learned while writing
 

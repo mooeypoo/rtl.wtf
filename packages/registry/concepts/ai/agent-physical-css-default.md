@@ -34,7 +34,8 @@ fixes:
       - Use logical CSS: margin-inline-start, not margin-left.
       - Use text-align start and end, not left and right.
       - Wrap names and other text that people typed in <bdi>.
-      - Add dir="auto" to inputs that take free text.
+      - When the language of a text is known, set its lang and dir.
+      - When it isn't, use dir="auto", also on inputs that take free text.
       - Look at every new screen with dir="rtl" before you call it done.
 agent_rule: Treat right-to-left support as a requirement of every interface you build, also when nobody mentions it.
 lint:

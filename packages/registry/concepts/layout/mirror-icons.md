@@ -43,6 +43,8 @@ related: [layout.do-not-mirror, layout.transforms-and-positioning]
 
 "Back" isn't left. It's where you came from, and when you read from right to left, you came from the right.
 
+Be careful, though: **not every icon should flip.** For some it's clear, and for others it depends on how the icon is drawn, or on what you decide.
+
 Ask what the icon means, not what it looks like. If it's about moving through the page or through time, it flips: back and next, undo and redo, an arrow on a menu that opens to the side. It also flips if it's a small drawing of a page, such as an article with its picture on one side, because that page would flip too. So do quotation marks. If it's a picture of a thing, [it usually stays](/c/layout.do-not-mirror/).
 
 Typed arrows such as → are characters, and the browser doesn't mirror them the way it does brackets. Use an icon you can flip.

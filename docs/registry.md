@@ -1,6 +1,6 @@
 # Concept registry
 
-**Status:** built in M3, with 15 drafts. [Moriel's schema sketch](reference/registry-schema.md) is the starting point, and [ADR-006](decisions/ADR-006-registry.md) lists where we differ.
+**Status:** built in M3, with 14 drafts. [Moriel's schema sketch](reference/registry-schema.md) is the starting point, and [ADR-006](decisions/ADR-006-registry.md) lists where we differ.
 
 - **One Markdown file per concept**, at `packages/registry/concepts/<namespace>/<slug>.md`. Structured fields at the top, the explanation below.
 - **Each one is a page** at `/c/<namespace>.<slug>/`, a line in `llms.txt`, and an entry in `build/registry.json` for the tools to come.
