@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
-import { hiddenIn, LIMIT, measure, piecesOf, verdict, type Piece } from '../../play/order'
+import { hiddenIn, isMangled, LIMIT, measure, piecesOf, readFromRight, type Piece } from '../../play/order'
 
 // What people type is only ever shown as text. It isn't sent, saved, or put in the address.
 const examples = [
@@ -43,7 +43,8 @@ watch(text, () => { full.value = false })
 const onScreen = computed(() => pieces.value
   .map((piece, i) => ({ ...piece, number: i + 1 }))
   .sort((a, b) => boxIsRtl.value ? b.place - a.place : a.place - b.place))
-const result = computed(() => verdict(pieces.value))
+const fromRight = computed(() => readFromRight(text.value))
+const mangled = computed(() => isMangled(pieces.value, fromRight.value))
 const hidden = computed(() => hiddenIn(text.value))
 const languageOf = (text: string) => /[\u0590-\u05FF]/.test(text) ? 'he' : /[\u0600-\u06FF]/.test(text) ? 'ar' : undefined
 
@@ -66,13 +67,17 @@ const add = async (piece: string) => {
   box.value?.setSelectionRange(from + added.length, from + added.length)
 }
 
-// Screen readers hear the result once people stop typing, not after every letter.
+// Screen readers hear the result once people stop typing, not after every letter. They also hear the numbers,
+// so a new result never sounds like the old one.
 const summary = ref<HTMLElement>()
 const spoken = ref('')
 let timer: ReturnType<typeof setTimeout> | undefined
 watch([pieces, hidden, full], () => {
   clearTimeout(timer)
-  timer = setTimeout(() => { spoken.value = summary.value?.textContent ?? '' }, 1000)
+  timer = setTimeout(() => {
+    const numbers = [...onScreen.value].sort((a, b) => a.place - b.place).map(p => p.number).join(', ')
+    spoken.value = `${summary.value?.textContent ?? ''}${pieces.value.length > 1 ? ` On the screen, from the left: ${numbers}.` : ''}`
+  }, 1000)
 }, { flush: 'post' })
 onBeforeUnmount(() => clearTimeout(timer))
 </script>
@@ -87,24 +92,21 @@ onBeforeUnmount(() => clearTimeout(timer))
     <div>
       <label :for="id">Or type your own</label>
       <input :id="id" ref="box" v-model="text" :dir="direction" :maxlength="LIMIT" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-      <div class="orders" :class="{ rtl: boxIsRtl }">
+      <div class="orders">
         <h2 id="screen" :dir="boxIsRtl ? 'rtl' : 'ltr'">What's on the screen</h2>
         <!-- Pieces slide when they move, and come and go at once. -->
         <TransitionGroup tag="ul" name="piece" :css="false" :dir="boxIsRtl ? 'rtl' : 'ltr'" aria-labelledby="screen" data-order="screen">
           <li v-for="piece in onScreen" :key="piece.at" class="piece" :data-color="(piece.number - 1) % 4"><b>{{ piece.number }}</b><bdo :dir="piece.rtl ? 'rtl' : 'ltr'" :lang="languageOf(piece.text)">{{ piece.text }}</bdo></li>
         </TransitionGroup>
         <h2 id="typed" :dir="boxIsRtl ? 'rtl' : 'ltr'">The order you typed</h2>
-        <!-- 1, 2, 3 from the left on both sites, to compare with the row above. -->
-        <ol dir="ltr" aria-labelledby="typed">
+        <!-- From the side this text is read from. So when the numbers match the row above, the text is fine. -->
+        <ol :dir="fromRight ? 'rtl' : 'ltr'" :class="{ across: fromRight !== boxIsRtl }" aria-labelledby="typed">
           <li v-for="(piece, i) in pieces" :key="piece.at" class="piece" :data-color="i % 4"><b>{{ i + 1 }}</b><bdi :lang="languageOf(piece.text)">{{ piece.text }}</bdi></li>
         </ol>
         <div ref="summary" class="verdict">
-          <p v-if="result.kind === 'one'">This all goes one way, so nothing can change places. Add some Hebrew, or a number.</p>
-          <p v-else-if="result.kind === 'neither'"><strong>Out of order, whichever side you start from.</strong> From the left, it goes <bdi dir="ltr">{{ result.fromLeft.join(', ') }}</bdi>.</p>
-          <p v-else-if="result.readFrom === result.kind"><strong>In order.</strong> It's read from the {{ result.kind }}, and that's where it starts.</p>
-          <p v-else-if="result.readFrom"><strong>Backwards.</strong> {{ result.readFrom === 'right' ? 'Hebrew and Arabic are' : 'English is' }} read from the {{ result.readFrom }}, so the first thing people see is number {{ pieces.length }}.</p>
-          <p v-else-if="result.kind === 'left'"><strong>In order, if you read from the left.</strong> Starting from the right, it's backwards.</p>
-          <p v-else><strong>In order, if you read from the right.</strong> Starting from the left, it's backwards.</p>
+          <p v-if="pieces.length < 2">This all goes one way, so nothing can change places. Add some Hebrew, or a number.</p>
+          <p v-else-if="mangled"><strong>Mangled.</strong> The numbers on the screen don't line up with the order you typed.</p>
+          <p v-else><strong>Not mangled.</strong> The numbers line up.</p>
           <p v-if="hidden.length">There {{ hidden.length === 1 ? 'is a character' : `are ${hidden.length} characters` }} in here that you can't see: {{ [...new Set(hidden)].join(', ') }}.</p>
           <p v-if="full">That doesn't fit. The box holds {{ LIMIT }} characters.</p>
         </div>
@@ -143,7 +145,8 @@ h2:not(:first-child) { margin-block-start: 8px; }
 ol, ul { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 ul { min-block-size: 52px; }
 ol { min-block-size: 38px; }
-.rtl ol { justify-content: flex-end; }
+/* On the same side as the row above, whichever side it counts from. */
+.across { justify-content: flex-end; }
 .piece { display: flex; gap: 8px; align-items: center; direction: ltr; min-block-size: 38px; padding-block: 2px; padding-inline: 6px 12px; border-radius: 6px; background: var(--accent); color: var(--on-fill); font-size: 1.1875rem; }
 ul .piece { min-block-size: 52px; font-size: clamp(1.4rem, 3.4vi, 2.1rem); }
 .piece[data-color="1"] { background: var(--secondary); }

@@ -100,8 +100,9 @@ In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each 
 
 - [`play/order.ts`](../../sites/rtl-wtf/src/play/order.ts) asks the browser where it drew each character, and splits the text into pieces. The other topics use it too.
 - [`play/topics.ts`](../../sites/rtl-wtf/src/play/topics.ts) lists the tabs. A topic's problem page links to it on its own. Until Isolation moves in, its tab opens today's page.
-- "What's on the screen" sits right under the box, in the same size and on the same side as the text in it (Moriel, 2027-01-01). "The order you typed" is under that, and always counts from the left, so the two rows can be compared on both sites.
-- [`tests/playground.spec.js`](../../tests/playground.spec.js) has the order of 12 texts on both sites, and a test for each rule about what people type. It runs in all three browser engines.
+- "What's on the screen" sits right under the box, in the same size and on the same side as the text in it (Moriel, 2027-01-01). "The order you typed" is under that. **If the numbers line up, the text is fine. If they don't, it's mangled** (Moriel's rule). For that to be true in Hebrew too, this row starts from the right when most of the letters are Hebrew or Arabic. That's a guess about which language the sentence is in, and a short mixed text can fool it.
+- The page ends with Moriel's advice: ask for small pieces, expect mixed languages, and look for the least sucky way.
+- [`tests/playground.spec.js`](../../tests/playground.spec.js) has the order of 16 texts on both sites, and a test for each rule about what people type. It runs in all three browser engines.
 - Emoji get their own look later, see [topics for later](../later.md).
 
 **New Hebrew for Moriel to check:** `דנה כהן 4821 joined`, and the buttons שלום (hello), דנה (Dana, a name) and מה שלומך? (how are you?).

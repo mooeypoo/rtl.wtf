@@ -101,13 +101,13 @@ export const hiddenIn = (text: string) => characters(text)
   .filter(c => /^[\p{Cc}\p{Cf}]+$/u.test(c))
   .map(c => names[c] ?? `U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}`)
 
-/** What the order means for someone who reads it. The numbers count from 1, in typed order. */
-export const verdict = (pieces: Piece[]) => {
-  const fromLeft = [...pieces].sort((a, b) => a.place - b.place).map(p => pieces.indexOf(p) + 1)
-  const kind = pieces.length < 2 ? 'one' : fromLeft.every((n, i) => n === i + 1) ? 'left' : fromLeft.every((n, i) => n === pieces.length - i) ? 'right' : 'neither'
-  // Hebrew alone is read from the right, and English alone from the left. With both, or with neither, it depends.
-  const text = pieces.map(p => p.text).join('')
-  const rtl = /[\p{Script=Hebrew}\p{Script=Arabic}]/u.test(text), ltr = /\p{Script=Latin}/u.test(text)
-  const readFrom = rtl === ltr ? undefined : rtl ? 'right' : 'left'
-  return { kind, fromLeft, readFrom } as const
-}
+/**
+ * Which side a text is read from: the right, if most of its letters are Hebrew or Arabic.
+ * A guess, since "דנה joined" could be a Hebrew sentence or an English one.
+ */
+export const readFromRight = (text: string) =>
+  (text.match(/[\p{Script=Hebrew}\p{Script=Arabic}]/gu)?.length ?? 0) > (text.match(/\p{Script=Latin}/gu)?.length ?? 0)
+
+/** The pieces aren't where someone reading this text expects them. */
+export const isMangled = (pieces: Piece[], fromRight: boolean) =>
+  pieces.some((piece, i) => piece.place !== (fromRight ? pieces.length - 1 - i : i))

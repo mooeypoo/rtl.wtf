@@ -8,12 +8,14 @@ const open = async (page, dir = 'ltr') => {
   await wake(page)
   await page.evaluate(() => document.fonts.ready)
   const box = page.getByRole('textbox')
+  const numbers = where => page.locator(where).evaluateAll(all => all.map(el => [el.getBoundingClientRect().left, el.textContent]).sort((a, b) => a[0] - b[0]).map(b => b[1]).join(' '))
   return {
     box,
     way: name => page.getByRole('button', { name, exact: true }).click(),
     typed: () => page.locator('ol .piece bdi').allInnerTexts(),
     // By where they really are, from the left. The window has to be wide enough for one line.
-    screen: () => page.locator('[data-order=screen] b').evaluateAll(all => all.map(el => [el.getBoundingClientRect().left, el.textContent]).sort((a, b) => a[0] - b[0]).map(b => b[1]).join(' ')),
+    screen: () => numbers('[data-order=screen] b'),
+    typedNumbers: () => numbers('ol .piece b'),
     verdict: page.locator('.verdict'),
   }
 }
@@ -23,16 +25,20 @@ for (const dir of dirs) {
     const play = await open(page, dir)
     const cases = [
       // text, box, pieces in typed order, and their numbers from the left of the screen
-      ['דנה כהן 4821 joined', 'ltr', ['דנה כהן', '4821', 'joined'], '2 1 3', 'whichever side'],
-      ['קפה תמר - 3 reviews', 'ltr', ['קפה תמר -', '3', 'reviews'], '2 1 3', 'whichever side'],
-      ['מה שלומך?', 'ltr', ['מה שלומך', '?'], '1 2', 'Backwards. Hebrew and Arabic are read from the right, so the first thing people see is number 2.'],
+      ['דנה כהן 4821 joined', 'ltr', ['דנה כהן', '4821', 'joined'], '2 1 3', 'Mangled.'],
+      ['קפה תמר - 3 reviews', 'ltr', ['קפה תמר -', '3', 'reviews'], '2 1 3', 'Mangled.'],
+      ['מה שלומך?', 'ltr', ['מה שלומך', '?'], '1 2', 'Mangled.'],
       ['מה שלומך?', 'rtl', ['מה שלומך?'], '1', 'nothing can change places'],
       ['מה שלומך?', 'auto', ['מה שלומך?'], '1', 'nothing can change places'],
-      ['Hello!', 'rtl', ['Hello', '!'], '2 1', 'Backwards. English is read from the left, so the first thing people see is number 2.'],
-      ['5 - 3 = 2', 'rtl', ['5', '-', '3', '=', '2'], '5 4 3 2 1', 'from the right'],
-      ['+1 (555) 010-0199', 'rtl', ['+1', '(', '555', ')', '010-0199'], '5 4 3 2 1', 'from the right'],
-      ['User 123 דנה sent 5 files!', 'rtl', ['User 123', 'דנה', 'sent 5 files', '!'], '4 3 2 1', 'from the right'],
-      ['סגור 06:00-23:00', 'rtl', ['סגור', '06:00-23:00'], '2 1', 'In order. It\'s read from the right'],
+      ['Hello!', 'rtl', ['Hello', '!'], '2 1', 'Mangled.'],
+      ['5 - 3 = 2', 'rtl', ['5', '-', '3', '=', '2'], '5 4 3 2 1', 'Mangled.'],
+      ['+1 (555) 010-0199', 'rtl', ['+1', '(', '555', ')', '010-0199'], '5 4 3 2 1', 'Mangled.'],
+      ['User 123 דנה sent 5 files!', 'rtl', ['User 123', 'דנה', 'sent 5 files', '!'], '4 3 2 1', 'Mangled.'],
+      ['סגור 06:00-23:00', 'rtl', ['סגור', '06:00-23:00'], '2 1', 'Not mangled.'],
+      ['אני אוהבת pizza מאוד', 'rtl', ['אני אוהבת', 'pizza', 'מאוד'], '3 2 1', 'Not mangled.'],
+      ['אני אוהבת pizza מאוד', 'ltr', ['אני אוהבת', 'pizza', 'מאוד'], '1 2 3', 'Mangled.'],
+      ['Hi דנה and welcome', 'ltr', ['Hi', 'דנה', 'and welcome'], '1 2 3', 'Not mangled.'],
+      ['Hi דנה, 5 files', 'ltr', ['Hi', 'דנה,', '5', 'files'], '1 3 2 4', 'Mangled.'],
       ['plain', 'ltr', ['plain'], '1', 'nothing can change places'],
       ['', 'ltr', [], '', 'nothing can change places'],
     ]
@@ -42,6 +48,7 @@ for (const dir of dirs) {
       await expect.poll(play.typed, `${text} ${way}`).toEqual(typed)
       expect(await play.screen(), `${text} ${way}`).toBe(screen)
       await expect(play.verdict).toContainText(says)
+      if (typed.length > 1) expect(await play.typedNumbers() === await play.screen(), 'the sentence says what the rows show').toBe(says === 'Not mangled.')
     }
   })
 
@@ -54,16 +61,19 @@ for (const dir of dirs) {
         return Math.min(...all.map(r => r.left)) - box.left < box.right - Math.max(...all.map(r => r.right)) ? 'left' : 'right'
       })
     })
-    const typedFromLeft = () => page.locator('ol .piece').evaluateAll(all => all.map(el => el.getBoundingClientRect().left)).then(x => x.every((n, i) => !i || n > x[i - 1]))
     expect(await sides()).toEqual(['left', 'left'])
-    expect(await typedFromLeft()).toBe(true)
+    expect(await play.typedNumbers()).toBe('1 2 3')
     await play.way('rtl')
     await expect.poll(sides).toEqual(['right', 'right'])
-    expect(await typedFromLeft()).toBe(true)
+    expect(await play.typedNumbers()).toBe('1 2 3')
     await play.way('auto')
     await expect.poll(sides, 'the text starts with Hebrew').toEqual(['right', 'right'])
     await play.box.fill('joined 4821 דנה')
     await expect.poll(sides, 'the text starts with English').toEqual(['left', 'left'])
+    await play.way('ltr')
+    await play.box.fill('מה שלומך?')
+    await expect.poll(sides, 'Hebrew in a left-to-right box').toEqual(['left', 'left'])
+    expect(await play.typedNumbers()).toBe('2 1')
   })
 
   test(`${dir}: what's on the screen looks like the box`, async ({ page }) => {
@@ -102,7 +112,7 @@ test('screen readers hear the result once, after the typing stops', async ({ pag
   await play.box.pressSequentially('Hi there!', { delay: 30 })
   await play.way('rtl')
   await page.waitForTimeout(1400)
-  expect(await page.evaluate(() => window.heard)).toEqual([expect.stringContaining('Backwards.')])
+  expect(await page.evaluate(() => window.heard)).toEqual([expect.stringMatching(/^Mangled\..*from the left: 2, 1\.$/)])
 })
 
 test('hidden characters are counted and named, and stay in their box', async ({ page }) => {

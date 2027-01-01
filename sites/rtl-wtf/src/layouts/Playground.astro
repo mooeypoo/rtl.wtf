@@ -37,5 +37,7 @@ const { title, description, intro } = Astro.props
   .stage :global(> * + *) { margin-block-start: clamp(36px, 5vi, 64px); }
   .stage :global(.why) { max-inline-size: 62ch; color: var(--soft); font-size: 1.3125rem; line-height: 1.65; }
   .stage :global(.why > * + *) { margin-block-start: 1em; }
+  .stage :global(.why strong) { color: var(--ink); }
+  .stage :global(.why code) { color: var(--secondary); font-size: .9em; }
   .stage :global(.why h2) { color: var(--ink); font-size: clamp(1.7rem, 3vi, 2.3rem); }
 </style>
