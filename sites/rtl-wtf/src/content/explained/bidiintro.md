@@ -97,7 +97,7 @@ So, obviously, the creation of Unicode was much superior to the reverse-typing (
 
 ### The Good Things
 
-There are, indeed, a bunch of good things that happen due to Unicode's bidirectionality algortithm. As I've already mentioned, the fact RTL users can type their language normally (and not backwards) is already a good thing (and I know, I used the system when it didn't have that nice feature.)
+There are, indeed, a bunch of good things that happen due to Unicode's bidirectionality algorithm. As I've already mentioned, the fact RTL users can type their language normally (and not backwards) is already a good thing (and I know, I used the system when it didn't have that nice feature.)
 
 Some other benefits of the bidirectionality algorithm is the fact we can use numbers (which are weakly typed LTR) inside RTL text. So, for instance, consider this text:
 
