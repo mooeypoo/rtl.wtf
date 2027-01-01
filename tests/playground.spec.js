@@ -453,30 +453,41 @@ test('what the page says about phone boxes is true', async ({ page }) => {
   expect(await page.locator('input').evaluateAll(all => all.map(el => getComputedStyle(el).direction))).toEqual(['ltr', 'rtl', 'rtl'])
 })
 
-test('the form types itself, and stops when someone else types', async ({ page }) => {
+test('the form types itself slowly, and stops when someone else types', async ({ page }) => {
+  await page.clock.install({ time: 0 })
   const { press } = await signUp(page, 'rtl')
-  const email = page.getByRole('textbox', { name: 'Email' }), website = page.getByRole('textbox', { name: 'Website' })
-  await page.evaluate(() => {
-    window.seen = []
-    const look = () => {
-      const now = document.querySelector('[data-box=email]')
-      if (window.seen.at(-1) !== now.value) window.seen.push(now.value)
-      requestAnimationFrame(look)
-    }
-    look()
-  })
+  // From here, time only passes when the test says so.
+  await page.clock.pauseAt(60000)
+  const box = name => page.getByRole('textbox', { name, exact: true })
+  const typed = () => page.locator('.boxes input').evaluateAll(all => all.map(el => el.value))
+  const whole = await typed()
+  const until = async (text) => {
+    for (let i = 0; i < 300 && await box('Email').inputValue() !== text; i++) await page.clock.runFor(100)
+    await expect(box('Email')).toHaveValue(text)
+  }
   await press('Type it for me')
-  await expect(website).toHaveValue('')
-  await expect(website).toHaveValue('https://example.com/dana/', { timeout: 15000 })
-  const seen = await page.evaluate(() => window.seen)
-  expect(seen).toContain('dana@')
-  expect(seen.at(-1)).toBe('dana@example.com')
-  await expect(page.getByRole('button', { name: 'Type it for me' })).toBeVisible()
+  await until('dana@')
+  await expect(box('Email')).toHaveClass(/typing/)
+  await expect(box('Website')).toHaveValue('')
+  // There's time to see where the @ went.
+  await page.clock.runFor(600)
+  await expect(box('Email')).toHaveValue('dana@')
+  await page.clock.runFor(60000)
+  expect(await typed()).toEqual(whole)
+  await expect(page.locator('.typing')).toHaveCount(0)
+
   await press('Type it for me')
-  await email.press('x')
-  const now = await page.getByRole('textbox', { name: 'Name', exact: true }).inputValue()
-  await page.waitForTimeout(400)
-  await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue(now)
+  await until('da')
+  await press('Skip to the end')
+  expect(await typed()).toEqual(whole)
+
+  // Typing in a box stops it, and keeps what's there. The other boxes get their text back.
+  await press('Type it for me')
+  await until('dan')
+  await box('Email').press('End')
+  await box('Email').press('x')
+  await page.clock.runFor(5000)
+  expect(await typed()).toEqual([whole[0], 'danx', whole[2], whole[3]])
 })
 
 test('the strict form refuses real names, and the open one takes them', async ({ page }) => {

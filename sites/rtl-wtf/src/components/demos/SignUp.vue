@@ -35,22 +35,37 @@ const dirOf = (box: typeof boxes[number]) => direction.value === 'none' ? undefi
 const counts = computed(() => ({ computer: form.name.length, people: characters(form.name).length }))
 
 // Boxes fill up one letter at a time, because an email address only breaks while someone types it.
-let typing: ReturnType<typeof setInterval> | undefined
-const isTyping = ref(false)
-const stop = () => { clearInterval(typing); isTyping.value = false }
+// Signs, such as @ and dots, are what moves, so there's more time to look after each one.
+const LETTER = 220, SIGN = 800
+let typing: ReturnType<typeof setTimeout> | undefined
+let unfinished: Partial<Record<Key, string>> = {}
+const typingIn = ref<Key>()
+/** Fills in whatever wasn't typed yet, except in the box where someone started typing themselves. */
+const stop = (except?: Key) => {
+  clearTimeout(typing)
+  typingIn.value = undefined
+  const rest = unfinished
+  unfinished = {}
+  for (const { key } of boxes) if (key !== except && rest[key] !== undefined) form[key] = rest[key]
+}
 const typeIt = () => {
   stop()
-  const whole = { ...form }
-  const queue = boxes.flatMap(({ key }) => characters(whole[key]).map((_, i, all) => ({ key, text: all.slice(0, i + 1).join('') })))
+  unfinished = { ...form }
+  const queue = boxes.flatMap(({ key }) => characters(form[key]).map((letter, i, all) => ({ key, letter, text: all.slice(0, i + 1).join('') })))
   for (const { key } of boxes) form[key] = ''
-  isTyping.value = true
-  typing = setInterval(() => {
-    const next = queue.shift()
-    if (next) form[next.key] = next.text
-    else stop()
-  }, 110)
+  const next = () => {
+    const now = queue.shift()
+    if (!now) return stop()
+    form[now.key] = now.text
+    if (typingIn.value !== now.key) {
+      typingIn.value = now.key
+      document.getElementById(`${id}-${now.key}`)?.scrollIntoView({ block: 'nearest' })
+    }
+    typing = setTimeout(next, /[\p{L}\p{N}]/u.test(now.letter) ? LETTER : SIGN)
+  }
+  next()
 }
-onBeforeUnmount(stop)
+onBeforeUnmount(() => clearTimeout(typing))
 
 /** The strict form is the one that many sites have. The open one takes any name. */
 const open = ref(false)
@@ -125,13 +140,13 @@ const spoken = useSpoken([form, tried, open, inside], () => refused.value ? `The
       <section class="card" :aria-labelledby="`${id}-form`">
         <div class="head">
           <h2 :id="`${id}-form`">Sign up</h2>
-          <button type="button" @click="isTyping ? stop() : typeIt()">{{ isTyping ? 'Stop' : 'Type it for me' }}</button>
+          <button type="button" @click="typingIn ? stop() : typeIt()">{{ typingIn ? 'Skip to the end' : 'Type it for me' }}</button>
         </div>
         <p class="pretend">It's pretend. There's no account, and nothing is sent.</p>
         <div class="boxes">
           <div v-for="b in boxes" :key="b.key" class="place">
             <div class="head"><label :for="`${id}-${b.key}`">{{ b.label }}</label></div>
-            <input :id="`${id}-${b.key}`" v-model="form[b.key]" :dir="dirOf(b)" v-bind="boxSettings" :inputmode="b.mode" :data-box="b.key" :aria-invalid="b.key === 'name' && refused" :aria-describedby="b.key === 'name' && refused ? `${id}-says` : undefined" @keydown="stop" @keydown.enter="signUp">
+            <input :id="`${id}-${b.key}`" v-model="form[b.key]" :dir="dirOf(b)" v-bind="boxSettings" :inputmode="b.mode" :data-box="b.key" :aria-invalid="b.key === 'name' && refused" :aria-describedby="b.key === 'name' && refused ? `${id}-says` : undefined" :class="{ typing: typingIn === b.key }" @keydown.enter="signUp" @keydown="stop(b.key)">
             <div class="orders">
               <p class="source"><code>&lt;input{{ dirOf(b) ? ` dir="${dirOf(b)}"` : '' }}&gt;</code></p>
               <p v-if="direction === 'recommended'" class="why-this">{{ b.why }}</p>
@@ -198,6 +213,7 @@ const spoken = useSpoken([form, tried, open, inside], () => refused.value ? `The
 .play .inside > h2 { color: var(--ink); font-size: 1.5rem; font-weight: 700; }
 .pretend { color: var(--soft); }
 .boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+.card input.typing { outline: 3px solid var(--secondary); outline-offset: 3px; }
 .card input[aria-invalid="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
 .says { color: var(--primary); font-weight: 700; }
 .play .go { justify-self: start; border-color: var(--secondary); background: var(--secondary); color: var(--on-fill); }
