@@ -232,8 +232,8 @@ const isolation = async (page, dir) => {
 
 // Each example, glued together. In tags, they're all fine.
 const glued = {
-  ltr: { 'Photos': '2 1 2 3 Mangled.', 'New user': '2 1 3 Mangled.', 'In stock': '1 2 3 Not mangled.', 'Long names': '1 2 3 Mangled.' },
-  rtl: { 'Photos': '1 2 3 2 Mangled.', 'New user': '1 2 3 Not mangled.', 'In stock': '2 1 3 Mangled.', 'Long names': '1 2 3 Not mangled.' },
+  ltr: { 'Photos': '2 1 2 3 Mangled.', 'New user': '2 1 3 Mangled.', 'In stock': '1 2 3 Not mangled.', 'Names': '1 2 3 Mangled.' },
+  rtl: { 'Photos': '1 2 3 2 Mangled.', 'New user': '1 2 3 Not mangled.', 'In stock': '2 1 3 Mangled.', 'Names': '1 2 3 Not mangled.' },
 }
 for (const dir of dirs) {
   test(`${dir}: isolation puts every piece back`, async ({ page }) => {
@@ -253,16 +253,45 @@ for (const dir of dirs) {
 test('the isolation tool wraps and isolates each piece', async ({ page }) => {
   const { result } = await isolation(page, 'ltr')
   const shown = result('tagged')
-  await page.getByRole('button', { name: 'Long names' }).click()
+  await page.getByRole('button', { name: 'Names' }).click()
   await expect(shown.locator('.shown bdi')).toHaveCount(3)
   await expect(shown).toContainText('(עברית עם אנגלית (english parenthetical))')
   await page.getByRole('checkbox', { name: 'Wrap with <bdi>' }).first().uncheck()
   await expect(shown.locator('.shown bdi')).toHaveCount(2)
   await page.getByRole('textbox').first().fill('שלום')
-  await page.getByRole('checkbox', { name: 'Wrap with parentheses' }).first().check()
+  await page.getByRole('checkbox', { name: 'Parentheses' }).first().check()
   await expect(shown.locator('.shown')).toContainText('(שלום)')
-  await expect(shown.locator('.source')).toHaveText('<span>(piece1)</span> <bdi>(piece2)</bdi> <bdi>piece3</bdi>')
-  await expect(result('glued').locator('.source')).toHaveText('(piece1) (piece2) piece3')
+  await expect(page.locator('[data-source=tagged]')).toHaveText('<span>(piece1)</span> <bdi>(piece2)</bdi> <bdi>piece3</bdi>')
+  await expect(page.locator('[data-source=glued]')).toHaveText('(piece1) (piece2) piece3')
+})
+
+test('the whole sentence comes before its pieces, and stays in view while they change', async ({ page }) => {
+  for (const [width, height] of [[390, 844], [1280, 800]]) {
+    await page.setViewportSize({ width, height })
+    for (const dir of dirs) {
+      await isolation(page, dir)
+      const preview = page.locator('.results')
+      const bottom = async () => { const b = await preview.boundingBox(); return b.y + b.height }
+      await expect(page.locator('[data-result]').first()).toHaveText('דנה 12 photos Blue Door')
+      expect(await bottom(), 'seen without scrolling').toBeLessThan((await page.locator('.flip').boundingBox()).y)
+      expect(await bottom()).toBeLessThanOrEqual((await page.getByRole('textbox').first().boundingBox()).y)
+
+      // Forward and back with the keyboard: what has focus is never behind the preview or the flip bar.
+      await page.getByRole('textbox').first().focus()
+      const stops = await page.locator('.pieces input, .pieces ~ .row button').count()
+      for (const key of ['Tab', 'Shift+Tab']) for (let i = 1; i < stops; i++) {
+        await page.keyboard.press(key)
+        await expect.poll(() => page.evaluate(() => {
+          const { top, bottom } = document.activeElement.getBoundingClientRect(), edge = s => document.querySelector(s).getBoundingClientRect()
+          return top >= edge('.results').bottom && bottom <= edge('.flip').top
+        }), `${dir} ${width} ${key} ${i}`).toBe(true)
+        expect((await preview.boundingBox()).y, 'the preview is in view').toBeGreaterThanOrEqual(0)
+      }
+    }
+  }
+  // A very long sentence would cover the pieces, so it scrolls away.
+  await page.getByRole('textbox').first().fill('long '.repeat(30))
+  await expect(page.locator('.results')).toHaveCSS('position', 'static')
 })
 
 test('ready-made texts go to the piece you were in', async ({ page }) => {
