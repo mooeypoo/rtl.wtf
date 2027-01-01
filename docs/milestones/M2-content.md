@@ -10,7 +10,7 @@
 
 - [x] Every address in the [content inventory](../content-inventory.md) is a page or a redirect
 - [x] Every page's text, outside links, pictures and text boxes compared with the old build
-- [x] GIFs stay still until played. YouTube loads only after someone presses play
+- [x] GIFs play, unless the reader's system asks for less motion. One button stops or plays them all, and the choice is remembered. YouTube loads only after someone presses play
 - [x] Every text box has a label
 - [x] Resources refreshed, `llms.txt` added, speaker numbers sourced
 - [x] No axe violations, everything works by keyboard
@@ -50,7 +50,7 @@ On [/intro/](../../sites/rtl-wtf/src/content/pages/intro.md). The sources are li
 ## Good to know
 
 - After adding a picture or GIF to `sites/rtl-wtf/public/`, run `npm run stills`.
-- In articles, `::gif[what it shows]{file=name}` and `::video[title]{id=… image=/talks/….png}` make the blocks with play buttons.
+- In articles, `::gif[what it shows]{file=name}` and `::video[title]{id=… image=/talks/….png}` make the blocks with play buttons. GIFs are shown as lighter WebP copies, which that command makes.
 - Code in articles has no colored highlighting yet.
 
 ## Outcome

@@ -48,7 +48,8 @@ export const tipBoxes = {
 }
 
 /**
- * Two blocks that stay still until someone presses play. media.ts does the playing.
+ * Two blocks that media.ts brings to life. GIFs play by themselves, unless the reader's system
+ * asks for less motion. Videos wait for someone to press play.
  *   ::gif[What it shows]{file=name}              the GIF is public/gifs/name.gif
  *   ::video[Title]{id=... start=60 image=/...}   on YouTube, which only loads after the press
  */
@@ -58,8 +59,9 @@ export const mediaBlocks = {
     const label = escape(ctx.textContent(node))
     const { file, id, start, image } = node.attributes ?? {}
     if (node.name === 'gif') {
-      const gif = `/gifs/${file}.gif`, { width, height, light } = sizeOf(gif)
-      ctx.replaceNode(node, { type: 'html', value: `<figure class="gif"><img src="${light}" data-gif="${gif}" alt="${label}" width="${width}" height="${height}" loading="lazy"><button type="button" aria-pressed="false" hidden>Play the GIF</button></figure>` })
+      const { width, height, light, moving } = sizeOf(`/gifs/${file}.gif`)
+      const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4v16l13-8z"/><path class="stop" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+      ctx.replaceNode(node, { type: 'html', value: `<figure class="gif"><img src="${light}" data-moving="${moving}" alt="${label}" width="${width}" height="${height}" loading="lazy"><button type="button" hidden>${icon}</button></figure>` })
     } else if (node.name === 'video') {
       const { width, height, light } = sizeOf(image)
       const watch = `https://www.youtube.com/watch?v=${id}${start ? `&amp;t=${start}s` : ''}`
