@@ -5,6 +5,7 @@ import Isolation from '../../../components/demos/Isolation.vue'
 import MirrorOrNot from '../../../components/demos/MirrorOrNot.vue'
 import TextBox from '../../../components/demos/TextBox.vue'
 import { concepts } from '../../../concepts'
+import { addressOf, wildPosts } from '../../../posts'
 import sizes from '../../../image-sizes.json'
 import Article from '../../../layouts/Article.astro'
 import '../../../styles/demos.css'
@@ -36,27 +37,22 @@ const pictureOf = (path: string) => {
   const { light, width, height } = (sizes as Record<string, { light?: string, width: number, height: number }>)[path]!
   return { src: light ?? path, width, height }
 }
+const stories = (await wildPosts()).filter(post => post.data.concepts.some(c => c.id === entry.id))
 const seeIt = samples.length > 0 || photos.length > 0 || explorable
 const sections = [
   seeIt && ['see-it', 'See it'],
-  ['who', 'Who runs into it'],
+  fixes.length && ['fix', 'Fix it'],
   ['why', 'Why it happens'],
-  fixes.length && ['fix', 'What to do'],
+  stories.length && ['wild', 'Seen in the wild'],
   ['check', 'Check your own'],
-  agent_rule && ['agent', 'Tell your coding agent'],
   ['more', 'Read more'],
 ].filter(Boolean) as [string, string][]
 const headings = sections.map(([slug, text]) => ({ depth: 2, slug, text }))
 const name = Object.fromEntries(sections)
 ---
-<Article title={title} description={summary} headings={headings} back={{ href: '/c/', text: 'Everything that goes wrong, and how to fix it' }}>
+<Article title={title} description={summary} headings={headings} back={{ href: '/c/', text: 'See everything that goes wrong' }}>
   {status === 'draft' && <p class="box-note">This page is a draft. The wording may still change.</p>}
   <p class="summary">{summary}</p>
-  <div class="assumption">
-    <p>It's easy to assume:</p>
-    <blockquote><p>{assumption}</p></blockquote>
-  </div>
-
   {seeIt && <h2 id="see-it">{name['see-it']}</h2>}
   {samples.length > 0 && (
     <div class="samples">
@@ -84,13 +80,6 @@ const name = Object.fromEntries(sections)
     </div>
   )}
 
-  <h2 id="who">{name.who}</h2>
-  <ul>{affects.map(({ who, impact }) => <li><strong>{who}.</strong> {impact}</li>)}</ul>
-
-  <h2 id="why">{name.why}</h2>
-  <Content />
-  <p class="tip">Want to know how browsers decide which way text goes? Start with <a href="/explained/bidiintro.html">What is BiDi?</a></p>
-
   {fixes.length > 0 && <h2 id="fix">{name.fix}</h2>}
   {fixes.map(({ context, before, after, note }) => (
     <div class="fix">
@@ -101,12 +90,24 @@ const name = Object.fromEntries(sections)
     </div>
   ))}
 
+  <h2 id="why">{name.why}</h2>
+  <div class="assumption">
+    <p>It's easy to assume:</p>
+    <blockquote><p>{assumption}</p></blockquote>
+  </div>
+  <Content />
+  <p><strong>Who runs into it:</strong></p>
+  <ul>{affects.map(({ who, impact }) => <li><strong>{who}.</strong> {impact}</li>)}</ul>
+  <p class="tip">Want to know how browsers decide which way text goes? Start with <a href="/explained/bidiintro.html">What is BiDi?</a></p>
+
+  {stories.length > 0 && <><h2 id="wild">{name.wild}</h2><ul>{stories.map(s => <li><a href={addressOf(s)}>{s.data.title}</a>: {s.data.summary}</li>)}</ul></>}
+
   <h2 id="check">{name.check}</h2>
   <p>{findable}</p>
   {lint.length > 0 && <ul>{lint.map(({ tool, rule, url, note }) => <li><a href={url}>{tool}</a>: <code>{rule}</code>{note && `. ${note}`}</li>)}</ul>}
   {detection.human_questions.length > 0 && <><p>Ask yourself:</p><ul>{detection.human_questions.map(q => <li>{q}</li>)}</ul></>}
 
-  {agent_rule && <><h2 id="agent">{name.agent}</h2><p>One rule to paste into your project's instructions, such as <code>AGENTS.md</code>:</p><pre><code>{agent_rule}</code></pre></>}
+  {agent_rule && <><p>Using a coding agent? Paste this into your project's instructions, such as <code>AGENTS.md</code>:</p><pre><code>{agent_rule}</code></pre></>}
 
   <h2 id="more">{name.more}</h2>
   <ul>

@@ -5,6 +5,11 @@ status: draft
 tags: [charts, calendars, progress, design]
 platforms: [web, ios, android, desktop, print]
 assumption: Time goes from left to right.
+card:
+  problem: 'The last step comes first'
+  lang: he
+  broken: '<div dir="rtl"><p dir="ltr"><span class="steps"><i>1</i><i>2</i><i>3</i></span></p></div>'
+  fixed: '<p dir="rtl"><span class="steps"><i>1</i><i>2</i><i>3</i></span></p>'
 affects:
   - who: People who read from right to left
     impact: A "before and after" reads as "after and before", and steps seem to start from the last one.

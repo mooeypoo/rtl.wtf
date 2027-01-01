@@ -12,8 +12,9 @@
 1. Copy a file from the same folder. The file name is the second half of the ID.
 2. Write `assumption` and `affects` first. If those are hard to write, it may not be a concept yet. The assumption is a full sentence that somebody could really think, and it makes sense on its own.
 3. Write the summary, in 280 characters or fewer. Assistants may show it without the rest.
-4. Add `samples` if the problem can be seen. Try them in a browser, and add the order you saw to the samples test in `tests/browsers.spec.js`.
-5. Run `npm run registry`, then `npm test`.
+4. Write the `card`: the problem in a few words, as the person who runs into it would say it, with a small broken and fixed picture. Lists show this.
+5. Add `samples` if the problem can be seen. Try them in a browser, and add the order you saw to the samples test in `tests/browsers.spec.js`.
+6. Run `npm run registry`, then `npm test`.
 
 Every fact needs a source that someone opened, or something we measured. Hebrew samples need Moriel's review. Samples in other languages need someone who reads them, see [question 9](open-questions.md).
 

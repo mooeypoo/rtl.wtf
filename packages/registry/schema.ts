@@ -20,6 +20,8 @@ export const concept = z.strictObject({
 
   /** The belief that breaks. A full sentence that makes sense with nothing around it. */
   assumption: text,
+  /** For lists: what it looks like to the person who runs into it, in a few words and a picture. */
+  card: z.strictObject({ problem: text.max(45), lang: z.enum(['en', 'he']), broken: text, fixed: text }),
   affects: z.array(z.strictObject({ who: text, impact: text })).min(1),
 
   /** Quotable on its own: assistants and llms.txt get this without the rest. */

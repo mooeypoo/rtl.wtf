@@ -1,12 +1,15 @@
 ---
 import { render } from 'astro:content'
+import { concepts } from '../../../concepts'
 import Article from '../../../layouts/Article.astro'
 import { wildPosts } from '../../../posts'
 
 export const getStaticPaths = async () => (await wildPosts()).map(post => ({ params: { slug: post.id }, props: { post } }))
 const { post } = Astro.props
+const problems = (await concepts()).filter(c => post.data.concepts.some(p => p.id === c.id))
 const { Content, headings } = await render(post)
 ---
 <Article {...post.data} description={post.data.summary} headings={headings} back={{ href: '/inthewild/', text: 'More BiDi in the Wild' }}>
   <Content />
+  {problems.map(c => <p class="tip"><strong>The problem behind this:</strong> <a href={`/c/${c.id}/`}>{c.data.card.problem}</a>, and how to fix it.</p>)}
 </Article>

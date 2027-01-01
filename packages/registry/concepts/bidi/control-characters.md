@@ -5,6 +5,11 @@ status: draft
 tags: [security, unicode, code-review]
 platforms: [any]
 assumption: What I see on the screen is the order the computer reads it in.
+card:
+  problem: 'Something invisible is in your code'
+  lang: en
+  broken: '<p dir="ltr"><code>"name"</code></p>'
+  fixed: '<p dir="ltr"><code>"\u202Ename"</code></p>'
 affects:
   - who: People who review code
     impact: A line can look harmless and do something else, because hidden characters moved its pieces around on the screen.

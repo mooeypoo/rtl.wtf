@@ -5,6 +5,11 @@ status: draft
 tags: [html, setup]
 platforms: [web, email]
 assumption: If a page is in Hebrew, the browser knows to start from the right.
+card:
+  problem: 'The whole page starts on the wrong side'
+  lang: he
+  broken: '<div dir="ltr"><p>ברוכים הבאים!</p><ul><li>קפה</li><li>תה</li></ul></div>'
+  fixed: '<div dir="rtl"><p>ברוכים הבאים!</p><ul><li>קפה</li><li>תה</li></ul></div>'
 affects:
   - who: People reading in Hebrew, Arabic, Persian or Urdu
     impact: Text, lists, tables and forms start from the wrong side, and periods land at the wrong end.

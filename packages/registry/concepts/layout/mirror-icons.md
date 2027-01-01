@@ -5,6 +5,11 @@ status: draft
 tags: [icons, css]
 platforms: [web, ios, android, desktop]
 assumption: An arrow to the left means "back" for everyone.
+card:
+  problem: '"Back" points forward'
+  lang: he
+  broken: '<p dir="rtl"><span class="back "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg> חזרה</span></p>'
+  fixed: '<p dir="rtl"><span class="back turned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg> חזרה</span></p>'
 affects:
   - who: People using an interface in a right-to-left language
     impact: The back button points forward and "next" points back, so they have to stop and think about every arrow.

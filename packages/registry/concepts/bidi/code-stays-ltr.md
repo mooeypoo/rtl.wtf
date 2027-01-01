@@ -5,6 +5,11 @@ status: draft
 tags: [code, numbers, html, css]
 platforms: [web, email]
 assumption: On a right-to-left page, everything should go right to left.
+card:
+  problem: 'A phone number changes its order'
+  lang: he
+  broken: '<p dir="rtl">טלפון: +1 555 010 0199</p>'
+  fixed: '<p dir="rtl">טלפון: <bdi dir="ltr">+1 555 010 0199</bdi></p>'
 affects:
   - who: Developers who read documentation in Hebrew, Arabic, Persian or Urdu
     impact: The dashes in a command move to its other end, and someone copies it down wrong.

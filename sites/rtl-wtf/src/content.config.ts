@@ -1,5 +1,5 @@
 import { concept } from '@rtl-works/registry/schema'
-import { defineCollection } from 'astro:content'
+import { defineCollection, reference } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
@@ -15,6 +15,8 @@ const post = z.object({
   /** Shown as written. Also sorts the lists, so it has to be a date JavaScript can read. */
   date: z.string().refine(text => !Number.isNaN(Date.parse(text)), 'Not a date'),
   tags: z.array(z.string()).default([]),
+  /** The problems that this is an example of, by ID. */
+  concepts: z.array(reference('concepts')).default([]),
 })
 
 const from = (folder: string) => `./src/content/${folder}`
