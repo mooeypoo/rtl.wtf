@@ -24,6 +24,8 @@ const fullTitle = title ? `${title} | ${siteName}` : `${siteName}: feel why righ
 const url = new URL(path, Astro.site).href
 const shareImage = new URL(`/share-${dir}.png`, Astro.site).href
 const menu = [
+  // The third one is for phones, to keep the menu on one line.
+  ['/explained/bidiintro.html', 'What is BiDi?', 'BiDi'],
   ['/explained/', 'Understand'],
   ['/inthewild/', 'In the wild'],
   ['/talks/', 'Talks'],
@@ -64,7 +66,9 @@ const menu = [
       {!home && <a class="logo" href="/"><Wordmark name={mark} /></a>}
       <span class="project">a <a href="https://moriel.tech">Moriel</a> project</span>
       <nav aria-label="Main">
-        {menu.map(([href, text]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{text}</a>)}
+        {menu.map(([href, text, short]) => (
+          <a href={href} aria-current={href === path ? 'page' : undefined}>{short ? <><span class="wide">{text}</span><span class="narrow">{short}</span></> : text}</a>
+        ))}
       </nav>
     </header>
     <main id="main" tabindex="-1">
@@ -84,6 +88,7 @@ const menu = [
   nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-inline-start: auto; }
   nav a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--ink); text-decoration: none; }
   nav a:hover, nav a[aria-current] { text-decoration: underline; }
+  .narrow { display: none; }
   main:focus { outline: none; }
 
   @media (width <= 820px) {
@@ -93,7 +98,8 @@ const menu = [
   /* Phones: the strip above has the logo and the credit, so only the menu is left. */
   @media (width <= 640px) {
     .head { padding-block: 0; }
-    .logo, .project { display: none; }
-    nav { flex: 1; flex-wrap: wrap; gap: 0 10px; justify-content: space-between; font-size: 1.0625rem; }
+    .logo, .project, .wide { display: none; }
+    .narrow { display: inline; }
+    nav { flex: 1; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; font-size: 1.0625rem; }
   }
 </style>

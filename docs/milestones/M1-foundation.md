@@ -43,6 +43,7 @@
 | rtl.works is "coming soon" text, not a link | There's no site there yet |
 | The "mirror or not" and AI chat demos have no "more" link | Their full versions come in M5 |
 | On phones, the header is one slim bar and the menu | Moriel: the old one took too much room. Who made it is in the footer, and what each site is for is at the end of every page |
+| The menu starts with "What is BiDi?" ("BiDi" on phones), and the home page links to it | Moriel: the article was hard to find |
 | The footer also links to Contact, the source code and the text license | Contact is in today's menu, but not in the approved one |
 | The 404's "!ho hU" is isolated | rtl.wtf moved its exclamation mark to the wrong end |
 | The history page lost two leftover `[wikilookup …]` codes | Planned fix, done early because the page moved |
