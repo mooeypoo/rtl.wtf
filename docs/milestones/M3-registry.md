@@ -56,13 +56,15 @@ Moriel's read: people want to know what BiDi is, what can go wrong and how to fi
 | A problem's own page | See it, fix it, then why | The fix used to be far down |
 | "a Moriel project" | "A @MorielTech project", in the footer, with more in About and the intro | Moriel's wording |
 
-**Waiting for Moriel: the talks.** moriel.tech has three of the four, and is missing the 2015 one. The linux.conf.au page here also has text boxes and an animated picture that moriel.tech doesn't. Once those have a place, the talk pages here redirect to moriel.tech. moriel.tech links to two of them, so those links change first.
+**The talks.** Moriel agreed to move them to moriel.tech. A pull request there adds the 2015 one and drops its two links to the talk pages here. Once it's live, the talk pages here redirect there. The linux.conf.au page also has text boxes and an animated picture, which need a place first (M4).
 
 ## Moriel's corrections, 2027-01-01
 
 - **Known language first.** The drafts recommended `dir="auto"` too freely. If the language is known, set `lang` and `dir`. `dir="auto"` and `<bdi>` are for when it isn't, and both guess wrong when Hebrew text starts with an English word.
 - **Control characters:** the page is gone for now. It told people to avoid something they sometimes need. See [topics for later](../later.md).
 - **Icons:** the page now says that some flip, some don't, and some are a choice.
+- **Icons, with examples:** seven icons drawn both ways, with what to do about each. The choices come from Moriel's slide "to flip or not to flip?".
+- **Home page demo:** usernames and reviews replace the numbered words.
 - **Fonts:** the example shows the same headline in two languages, with and without a Hebrew font.
 
 ## Learned while writing

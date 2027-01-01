@@ -37,6 +37,14 @@
 .sample svg path { fill: none; stroke: #111; stroke-width: 2; }
 .months { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 1.0625rem; text-align: center; }
 
+/* Icons, with what to do about each */
+.sample .which { table-layout: auto; }
+.prose .sample .which :is(th, td) { padding: 8px clamp(4px, 1vi, 14px); border-width: 0 0 1px; text-align: start; vertical-align: middle; overflow-wrap: normal; word-break: normal; }
+.sample .which th span { display: block; font-weight: 400; }
+.sample .which svg { inline-size: clamp(30px, 4vi, 40px); block-size: auto; }
+.sample .which path { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sample .which .solid { fill: #111; stroke: none; }
+
 /* Broken on purpose: these samples show what physical CSS does. */
 /* stylelint-disable-next-line logical-css/require-logical-properties -- shows the problem */
 .quote-physical { padding-left: 16px; border-left: 6px solid #b0005c; }
@@ -55,7 +63,7 @@
 .back svg { inline-size: 24px; block-size: 24px; fill: none; stroke: currentcolor; stroke-width: 3; }
 .icons { display: flex; gap: 34px; justify-content: center; }
 .icons svg { inline-size: 62px; block-size: 62px; fill: none; stroke: currentcolor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.back.turned svg, .icons .turned { transform: scaleX(-1); }
+.back.turned svg, .icons .turned, .which .turned { transform: scaleX(-1); }
 .steps { display: inline-flex; gap: 26px; font-weight: 700; }
 .steps i { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: #111; color: #fff; font-style: normal; }
 .steps i + i { background: #fff; color: #111; outline: 2px solid #111; outline-offset: -2px; }
