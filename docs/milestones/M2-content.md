@@ -1,6 +1,6 @@
 # M2: Every old page, moved
 
-**Status:** built and passing its checks. Waiting for Moriel's review. Started 2026-12-31.
+**Status:** launched 2027-01-01. Started 2026-12-31.
 
 **Goal:** the complete rtl.wtf and ltr.wtf, ready to launch.
 
@@ -17,7 +17,7 @@
 - [ ] Moriel has checked the speaker numbers below
 - [ ] "Last reviewed" dates, see below
 - [ ] Listened to with a screen reader
-- [ ] Launch: `redesign` merged into `main`, with Moriel's OK
+- [x] Launch: `redesign` merged into `main` by Moriel
 
 ## Speaker numbers, for Moriel to check
 
@@ -55,4 +55,4 @@ On [/intro/](../../sites/rtl-wtf/src/content/pages/intro.md). The sources are li
 
 ## Outcome
 
-To be written at launch.
+Live on rtl.wtf and ltr.wtf since 2027-01-01. Every page loads, and the old addresses we tried redirect. The unchecked items above are still open.

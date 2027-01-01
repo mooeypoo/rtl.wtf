@@ -10,6 +10,7 @@ import MirrorOrNot from '../components/demos/MirrorOrNot.vue'
 import TextBox from '../components/demos/TextBox.vue'
 import Base from '../layouts/Base.astro'
 import { description, isRtl, mark, twinUrl } from '../site'
+import '../styles/demos.css'
 import '../styles/home.css'
 ---
 <Base home>
@@ -52,28 +53,32 @@ import '../styles/home.css'
   </section>
 
   <section id="break-something">
-    <div class="intro"><h2>Go on, break something</h2><p>Four small things that go wrong every day when two directions meet.</p></div>
+    <div class="intro"><h2>Go on, break something</h2><p>Four small things that go wrong every day when two directions meet. <a href="/c/">See all the others</a></p></div>
     <div class="demos">
       <section class="demo blue fill" id="isolation">
         <h3>Words that won't stay in line</h3>
         <p>Follow the numbers. Each word brings its own direction, and it leaks into its neighbors.</p>
         <Isolation client:visible={{ rootMargin: '600px' }} />
+        <a href="/c/bidi.isolate-user-content/">Why this happens, and the fix</a>
         <a href="/explained/tools/multistringisolation.html">Play with isolation</a>
       </section>
       <section class="demo gold fill" id="mirror-or-not">
         <h3>Mirror it, or not?</h3>
         <p>The page flips. Should this flip with it?</p>
         <MirrorOrNot client:visible={{ rootMargin: '600px' }} />
+        <a href="/c/layout.mirror-icons/">What to flip, and how</a>
       </section>
       <section class="demo pink fill" id="text-box">
         <h3>The text box that won't turn around</h3>
         <TextBox client:visible={{ rootMargin: '600px' }} />
+        <a href="/c/bidi.dir-auto-on-inputs/">The fix is one word</a>
         <a href="/explained/bidiintro.html">Try more text boxes</a>
       </section>
       <section class="demo dark" id="chat">
         <h3>Your AI assistant, in Hebrew</h3>
         <p>A pretend chat. The same answer, shown two ways.</p>
         <Chat client:visible={{ rootMargin: '600px' }} />
+        <a href="/c/ai.chat-mixed-direction/">Why this happens, and the fix</a>
       </section>
     </div>
   </section>

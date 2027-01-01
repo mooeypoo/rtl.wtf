@@ -1,0 +1,30 @@
+---
+import { conceptGroups } from '../../concepts'
+import Article from '../../layouts/Article.astro'
+
+const groups = await conceptGroups()
+const headings = groups.map(({ name, title }) => ({ depth: 2, slug: name, text: title }))
+---
+<Article title="What goes wrong, and how to fix it" description="Right-to-left problems on the web, one short page each: what people assume, who runs into it, and the fix." headings={headings}>
+  <p>One problem per page. Each one starts with something that's easy to assume, and ends with what to do instead.</p>
+  {groups.map(({ name, title, concepts }) => (
+    <section aria-labelledby={name}>
+      <h2 id={name}>{title}</h2>
+      <ul class="concepts">
+        {concepts.map(c => <li><a href={`/c/${c.id}/`}>{c.data.title}</a><p>{c.data.assumption}</p></li>)}
+      </ul>
+    </section>
+  ))}
+</Article>
+
+<style>
+  section { margin-block-start: 3rem; }
+  h2 { margin: 0; }
+  ul.concepts { margin: 1.2rem 0 0; padding: 0; list-style: none; }
+  .concepts li + li { margin: 0; }
+  li { padding-block: 16px; border-block-start: 1px solid var(--line-strong); }
+  li a { color: var(--ink); font-weight: 700; font-size: 1.45rem; line-height: 1.3; }
+  li p { margin: .3rem 0 0; }
+  li p::before { content: "“"; }
+  li p::after { content: "”"; }
+</style>

@@ -1,18 +1,27 @@
 # Concept registry
 
-**Status:** planned for M3. The starting point is [Moriel's schema sketch](reference/registry-schema.md), which we follow. This page says how we'll implement it.
+**Status:** built in M3, with 15 drafts. [Moriel's schema sketch](reference/registry-schema.md) is the starting point, and [ADR-006](decisions/ADR-006-registry.md) lists where we differ.
 
-- **One Markdown file per concept**, at `packages/registry/concepts/<namespace>/<slug>.md`. Structured fields at the top, the long explanation below.
-- **One schema** checks the files in CI and generates the JSON Schema that other tools can use.
-- **IDs are permanent.** A list of published IDs is committed, and CI fails if one disappears. To retire a concept, mark it `deprecated` with `replaced_by`; its page redirects.
-- **CI fails** when a concept has no `assumption` or nobody in `affects`, uses an unknown namespace, or links to a concept that doesn't exist.
-- **Drafts are visible.** Our 15 seed concepts start as `draft`. Moriel reviews the wording before any becomes `stable`.
+- **One Markdown file per concept**, at `packages/registry/concepts/<namespace>/<slug>.md`. Structured fields at the top, the explanation below.
+- **Each one is a page** at `/c/<namespace>.<slug>/`, a line in `llms.txt`, and an entry in `build/registry.json` for the tools to come.
+- **IDs are permanent** once they're in `packages/registry/ids.txt`. To retire a concept, mark it `deprecated` with `replaced_by`, and add a redirect.
+- **Drafts say so on the page.** Moriel reviews the wording before any becomes `stable`.
 
-## Adding a concept (from M3)
+## Adding a concept
 
-1. Copy the template into the right namespace folder. The file name is the slug.
-2. Write the `assumption` and `affects` fields first. If those are hard to write, it may not be a concept yet.
-3. Fill in the summary, in 280 characters or fewer, and at least one of `learn` or `fix`.
-4. Run the registry check, then open a pull request.
+1. Copy a file from the same folder. The file name is the second half of the ID.
+2. Write `assumption` and `affects` first. If those are hard to write, it may not be a concept yet. The assumption is a full sentence that somebody could really think, and it makes sense on its own.
+3. Write the summary, in 280 characters or fewer. Assistants may show it without the rest.
+4. Add `samples` if the problem can be seen. Try them in a browser, and add the order you saw to the samples test in `tests/browsers.spec.js`.
+5. Run `npm run registry`, then `npm test`.
 
-Hebrew samples need Moriel's review. Arabic samples need a native reader, see [question 9](open-questions.md).
+Every fact needs a source that someone opened, or something we measured. Hebrew samples need Moriel's review. Samples in other languages need someone who reads them, see [question 9](open-questions.md).
+
+## Approving a concept
+
+Change `status` to `stable` and add who read it and when:
+
+```yaml
+status: stable
+reviewed: { date: 2027-01-15, by: moriel }
+```

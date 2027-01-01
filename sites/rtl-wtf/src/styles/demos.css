@@ -1,0 +1,8 @@
+/* What every demo shares, wherever it is. */
+.demo-body { display: flex; flex-direction: column; gap: 16px; align-items: start; align-self: stretch; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
+.pick legend { padding: 0 0 8px; font-size: 1.2rem; }
+.pick button { min-block-size: 46px; padding-inline: 16px; border: 2px solid currentcolor; border-radius: 8px; background: none; font-weight: 700; cursor: pointer; }
+.pick button[aria-pressed="true"] { border-color: var(--on-fill); background: var(--on-fill); color: #fff; }
+.dark .pick button { border-color: var(--line-strong); }
+.dark .pick button[aria-pressed="true"] { background: var(--ink); color: var(--on-fill); }

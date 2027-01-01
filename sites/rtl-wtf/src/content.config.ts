@@ -1,3 +1,4 @@
+import { concept } from '@rtl-works/registry/schema'
 import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
@@ -19,6 +20,11 @@ const post = z.object({
 const from = (folder: string) => `./src/content/${folder}`
 
 export const collections = {
+  // bidi/html-dir-lang.md is bidi.html-dir-lang, at /c/bidi.html-dir-lang/
+  concepts: defineCollection({
+    loader: glob({ pattern: '*/*.md', base: '../../packages/registry/concepts', generateId: ({ entry }) => entry.replace(/\.md$/, '').replace('/', '.') }),
+    schema: concept,
+  }),
   explained: defineCollection({ loader: glob({ pattern: '*.md', base: from('explained') }), schema: page }),
   pages: defineCollection({ loader: glob({ pattern: '*.md', base: from('pages') }), schema: page }),
   // Addresses don't have the date that the file names start with.
