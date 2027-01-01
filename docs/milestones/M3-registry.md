@@ -63,7 +63,7 @@ Moriel's read: people want to know what BiDi is, what can go wrong and how to fi
 - **Known language first.** The drafts recommended `dir="auto"` too freely. If the language is known, set `lang` and `dir`. `dir="auto"` and `<bdi>` are for when it isn't, and both guess wrong when Hebrew text starts with an English word.
 - **Control characters:** the page is gone for now. It told people to avoid something they sometimes need. See [topics for later](../later.md).
 - **Icons:** the page now says that some flip, some don't, and some are a choice.
-- **Icons, with examples:** seven icons drawn both ways, with what to do about each. The choices come from Moriel's slide "to flip or not to flip?".
+- **Icons, with examples:** eight icons drawn both ways, with what to do about each. Undo and redo get their own explanation, because each one flips into the other. The choices come from Moriel's slide "to flip or not to flip?".
 - **Home page demo:** usernames and reviews replace the numbered words.
 - **Fonts:** the example shows the same headline in two languages, with and without a Hebrew font.
 
