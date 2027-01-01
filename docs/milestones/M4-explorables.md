@@ -134,7 +134,7 @@ In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each 
 - **Mangled is relative to the direction of the sentence**, so each version is compared with a correct one in the same direction.
 - [`play/carry.ts`](../../sites/rtl-wtf/src/play/carry.ts) takes the text along on a flip. Analytics, if we ever add any, must not record the part after the `#`.
 - Every tab ends with a note that this breaks on both sites, and that a site doesn't have to be flipped to break (Moriel, 2027-01-01).
-- [`tests/playground.spec.js`](../../tests/playground.spec.js) has the order of 16 texts on both sites, and a test for each rule about what people type. It runs in all three browser engines.
+- [`tests/browsers.spec.js`](../../tests/browsers.spec.js) checks where text lands, in all three browser engines. [`tests/playground.spec.js`](../../tests/playground.spec.js) checks that typed text stays safe.
 - Emoji get their own look later, see [topics for later](../later.md).
 
 **New Hebrew for Moriel to check:** `דנה כהן 4821 joined`, and the buttons שלום (hello), דנה (Dana, a name) and מה שלומך? (how are you?). In Isolation: במלאי (in stock). In Signing up: דָּנָה (Dana, with vowel marks). In Signs: לגילאי 6-36 חודשים (for ages 6-36 months).

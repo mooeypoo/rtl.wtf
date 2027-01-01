@@ -3,7 +3,7 @@
 **Status (2027-01-01)**
 1. The new rtl.wtf and ltr.wtf are live. That was [M2](milestones/M2-content.md), and a few of its checks are still open.
 2. [M3](milestones/M3-registry.md), the concept pages, is live too. Its pages are drafts until Moriel approves each one.
-3. [M4](milestones/M4-explorables.md), the playground, is live. [M5](milestones/M5-more-to-play-with.md), more to play with, is being built.
+3. [M4](milestones/M4-explorables.md), the playground, is live, and so are two more tabs from [M5](milestones/M5-more-to-play-with.md). **Work is paused there.** The rest of the [roadmap](roadmap.md) is for later, if ever.
 4. Waiting on Moriel: approving each concept so it stops being a draft, and the questions marked "Before M3", "Before M4" and "Before M5".
 
 | File | What's in it |

@@ -22,6 +22,16 @@ npm run preview      # rtl on localhost:4401, ltr on localhost:4402
 
 `npm test` runs everything: the concept registry, CSS rules, types, both builds, and the browser tests. The first time, run `npx playwright install chromium firefox`.
 
+This is a playground, so the browser tests are few on purpose. They check that:
+
+- every page opens without errors, is accessible (axe), and fits on a phone
+- both sites have the same pages, and the flip works
+- links, redirects and old addresses work
+- text lands where the pages say it does, in Chromium, Firefox and WebKit (Safari's engine)
+- what people type is only shown as text, and is never sent or saved
+
+They don't check small layout details, or every button. Add a test when a page would tell people something untrue without it, or when something broke that nobody would notice.
+
 ## Where things are
 
 | | |

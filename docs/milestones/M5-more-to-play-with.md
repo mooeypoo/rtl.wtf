@@ -1,6 +1,6 @@
 # M5: More to play with
 
-**Status:** active since 2027-01-01. Each step is its own pull request into `main`, and merging it publishes it.
+**Status:** stopped on 2027-01-01, with Icons and AI chat live. Moriel: keep the other steps as something to consider in the future. Steps 3 to 5 have no date, and nobody is working on them.
 
 **Goal:** every demo on the home page has its full version in the playground, and people can send in things they found in the wild.
 
