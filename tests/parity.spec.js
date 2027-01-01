@@ -53,9 +53,9 @@ test('at the top of a page, the flip has no section', async ({ page }) => {
 })
 
 test('a preview flips to the other preview, and the live site to the live site', () => {
-  const preview = { CONTEXT: 'deploy-preview', REVIEW_ID: '12' }
-  expect(resolveTwin('rtl', preview)).toBe('https://deploy-preview-12--ltrwtf.netlify.app')
-  expect(resolveTwin('ltr', preview)).toBe('https://deploy-preview-12--rtlwtf.netlify.app')
-  expect(resolveTwin('rtl', { CONTEXT: 'production' })).toBe('https://ltr.wtf')
+  const preview = (CONTEXT, DEPLOY_PRIME_URL) => ({ CONTEXT, DEPLOY_PRIME_URL })
+  expect(resolveTwin('rtl', preview('deploy-preview', 'https://deploy-preview-12--rtlwtf.netlify.app'))).toBe('https://deploy-preview-12--ltrwtf.netlify.app')
+  expect(resolveTwin('ltr', preview('branch-deploy', 'https://redesign--ltrwtf.netlify.app'))).toBe('https://redesign--rtlwtf.netlify.app')
+  expect(resolveTwin('rtl', preview('production', 'https://main--rtlwtf.netlify.app'))).toBe('https://ltr.wtf')
   expect(resolveTwin('ltr', {})).toBe('https://rtl.wtf')
 })

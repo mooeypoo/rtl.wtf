@@ -6,9 +6,9 @@
 
 **Out of scope:** the other old pages (M2), new demos (M4, M5), rtl.works (M6).
 
-## Don't merge this to `main` before M2
+## Merges into `redesign`, not `main`
 
-`main` publishes to the live sites. Until M2 is done, most menu links lead to pages that haven't moved. M2 continues on top of this branch, and both go live together.
+`main` publishes to the live sites. Until M2 is done, most menu links lead to pages that haven't moved. So M1 and M2 merge into the `redesign` branch, and merging `redesign` into `main` is the launch. After that, `redesign` goes away.
 
 ## Acceptance criteria
 

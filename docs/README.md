@@ -5,7 +5,7 @@
 2. M1 (the foundation) is built on the `m1-foundation` branch and passes its checks. Nothing has been deployed. See [M1](milestones/M1-foundation.md).
 3. Next: a preview for Moriel, then M2, which moves the other old pages.
 4. Waiting on Moriel: the questions marked "before M2", in [open questions](open-questions.md).
-5. The live sites still run the old VuePress build. M1 must not reach `main` before M2 is done.
+5. The live sites still run the old VuePress build. Work merges into `redesign` until M2 is done; merging that into `main` is the launch.
 
 | File | What's in it |
 |---|---|

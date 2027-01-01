@@ -5,8 +5,9 @@ const NETLIFY_NAMES = { rtl: 'rtlwtf', ltr: 'ltrwtf' }
 export function resolveTwin(dir, env) {
   const other = dir === 'rtl' ? 'ltr' : 'rtl'
   if (env.TWIN_URL) return env.TWIN_URL
-  if (env.CONTEXT === 'deploy-preview' && env.REVIEW_ID) {
-    return `https://deploy-preview-${env.REVIEW_ID}--${NETLIFY_NAMES[other]}.netlify.app`
+  // Previews of pull requests and branches: the same address, on the other Netlify site.
+  if (env.CONTEXT && env.CONTEXT !== 'production' && env.DEPLOY_PRIME_URL) {
+    return env.DEPLOY_PRIME_URL.replace(`--${NETLIFY_NAMES[dir]}.`, `--${NETLIFY_NAMES[other]}.`)
   }
   return `https://${other}.wtf`
 }
