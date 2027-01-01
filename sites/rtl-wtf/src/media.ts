@@ -1,6 +1,5 @@
-// GIFs and videos. Without JavaScript, both stay as pictures.
-
-// GIFs play unless the reader's system asks for less motion. Any GIF's button stops or plays all
+// Without JavaScript, GIFs stay as pictures.
+// They play unless the reader's system asks for less motion. Any GIF's button stops or plays all
 // of them, and that choice is remembered, in this browser only.
 const gifs = [...document.querySelectorAll<HTMLElement>('.gif')].map(figure => ({
   figure,
@@ -57,20 +56,4 @@ if (gifs.length) {
     draw()
   })
   draw()
-}
-
-for (const figure of document.querySelectorAll<HTMLElement>('.video')) {
-  const button = figure.querySelector('button')!
-  button.hidden = false
-  button.addEventListener('click', () => {
-    const { video, start, title } = figure.dataset
-    const frame = document.createElement('iframe')
-    frame.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&start=${start}`
-    frame.title = title!
-    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
-    frame.allowFullscreen = true
-    figure.querySelector('img')!.replaceWith(frame)
-    button.remove()
-    frame.focus()
-  })
 }
