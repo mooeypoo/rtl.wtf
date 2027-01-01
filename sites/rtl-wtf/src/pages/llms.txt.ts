@@ -1,12 +1,12 @@
 import { getCollection } from 'astro:content'
 import { conceptGroups } from '../concepts'
-import { addressOf, talks, wildPosts } from '../posts'
+import { addressOf, wildPosts } from '../posts'
 import { description } from '../site'
 
 // A plain list of what's here, for AI assistants. Addresses are rtl.wtf on both sites.
 export async function GET() {
   const line = (title: string, path: string, about: string) => `- [${title}](https://rtl.wtf${path}): ${about}`
-  const posts = (list: Awaited<ReturnType<typeof talks | typeof wildPosts>>) => list.map(p => line(p.data.title, addressOf(p), p.data.summary))
+  const posts = (await wildPosts()).map(p => line(p.data.title, addressOf(p), p.data.summary))
   const articles = (await getCollection('explained')).map(a => line(a.data.title, `/explained/${a.id}.html`, a.data.description))
   const concepts = (await conceptGroups()).flatMap(group => group.concepts).map(c => line(c.data.title, `/c/${c.id}/`, c.data.summary))
   return new Response(`# RTL:WTF
@@ -29,11 +29,10 @@ ${line('RTL Resources', '/explained/', 'Everything above, and good places to rea
 
 ## Real-life examples
 
-${posts(await wildPosts()).join('\n')}
+${posts.join('\n')}
 
 ## Talks
 
 - [Wait, ?tahW: The Twisted Road to Right-to-Left Language Support](https://moriel.tech/talks/wait-tahw): Every version of the talk, with videos.
-${posts(await talks()).join('\n')}
 `)
 }

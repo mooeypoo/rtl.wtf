@@ -41,7 +41,7 @@ The above makes sense in the general term, and that acts exactly like the Unicod
 | ---- | -------|
 |`This is English with a Hebrew date <span dir="rtl">נובמבר</span> 2016.`|<span dir="ltr">This is English with a Hebrew date <span dir="rtl">נובמבר</span> 2016.</span>|
 
-The Bidirectional algorithm can’t tell on its own whether the text means the first example or the second, so it gives us the option of isolating what we need and define it ourselves. This is a good idea that is severely underutilized online, especially in the cases of displaying multilingual dates (you can see more about those examples [in my video lectures](/talks/2016-11-02-linux-conf-au.html).)
+The Bidirectional algorithm can’t tell on its own whether the text means the first example or the second, so it gives us the option of isolating what we need and define it ourselves. This is a good idea that is severely underutilized online, especially in the cases of displaying multilingual dates (you can see more about those examples [in my video lectures](https://moriel.tech/talks/wait-tahw).)
 
 ## Supporting BiDi with user-generated content
 

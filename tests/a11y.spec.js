@@ -22,7 +22,7 @@ for (const dir of dirs) {
         await wake(page)
 
         expect(await problems(page)).toEqual([])
-        for (const button of await page.locator('main button:not(.video button)').all()) if (await button.isVisible()) await button.click()
+        for (const button of await page.locator('main button').all()) if (await button.isVisible()) await button.click()
         expect(await problems(page), 'after using the demos').toEqual([])
 
         // Sideways scrolling, also with the spacing WCAG says readers may set.

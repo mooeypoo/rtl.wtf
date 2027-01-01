@@ -34,9 +34,4 @@ export const collections = {
     loader: glob({ pattern: '*.md', base: from('wild'), generateId: ({ entry }) => entry.replace(/^\d{4}-\d{2}-\d{2}-|\.md$/g, '') }),
     schema: post,
   }),
-  // Talk addresses do, and they're lowercase.
-  talks: defineCollection({
-    loader: glob({ pattern: '*.md', base: from('talks'), generateId: ({ entry }) => entry.replace(/\.md$/, '').toLowerCase() }),
-    schema: post,
-  }),
 }

@@ -34,8 +34,6 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
-        // Talk videos. Nothing loads from here until someone presses play.
-        "frame-src https://www.youtube-nocookie.com",
         "base-uri 'self'",
         "form-action 'self'",
         "object-src 'none'",

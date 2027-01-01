@@ -86,20 +86,6 @@ for (const dir of dirs) {
   })
 }
 
-test('YouTube loads only after pressing play', async ({ page }) => {
-  const outside = []
-  await page.route(/youtube/, (route) => {
-    outside.push(route.request().url())
-    return route.fulfill({ contentType: 'text/html', body: 'video' })
-  })
-  await page.goto(`${origins.rtl}/talks/2016-11-02-linux-conf-au.html`)
-  await page.locator('.video').scrollIntoViewIfNeeded()
-  expect(outside).toEqual([])
-  await page.getByRole('button', { name: 'Play the video' }).click()
-  await expect(page.locator('.video iframe')).toHaveAttribute('title', 'LCA: Wait, ?tahW')
-  await expect.poll(() => outside[0]).toContain('youtube-nocookie.com/embed/OCQd02hORJQ?autoplay=1')
-})
-
 const gifsOn = async (page) => {
   const first = page.locator('.gif').first(), last = page.locator('.gif').last()
   return { first, last, moving: /-moving\.webp$/, still: /(?<!-moving)\.webp$/, src: gif => gif.locator('img') }
@@ -119,7 +105,7 @@ test('GIFs play by themselves, and one button stops them all, for good', async (
   await expect(last.getByRole('button', { name: 'Play animations' })).toBeVisible()
   await expect(src(last)).toHaveAttribute('src', still)
 
-  await page.goto(`${origins.ltr}/talks/2016-11-02-linux-conf-au.html`)
+  await page.goto(`${origins.ltr}/explained/animated-bmp.html`)
   await page.locator('.gif').scrollIntoViewIfNeeded()
   await expect(page.getByRole('button', { name: 'Play animations' })).toBeVisible()
   await expect(src(page.locator('.gif'))).toHaveAttribute('src', still)
@@ -190,6 +176,14 @@ const drawn = locator => locator.evaluate((el) => {
 })
 
 for (const dir of dirs) {
+  test(`${dir}: one invisible character turns the file name around`, async ({ page }) => {
+    await page.goto(`${origins[dir]}/explained/animated-bmp.html`)
+    const names = page.locator('td code')
+    await expect(names.nth(1)).toHaveText('\u202Epmb.gif')
+    expect(await drawn(names.nth(0))).toBe('pmb.gif')
+    expect(await drawn(names.nth(1))).toBe('fig.bmp')
+  })
+
   test(`${dir}: the samples on concept pages do what they say`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     const samples = async (id) => {

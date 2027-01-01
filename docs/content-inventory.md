@@ -19,7 +19,7 @@ Every address that works today, checked on both live domains on 2026-12-31. All 
 | `/talks/` | `talks/README.md` | Redirects to moriel.tech/talks | ☑ |
 | `/talks/2018-08-23-bidi-wat.html` | `talks/2018-08-23-BiDi-WAT.md` | Redirects to moriel.tech/talks/wait-tahw | ☑ |
 | `/talks/2017-10-30-strangeloop.html` | `talks/2017-10-30-Strangeloop.md` | Redirects to moriel.tech/talks/wait-tahw | ☑ |
-| `/talks/2016-11-02-linux-conf-au.html` | `talks/2016-11-02-linux-conf-au.md` | Keep, with its text boxes, GIF and script, until those have another place | ☑ |
+| `/talks/2016-11-02-linux-conf-au.html` | `talks/2016-11-02-linux-conf-au.md` | Redirects to moriel.tech/talks/wait-tahw, which has its summary. The GIF and script are in `/explained/animated-bmp.html`, and the bidi intro has text boxes like its three | ☑ |
 | `/talks/2015-11-02-wikimedia.html` | `talks/2015-11-02-Wikimedia.md` | Redirects to moriel.tech/talks/wait-tahw | ☑ |
 | `/contact/` | `contact/README.md` | Keep, slimmer. Questions 1 and 2 | ☑ |
 | `/tags.html` | `tags.md` | Keep | ☑ |

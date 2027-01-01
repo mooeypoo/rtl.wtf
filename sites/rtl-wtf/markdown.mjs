@@ -48,25 +48,20 @@ export const tipBoxes = {
 }
 
 /**
- * Two blocks that media.ts brings to life. GIFs play by themselves, unless the reader's system
- * asks for less motion. Videos wait for someone to press play.
- *   ::gif[What it shows]{file=name}              the GIF is public/gifs/name.gif
- *   ::video[Title]{id=... start=60 image=/...}   on YouTube, which only loads after the press
+ * A block that media.ts brings to life. GIFs play by themselves, unless the reader's system
+ * asks for less motion.
+ *   ::gif[What it shows]{file=name}   the GIF is public/gifs/name.gif
  */
 export const mediaBlocks = {
   name: 'media-blocks',
   leafDirective(node, ctx) {
     const label = escape(ctx.textContent(node))
-    const { file, id, start, image } = node.attributes ?? {}
+    const { file } = node.attributes ?? {}
     if (node.name === 'gif') {
       const { width, height, light, moving } = sizeOf(`/gifs/${file}.gif`)
       const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4v16l13-8z"/><path class="stop" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
       ctx.replaceNode(node, { type: 'html', value: `<figure class="gif"><img src="${light}" data-moving="${moving}" alt="${label}" width="${width}" height="${height}" loading="lazy"><button type="button" hidden>${icon}</button></figure>` })
-    } else if (node.name === 'video') {
-      const { width, height, light } = sizeOf(image)
-      const watch = `https://www.youtube.com/watch?v=${id}${start ? `&amp;t=${start}s` : ''}`
-      ctx.replaceNode(node, { type: 'html', value: `<figure class="video" data-video="${id}" data-start="${start ?? 0}" data-title="${label}"><img src="${light ?? image}" alt="" width="${width}" height="${height}" loading="lazy"><figcaption><button type="button" hidden>Play the video</button> <span>Playing it here loads YouTube. You can also <a href="${watch}">watch it on YouTube</a>.</span></figcaption></figure>` })
-    } else throw new Error(`Unknown block "::${node.name}". Only "::gif" and "::video" exist.`)
+    } else throw new Error(`Unknown block "::${node.name}". Only "::gif" exists.`)
   },
 }
 
