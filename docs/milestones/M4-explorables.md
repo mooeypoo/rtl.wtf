@@ -1,6 +1,6 @@
 # M4: The playground
 
-**Status:** live since 2027-01-01 with Mixed text, Isolation, Signing up and Signs. The links from other pages are the last step.
+**Status:** live since 2027-01-01 with Mixed text, Isolation, Signing up and Signs. Everything is built. Moriel still has Hebrew to check.
 
 **Goal:** one place to play with mixed-direction text, one topic at a time, with ready-made Hebrew for people who can't type any.
 
