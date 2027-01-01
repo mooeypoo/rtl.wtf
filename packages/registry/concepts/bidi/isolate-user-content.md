@@ -1,0 +1,57 @@
+---
+id: bidi.isolate-user-content
+title: Isolate names, titles and anything else people typed
+status: draft
+tags: [user-content, html]
+platforms: [web, email, terminal]
+assumption: I can drop someone's name into my sentence, and the sentence will stay as I wrote it.
+affects:
+  - who: People whose names or posts are in Hebrew, Arabic, Persian or Urdu
+    impact: Their name pulls in the punctuation and numbers next to it, so the line with their name is the one that looks broken.
+  - who: Everyone else reading that page
+    impact: The numbers can end up next to the wrong thing, and nothing says so.
+summary: When you put a name, a title or any text you didn't write into a sentence, wrap it in <bdi>. Otherwise its direction leaks out, and moves the punctuation and numbers around it.
+questions:
+  - Why is the username in my notification scrambled?
+  - Why did the number jump to the other side of the name?
+  - Should I use bdi or dir="auto"?
+samples:
+  - caption: Just dropped in
+    works: false
+    dir: ltr
+    lang: en
+    html: <p>Blue Door - 3 reviews</p><p><span lang="he">קפה תמר</span> - 3 reviews</p>
+  - caption: In a <bdi>
+    works: true
+    dir: ltr
+    lang: en
+    html: <p><bdi>Blue Door</bdi> - 3 reviews</p><p><bdi lang="he">קפה תמר</bdi> - 3 reviews</p>
+explorable: isolation
+detection:
+  level: partial
+  human_questions:
+    - Where do you show names, titles or messages inside a sentence?
+    - Have you tried it with a Hebrew or Arabic name?
+fixes:
+  - context: html
+    before: <p>{{ name }} - {{ count }} reviews</p>
+    after: <p><bdi>{{ name }}</bdi> - {{ count }} reviews</p>
+  - context: plain text
+    after: '`\u2068${name}\u2069 - ${count} reviews`'
+    note: For notifications, page titles and other places with no HTML. These two invisible characters do what <bdi> does.
+agent_rule: Wrap any text that a person typed, or that could be in another language, in <bdi> when it goes inside a sentence. Where there's no HTML, put it between U+2068 and U+2069.
+standards:
+  - { title: "HTML: the bdi element", url: "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdi-element" }
+  - { title: "Unicode Bidirectional Algorithm", url: "https://www.unicode.org/reports/tr9/" }
+sources:
+  - { title: "W3C: Inline markup and bidirectional text", url: "https://www.w3.org/International/articles/inline-bidi-markup/" }
+related: [bidi.neutral-characters, bidi.dir-auto-on-inputs, bidi.control-characters]
+---
+
+Nothing is wrong with the name, or with your sentence. The trouble is what sits between them. Spaces, dashes and numbers have no strong direction of their own, so they take it from their neighbors. Put a Hebrew name next to them, and they join the Hebrew.
+
+`<bdi>` draws a line around the name. Inside, the text goes whichever way it needs to. Outside, the browser treats it as one neutral object, so it can't pull anything along.
+
+`<bdi>` and `dir="auto"` do the same job here. Use `<bdi>` inside a sentence. Use `dir="auto"` when the text already has its own element, such as a heading or a list item.
+
+It also happens in the wild: [in a phone's inbox](/wild/mangled-subject-gmail/), and [in a database table](/wild/mixed-content-terminal/).

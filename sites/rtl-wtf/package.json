@@ -12,6 +12,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.1",
     "@astrojs/vue": "7.1.7",
+    "@rtl-works/registry": "0.0.0",
     "@rtl-works/tokens": "0.0.0",
     "@rtl-works/ui": "0.0.0",
     "astro": "7.5.8",

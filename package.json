@@ -22,11 +22,12 @@
     "build:both": "node scripts/build-both.mjs",
     "preview": "node scripts/serve.mjs",
     "brand": "node packages/ui/make-brand.mjs",
+    "registry": "node packages/registry/check.ts",
     "stills": "node scripts/make-stills.mjs",
     "lint": "stylelint \"{packages,sites}/**/*.{css,astro,vue}\"",
     "typecheck": "SITE_DIR=rtl npm run check -w sites/rtl-wtf",
     "test:browser": "playwright test",
-    "test": "npm run lint && npm run typecheck && npm run build:both && npm run test:browser"
+    "test": "npm run registry && npm run lint && npm run typecheck && npm run build:both && npm run test:browser"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
