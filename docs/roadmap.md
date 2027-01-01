@@ -8,8 +8,8 @@ Status is one of: planned, active, blocked, done. Phases follow the brief; the m
 | [M1](milestones/M1-foundation.md) | 2–3. rtl.wtf | Foundation: workspace, Astro, tokens, wordmarks, top strip, footer, the flip, automated checks | An empty but real rtl.wtf and ltr.wtf, home page included | done, 2027-01-01 |
 | [M2](milestones/M2-content.md) | 2–3. rtl.wtf | Every existing page moved, every old URL checked, all ten quick fixes done | The complete site on both directions. **First launch, with Moriel's OK** | done, launched 2027-01-01 |
 | [M3](milestones/M3-registry.md) | 3. rtl.wtf | Registry: schema, CI rules, 14 drafted concepts, `/c/<id>` pages, `llms.txt` from data | Concept pages to review for wording | **live** since 2027-01-01, pages still drafts |
-| [M4](milestones/M4-explorables.md) | 3. rtl.wtf | The playground: mixed text, isolation, text boxes, signing up, signs and numbers | Five topics to play with | **active**, building |
-| M5 | 3. rtl.wtf | Explorables 2: mirror or not, streaming chat, "Ask an AI for CSS", invisible characters. Gallery format and submissions | The finished rtl.wtf | planned |
+| [M4](milestones/M4-explorables.md) | 3. rtl.wtf | The playground: mixed text, isolation, signing up, signs | Four topics to play with | **live** since 2027-01-01 |
+| [M5](milestones/M5-more-to-play-with.md) | 3. rtl.wtf | More to play with: icons, AI chat, "Ask an AI for CSS", invisible characters. Gallery format and submissions | The finished rtl.wtf | **active**, building |
 | M6 | 4. rtl.works | The site, the checks package, the physical-to-logical converter, the string pack | Converter and strings | planned |
 | M7 | 4. rtl.works | Readiness check (paste and upload) with graded findings and "what we can't check" | A report on your own code | planned |
 | M8 | 4. rtl.works | Setup guides, resources, concept pages | The complete v1. **rtl.works launch, with Moriel's OK** | planned |

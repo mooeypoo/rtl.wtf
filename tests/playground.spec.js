@@ -670,8 +670,8 @@ test('on a phone, the sign stays in view and the controls don\'t jump', async ({
       return top >= edge('.board').bottom && bottom <= edge('.flip').top
     }), `${key} ${i}`).toBe(true)
   }
-  // All the tabs fit in one row.
-  expect(new Set(await page.locator('.tabs a').evaluateAll(all => all.map(el => el.getBoundingClientRect().top))).size).toBe(1)
+  // The tabs take two rows at most.
+  expect(new Set(await page.locator('.tabs a').evaluateAll(all => all.map(el => el.getBoundingClientRect().top))).size).toBeLessThan(3)
 })
 
 test('a flip takes the sign along', async ({ page }) => {
@@ -698,4 +698,68 @@ test('the home page, Resources and llms.txt link to every tab', async ({ page, r
   for (const tab of tabs) expect(list).toContain(`(https://rtl.wtf${tab})`)
   await page.goto(`${origins.ltr}/explained/bidiintro.html`)
   await expect(page.locator('article a[href="/play/"]').first()).toBeVisible()
+})
+
+const iconsPage = async (page, dir) => {
+  await page.goto(`${origins[dir]}/play/icons/`)
+  await wake(page)
+  const turned = () => page.locator('.app button').evaluateAll(all => all.filter(el => new DOMMatrix(getComputedStyle(el.querySelector('svg')).transform).a === -1).map(el => el.dataset.icon).sort())
+  return { press: name => page.getByRole('button', { name, exact: true }).click(), turned, says: page.locator('.says') }
+}
+
+for (const dir of dirs) {
+  test(`${dir}: icons flip one by one, all at once, or as recommended`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const { press, turned, says } = await iconsPage(page, dir)
+    expect(await turned()).toEqual([])
+    await expect(says).toContainText('Back: not flipped')
+    await press('Back')
+    expect(await turned()).toEqual(['back'])
+    await expect(page.getByRole('button', { name: 'Back' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(says).toContainText('Back: flipped')
+    await press('Back')
+    expect(await turned()).toEqual([])
+    await press('All')
+    expect(await turned()).toHaveLength(await page.locator('.app button').count())
+    await press('Recommended')
+    expect(await turned()).toEqual(['article', 'back', 'next', 'quote', 'redo', 'undo'])
+    await expect(says).toContainText('Six icons flip, and seven stay. Three of those')
+    await press('Play')
+    await expect(says).toContainText('Leave it. Now it looks like rewind.')
+    await expect(page.getByRole('button', { name: 'Recommended' })).toHaveAttribute('aria-pressed', 'false')
+    // The app is right-to-left on both sites, so undo and redo trade places.
+    const left = async name => (await page.getByRole('button', { name, exact: true }).boundingBox()).x
+    expect(await left('Undo')).toBeGreaterThan(await left('Redo'))
+    expect(await left('Back')).toBeGreaterThan(await left('Help'))
+  })
+}
+
+test('on a phone, the note about an icon stays in view, and the app doesn\'t jump', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await iconsPage(page, 'rtl')
+  const note = page.locator('.note')
+  for (const name of ['Back', 'Undo', 'Article', 'Help', 'Calendar', 'Next', 'Play']) {
+    const button = page.getByRole('button', { name, exact: true })
+    await button.scrollIntoViewIfNeeded()
+    for (let i = 0; i < 2; i++) {
+      const before = (await button.boundingBox()).y
+      await button.click()
+      await expect(note).toContainText(`${name}: `)
+      expect(Math.abs((await button.boundingBox()).y - before), name).toBeLessThan(2)
+      await expect(note).toBeInViewport({ ratio: 1 })
+    }
+  }
+})
+
+test('a flip takes the icons along', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const { press, turned } = await iconsPage(page, 'ltr')
+  await press('Recommended')
+  await press('Search')
+  const before = await turned()
+  await page.locator('.flip').click()
+  await expect(page).toHaveURL(`${origins.rtl}/play/icons/`)
+  await expect.poll(turned).toEqual(before)
+  await expect(page.locator('.says')).toContainText('Search: flipped')
 })

@@ -35,7 +35,7 @@ const findable = {
   human: 'No tool can find this. It needs someone who looks.',
 }[detection.level]
 const stories = (await wildPosts()).filter(post => post.data.concepts.some(c => c.id === entry.id))
-const play = topics.filter(t => t.concept === entry.id)
+const play = topics.filter(t => t.concepts.includes(entry.id))
 const seeIt = samples.length > 0 || photos.length > 0 || explorable
 const sections = [
   seeIt && ['see-it', 'See it'],
@@ -78,7 +78,7 @@ const name = Object.fromEntries(sections)
     </div>
   )}
 
-  {play.length > 0 && <p>Try it with your own text: {play.map((t, i) => <>{i > 0 && ', '}<a href={t.href}>{t.title}</a></>)}</p>}
+  {play.length > 0 && <p>Try it in the playground: {play.map((t, i) => <>{i > 0 && ', '}<a href={t.href}>{t.title}</a></>)}</p>}
 
   {fixes.length > 0 && <h2 id="fix">{name.fix}</h2>}
   {fixes.map(({ context, before, after, note }) => (

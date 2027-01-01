@@ -15,11 +15,12 @@ Short pages, one problem each, with examples and fixes: [see all of them](/c/).
 
 ## RTL tools, helpers and demos
 
-- The playground, where you can break your own text:
+- The playground, where you can break things yourself:
   - [Mixed text](/play/): see which pieces change places
   - [Isolation](/play/isolation/): keep names and numbers from scrambling a sentence
   - [Signing up](/play/sign-up/): a form that gets emails and phone numbers wrong, and how to fix it
   - [Signs](/play/signs/): a shop sign in Hebrew that can be read two ways
+  - [Icons](/play/icons/): which ones flip, and which ones stay
 - [Four small things to break](/#break-something), on the home page
 
 

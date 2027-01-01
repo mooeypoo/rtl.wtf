@@ -1,0 +1,28 @@
+---
+import IconFlipper from '../../../components/demos/IconFlipper.vue'
+import Playground from '../../../layouts/Playground.astro'
+---
+<Playground
+  title="Play with icons"
+  description="Flip the icons of a pretend app for a right-to-left page, and find out which ones should have stayed."
+  intro="The page flipped. Which icons should flip with it? Flipping all of them breaks it, and so does flipping none."
+  mixed={false}
+>
+  <IconFlipper client:load />
+  <noscript><p>The playground needs JavaScript.</p></noscript>
+  <div class="why">
+    <h2>How do you tell?</h2>
+    <p><strong>Ask what the icon means, and not what it looks like.</strong> If it's about moving through the page, it flips. If it's a small drawing of a page, it flips too. If it's a picture of a thing, like a clock, it usually stays.</p>
+    <p><strong>Some have no right answer.</strong> It can depend on the language, on how the icon is drawn, or on what you decide. Pick one on purpose, and use it everywhere.</p>
+    <p><strong>Undo and redo break people's brains.</strong> When they flip, each one looks like the other. They also trade places, so the toolbar looks the same as it did in English, and means the opposite. Give them labels.</p>
+  </div>
+  <div class="why">
+    <h2>So what can you do about it?</h2>
+    <p><strong>Mark the icons that point somewhere, and flip only those.</strong> Don't flip every <code>svg</code> on the page.</p>
+    <p><strong>Go over them one by one.</strong> No tool can do this for you, because it can't tell what an icon means. Then show the result to someone who reads the language.</p>
+    <ul>
+      <li><a href="/c/layout.mirror-icons/">Flip the icons that point somewhere</a>, with the code</li>
+      <li><a href="/c/layout.do-not-mirror/">Not every icon should flip</a>, with more about the unclear ones</li>
+    </ul>
+  </div>
+</Playground>
