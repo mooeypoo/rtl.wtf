@@ -29,6 +29,7 @@ This is a playground, so the browser tests are few on purpose. They check that:
 - links, redirects and old addresses work
 - text lands where the pages say it does, in Chromium, Firefox and WebKit (Safari's engine)
 - what people type is only shown as text, and is never sent or saved
+- no page uses cookies, and visitor statistics only send what's listed in [docs/analytics.md](docs/analytics.md)
 
 They don't check small layout details, or every button. Add a test when a page would tell people something untrue without it, or when something broke that nobody would notice.
 
