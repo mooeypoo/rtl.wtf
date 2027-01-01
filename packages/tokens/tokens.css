@@ -1,0 +1,33 @@
+/*
+ * "Magenta night". Names and values come from assets/css/base.css in moriel.tech.
+ * Every pair we use is measured in docs/brand.md: measure a new color before adding it.
+ */
+@font-face { font-family: Anybody; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("./fonts/Anybody.woff2") format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap; src: url("./fonts/FamiljenGrotesk.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url("./fonts/JetBrainsMono.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Hebrew"; font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; src: url("./fonts/NotoSansHebrew.woff2") format("woff2"); unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F; }
+
+/* Arabic, Farsi and Urdu, cut down from the full font. See docs/decisions/ADR-004. */
+@font-face { font-family: "Noto Sans Arabic"; font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; src: url("./fonts/NotoSansArabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+200C-200D; }
+
+:root {
+  color-scheme: dark;
+
+  --bg: #1c0a20;
+  --bg-2: #2a0f31;
+  --card: #2e1336;
+  --card-2: #22102a;
+  --deep: #170818;
+  --line-strong: #9466a0;
+  --ink: #fbf2fb;
+  --soft: #ecd9ef;
+  --mute: #cdb1d2;
+  --primary: #ff5fa8;
+  --secondary: #ffc83d;
+  --accent: #7fd8ff;
+  --on-fill: #111;
+  --display: Anybody, "Noto Sans Hebrew", "Noto Sans Arabic", system-ui, sans-serif;
+  --text: "Familjen Grotesk", "Noto Sans Hebrew", "Noto Sans Arabic", system-ui, sans-serif;
+  --code: "JetBrains Mono", "Noto Sans Hebrew", "Noto Sans Arabic", ui-monospace, monospace;
+  --pad: clamp(18px, 4.4vi, 72px);
+}

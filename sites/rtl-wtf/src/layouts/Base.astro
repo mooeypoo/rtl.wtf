@@ -1,0 +1,92 @@
+---
+import '@rtl-works/tokens/tokens.css'
+import '@rtl-works/ui/base.css'
+import textFont from '@rtl-works/tokens/fonts/FamiljenGrotesk.woff2?url'
+import displayFont from '@rtl-works/tokens/fonts/Anybody.woff2?url'
+import FlipBar from '@rtl-works/ui/FlipBar.astro'
+import Footer from '@rtl-works/ui/Footer.astro'
+import Strip from '@rtl-works/ui/Strip.astro'
+import Wordmark from '@rtl-works/ui/Wordmark.astro'
+import { canonicalOrigin, description as siteDescription, dir, isRtl, mark, siteName, twinUrl } from '../site'
+
+interface Props {
+  title?: string
+  description?: string
+  /** The home page shows a giant wordmark instead of the one in the header. */
+  home?: boolean
+  /** A page with no address of its own, like the 404. */
+  unlisted?: boolean
+}
+const { title, description = siteDescription, home = false, unlisted = false } = Astro.props
+
+const path = unlisted ? '/' : Astro.url.pathname
+const fullTitle = title ? `${title} | ${siteName}` : `${siteName}: feel why right-to-left breaks`
+const url = new URL(path, Astro.site).href
+const shareImage = new URL(`/share-${dir}.png`, Astro.site).href
+const menu = [
+  ['/explained/', 'Understand'],
+  ['/inthewild/', 'In the wild'],
+  ['/talks/', 'Talks'],
+  ['/#about', 'About'],
+]
+---
+<!doctype html>
+<html lang="en" dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {unlisted
+      ? <meta name="robots" content="noindex" />
+      : <link rel="canonical" href={canonicalOrigin + path} />}
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title ?? siteName} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${siteName}. ${siteDescription}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#170818" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <Strip current="wtf" wtfName={siteName} />
+    <header class="head">
+      {!home && <a class="logo" href="/"><Wordmark name={mark} /></a>}
+      <span class="project">a <a href="https://moriel.tech">Moriel</a> project</span>
+      <nav aria-label="Main">
+        {menu.map(([href, text]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{text}</a>)}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer>
+      <p><a href="/contact/">Contact</a> · <a href="https://github.com/mooeypoo/rtl.wtf">Source code</a> · Text: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    </Footer>
+    <FlipBar href={twinUrl + path} text={isRtl ? 'This breaks my brain. Flip it!' : 'I\'m brave. Show me RTL!'} />
+  </body>
+</html>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; gap: 10px 30px; align-items: center; padding: 18px var(--pad); }
+  .logo { text-decoration: none; }
+  .project { color: var(--mute); font-size: 1.0625rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-inline-start: auto; }
+  nav a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--ink); text-decoration: none; }
+  nav a:hover, nav a[aria-current] { text-decoration: underline; }
+  main:focus { outline: none; }
+
+  @media (width <= 820px) {
+    nav { margin: 0; }
+  }
+</style>

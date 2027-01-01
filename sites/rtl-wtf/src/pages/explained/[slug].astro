@@ -1,0 +1,14 @@
+---
+import { getCollection, render } from 'astro:content'
+import Article from '../../layouts/Article.astro'
+
+export async function getStaticPaths() {
+  const entries = await getCollection('explained')
+  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }))
+}
+const { entry } = Astro.props
+const { Content, headings } = await render(entry)
+---
+<Article title={entry.data.title} description={entry.data.description} headings={headings} assumption="That text only ever goes one way.">
+  <Content />
+</Article>

@@ -1,0 +1,30 @@
+---
+// RTL:WTF, LTR:WTF, RTL:WORKS. Always isolated and left to right: its letters never flip.
+// Pink is the side that reads right to left, and the colon is the hinge.
+interface Props { name: 'RTL' | 'LTR', tail?: 'WTF' | 'WORKS', giant?: boolean }
+const { name, tail = 'WTF', giant = false } = Astro.props
+const pinkFirst = name === 'RTL'
+---
+<span class:list={['wordmark', { giant }]} dir="ltr"><b class={pinkFirst ? 'pink' : 'blue'}>{name}</b><i>:</i><b class:list={['leaf', pinkFirst ? 'blue' : 'pink']}>{tail}</b></span>
+
+<style>
+  .wordmark { display: inline-flex; color: var(--on-fill); font: 800 1.7rem/1 var(--display); }
+  b { padding: .3em .44em; font-weight: inherit; }
+  i { --dot: .2em; position: relative; inline-size: .36em; margin-block: -5px; overflow: hidden; background: var(--secondary); color: transparent; }
+  i::before, i::after { content: ""; position: absolute; inset-inline-start: .08em; inset-block-start: 26%; inline-size: var(--dot); block-size: var(--dot); border-radius: 50%; background: var(--on-fill); }
+  i::after { inset-block-start: 62%; }
+
+  /* The hinge is on the left in both directions, because the wordmark never flips. */
+  .leaf { transform-origin: 0 0; transform: skewY(7deg); }
+
+  .giant { font-size: clamp(min(17vi, 4rem), 10.6vi, 11rem); font-stretch: 78%; }
+  .giant b { padding: .16em .2em; }
+  .giant i { --dot: .12em; inline-size: .22em; margin-block: -.08em; background: var(--on-fill); }
+  .giant i::before, .giant i::after { inset-inline-start: .05em; background: var(--secondary); }
+  .giant .leaf { transform: skewY(5deg); }
+
+  @media (forced-colors: active) {
+    i { color: inherit; }
+    i::before, i::after { display: none; }
+  }
+</style>

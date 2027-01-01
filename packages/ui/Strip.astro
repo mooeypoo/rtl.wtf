@@ -1,0 +1,28 @@
+---
+import Arrow from './Arrow.astro'
+
+// The same strip on every site in the family.
+interface Props { current: 'wtf' | 'works', wtfName: string, worksUrl?: string }
+const { current, wtfName, worksUrl } = Astro.props
+---
+<nav class="strip" aria-label="The RTL family">
+  <a href={current === 'wtf' ? '/' : 'https://rtl.wtf'} aria-current={current === 'wtf' ? 'true' : undefined}><span><bdi>{wtfName}</bdi> — understand</span></a>
+  {worksUrl
+    ? <a href={worksUrl} aria-current={current === 'works' ? 'true' : undefined}><span><bdi>RTL:WORKS</bdi> — fix</span></a>
+    : <span class="soon"><span><bdi>RTL:WORKS</bdi> — fix, coming soon</span></span>}
+  <a class="by" href="https://moriel.tech">by Moriel <Arrow /></a>
+</nav>
+
+<style>
+  .strip { display: flex; flex-wrap: wrap; gap: 0 26px; padding-inline: var(--pad); background: var(--deep); font-size: 1.0625rem; }
+  .strip > * { display: inline-flex; align-items: center; gap: .3em; min-block-size: 44px; color: var(--soft); text-decoration: none; }
+  .strip a:hover { text-decoration: underline; }
+  .strip a[aria-current] { box-shadow: inset 0 -3px var(--primary); color: var(--ink); font-weight: 700; }
+  .strip .soon { color: var(--mute); }
+  .strip .by { margin-inline-start: auto; }
+
+  @media (width <= 820px) {
+    .strip { gap: 0 18px; }
+    .strip .by { margin: 0; }
+  }
+</style>

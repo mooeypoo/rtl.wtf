@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets'
+import cat from '../assets/angry-tiger.jpg'
+---
+<figure>
+  <div class="door"><Image src={cat} alt="An angry cat that looks like a tiger" widths={[340, 640]} sizes="(width <= 820px) 340px, 36vw" loading="eager" /></div>
+  <figcaption class="credit">Cat: <a href="https://commons.wikimedia.org/wiki/File:Angry_tiger.jpg">Guyon Morée</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, cropped</figcaption>
+</figure>
+
+<style>
+  figure { perspective: 1100px; }
+
+  /* A door, hinged on the side where reading starts. */
+  .door { --hinge: clamp(26px, 3vi, 44px); position: relative; border: clamp(10px, 1.2vi, 18px) solid var(--primary); border-inline-start-width: var(--hinge); transform-origin: calc(50% - 50% * var(--way)) 50%; transform: rotateY(calc(var(--way) * 14deg)); transition: transform .5s; }
+  .door:hover { transform: none; }
+  .door img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; object-position: 52% 20%; }
+  .door::before, .door::after { content: ""; position: absolute; inset-inline-start: calc(var(--hinge) * -.72); inset-block-start: 20%; inline-size: clamp(12px, 1.35vi, 19px); aspect-ratio: 1; border-radius: 50%; background: var(--on-fill); }
+  .door::after { inset-block-start: 74%; }
+
+  @media (width <= 820px) {
+    .door { inline-size: min(100%, 340px); }
+  }
+</style>

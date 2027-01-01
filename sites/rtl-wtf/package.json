@@ -1,0 +1,24 @@
+{
+  "name": "rtl-wtf-site",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "0.5.1",
+    "@astrojs/vue": "7.1.7",
+    "@rtl-works/tokens": "0.0.0",
+    "@rtl-works/ui": "0.0.0",
+    "astro": "7.5.8",
+    "vue": "3.5.49"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  }
+}

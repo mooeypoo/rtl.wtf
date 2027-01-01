@@ -1,16 +1,13 @@
-# History of Right-to-Left
+---
+title: History of Right-to-Left
+description: How browsers learned to show right-to-left text, from typing Hebrew backwards to the Unicode Bidirectional Algorithm.
+---
 
 Browsers are pretty smart. They know how to render complex media and weirdly innovative HTML5 and CSS3 (4, soon?) magical elements. They are also fairly fast, with their internal tricks that make them consider how to plan out and render the page for the user. Today, we can do right-to-left text online. Of course, as you can see from this entire website, we are still struggling with exactly how to render it, especially when dealing with mixed content directionality, but the fact that we can do it is, in itself, a huge step forward.
 
 That's not the way things always behaved.
 
-<!-- more -->
-
-<div style="text-align:center">
-
 ![An array of old computers](./Old_computers.jpg)
-
-</div>
 
 ## Computers are smart. But also dumb.
 
@@ -105,7 +102,7 @@ Another issue that came up was handling several Right-to-Left languages that cou
 
 There was a need to make things a little bit better for Right-to-Left websites.
 
-Unicode was already in use, but its [wikilookup title="Bidirectional algorithm"]Bidirectional Algorithm wasn't quite developed and widespread yet. Instead, people started using a new, special, font, that displays RTL (especially Hebrew and Arabic) in its correct direction from right to left.
+Unicode was already in use, but its Bidirectional Algorithm wasn't quite developed and widespread yet. Instead, people started using a new, special, font, that displays RTL (especially Hebrew and Arabic) in its correct direction from right to left.
 
 They called that method "Logical," because it displayed the language in its logical direction. The good old "flipped" writing method was now referred to as "Visual."
 
@@ -123,7 +120,7 @@ You should always create HTML (and any other type of markup) using logical order
 
 (Visual ordering less common for Arabic. Since the Arabic letters are all joined up there was a stronger motivation on the part of Arabic implementers to enable the logical ordering approach. Visually ordered Arabic text may use separate code points for each shaped glyph.)
 
-With **logical ordering**, text is stored in memory in the order in which it would normally be typed (and usually pronounced). The [wikilookup title="Bidirectional algorithm"]Unicode bidirectional algorithm is then applied by the browser, at display time, to produce the correct visual display.
+With **logical ordering**, text is stored in memory in the order in which it would normally be typed (and usually pronounced). The Unicode bidirectional algorithm is then applied by the browser, at display time, to produce the correct visual display.
 
 </blockquote>
 
@@ -167,7 +164,7 @@ It turns out, there's a solution to this problem too. At least a partial, for-th
 
 Cue the Unicode Bidirectional Algorithm. This is the standard that we now use to define how languages of different directionalities are presented online, and how they behave when they interact with contexts that are of the opposite direction. It is also the standard that tries to give the browser its missing context.
 
-::: tip
+:::tip
 Unicode itself is not new, and was not new at that time either -- Unicode was invented in 1991, and existed on computers. 
 
 However, in our tale of how users experienced Right-to-Left support, especially on the web, Unicode (and the Bidirectional Algorithm specifically) took a bit more time to get widely available and supported by browsers and web technlogy. 
@@ -199,7 +196,7 @@ In any case, the Unicode Bidirectional Algorithm (BiDi algorithm) is one of the 
 
 I am planning a few posts about BiDi and its magic (and flaws) so if that interests you, please stay tuned.
 
-For now, you can also read [my original animated-gif-filled post about BiDi and directionality](./bidiintro), that includes a full explanation with some useful practical examples of typing and selecting on the web.
+For now, you can also read [my original animated-gif-filled post about BiDi and directionality](/explained/bidiintro.html), that includes a full explanation with some useful practical examples of typing and selecting on the web.
 
 ## We can haz RTL
 

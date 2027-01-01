@@ -1,0 +1,35 @@
+*, *::before, *::after { box-sizing: border-box; min-inline-size: 0; }
+
+/* --way turns movement around: 1 is left to right, -1 is right to left. */
+html { --way: 1; scroll-padding-block: 16px 90px; }
+html[dir="rtl"] { --way: -1; }
+body { margin: 0; overflow-inline: clip; background: var(--bg); color: var(--ink); font: 400 1.1875rem/1.55 var(--text); }
+h1, h2, h3, p, figure, fieldset { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 80%; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.4vi, 3.9rem); }
+h3 { font-size: clamp(1.6rem, 2.6vi, 2.3rem); }
+a { color: var(--primary); text-underline-offset: .18em; }
+button, input, textarea { font: inherit; color: inherit; }
+code { font-family: var(--code); }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* Colored areas: dark text only, links underlined. */
+.fill { color: var(--on-fill); }
+.fill a { color: inherit; }
+.fill :focus-visible { outline-color: var(--on-fill); }
+.gold { background: var(--secondary); }
+.pink { background: var(--primary); }
+.blue { background: var(--accent); }
+
+.nowrap { white-space: nowrap; }
+.credit { margin-block-start: 12px; font-size: 1.0625rem; }
+.skip { position: fixed; z-index: 10; inset-block-start: -100px; inset-inline-start: 12px; padding: 12px 18px; background: var(--secondary); color: var(--on-fill); font-weight: 700; }
+.skip:focus { inset-block-start: 12px; outline-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Read aloud, but not shown. */
+.unseen { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

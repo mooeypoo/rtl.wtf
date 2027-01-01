@@ -1,3 +1,29 @@
+# rtl.wtf and ltr.wtf are two Netlify sites built from this one repo.
+# The only setting that differs lives in each site's Netlify settings, as its build command:
+#   rtl.wtf   npm run build:rtl
+#   ltr.wtf   npm run build:ltr
+# Don't add a build command here: it would apply to both sites and make them the same.
+
+[build]
+publish = "dist"
+
+[build.environment]
+NODE_VERSION = "24"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+# The rest of the content security policy is in each page. This part only works as a header.
+Content-Security-Policy = "frame-ancestors 'self'"
+
+# File names in here change whenever the file does.
+[[headers]]
+for = "/_astro/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
 [[redirects]]
 from = "/explained/intro-bidirectional-algorithm/"
 to = "/explained/bidiintro.html"
@@ -32,3 +58,4 @@ status = 301
 from = "/request-a-talk/"
 to = "/contact/"
 status = 301
+
