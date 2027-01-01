@@ -7,7 +7,7 @@
 export const dir = __SITE_DIR__
 export const isRtl = dir === 'rtl'
 export const mark = isRtl ? 'RTL' : 'LTR'
-export const siteName = `${mark}:WTF`
+export const siteName = `${mark}:WTF` as const
 export const twinUrl = __TWIN_URL__
 /** Both builds name rtl.wtf as the original. See docs/decisions/ADR-002. */
 export const canonicalOrigin = 'https://rtl.wtf'

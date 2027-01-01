@@ -8,7 +8,7 @@ const pinkFirst = name === 'RTL'
 <span class:list={['wordmark', { giant }]} dir="ltr"><b class={pinkFirst ? 'pink' : 'blue'}>{name}</b><i>:</i><b class:list={['leaf', pinkFirst ? 'blue' : 'pink']}>{tail}</b></span>
 
 <style>
-  .wordmark { display: inline-flex; color: var(--on-fill); font: 800 1.7rem/1 var(--display); }
+  .wordmark { display: inline-flex; color: var(--on-fill); font: 800 var(--mark-size, 1.7rem)/1 var(--display); }
   b { padding: .3em .44em; font-weight: inherit; }
   i { --dot: .2em; position: relative; inline-size: .36em; margin-block: -5px; overflow: hidden; background: var(--secondary); color: transparent; }
   i::before, i::after { content: ""; position: absolute; inset-inline-start: .08em; inset-block-start: 26%; inline-size: var(--dot); block-size: var(--dot); border-radius: 50%; background: var(--on-fill); }

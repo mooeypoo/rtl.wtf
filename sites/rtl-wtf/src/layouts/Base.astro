@@ -59,7 +59,7 @@ const menu = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to the content</a>
-    <Strip current="wtf" wtfName={siteName} />
+    <Strip current="wtf" wtfName={siteName} plain={home} />
     <header class="head">
       {!home && <a class="logo" href="/"><Wordmark name={mark} /></a>}
       <span class="project">a <a href="https://moriel.tech">Moriel</a> project</span>
@@ -88,5 +88,12 @@ const menu = [
 
   @media (width <= 820px) {
     nav { margin: 0; }
+  }
+
+  /* Phones: the strip above has the logo and the credit, so only the menu is left. */
+  @media (width <= 640px) {
+    .head { padding-block: 0; }
+    .logo, .project { display: none; }
+    nav { flex: 1; flex-wrap: wrap; gap: 0 10px; justify-content: space-between; font-size: 1.0625rem; }
   }
 </style>
