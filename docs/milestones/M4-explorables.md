@@ -71,7 +71,8 @@ It stays that way, with these rules:
 | Rule | Why |
 |---|---|
 | Typed text is only ever shown as text, never as HTML | So code in it can't run. The pages also block scripts that aren't ours, as a second lock |
-| It's never sent, saved, or put in the address | Nothing to leak. And nobody can make a link that shows their words on our site |
+| It's never sent or saved. Only a flip puts it in the address, after the `#`, which browsers don't send to any server. The other site reads it and clears it right away | Moriel asked for the text to come along on a flip (2027-01-01), and two sites can't share storage |
+| Text in an address only counts if the visitor came from our other site. A right click doesn't add it to the link | Nobody can make a link that shows their words on our site, and it doesn't end up in a copied link |
 | No real forms. Pages aren't allowed to submit one anywhere | The sign-up can't send anything, even by mistake |
 | Spell-check and autofill are off in these boxes | Some browsers send text away to check its spelling, and autofill would offer people's real details |
 | 200 characters for each box | Measuring every letter of a very long text could freeze the page |
@@ -105,6 +106,9 @@ In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each 
 - "What's on the screen" sits right under the box, in the same size and on the same side as the text in it (Moriel, 2027-01-01). "The order you typed" is under that. **If the numbers line up, the text is fine. If they don't, it's mangled** (Moriel's rule). For that to be true in Hebrew too, this row starts from the right when most of the letters are Hebrew or Arabic. That's a guess about which language the sentence is in, and a short mixed text can fool it.
 - The page ends with Moriel's advice: ask for small pieces, expect mixed languages, and look for the least sucky way.
 - **Isolation counts as mangled** when any letter isn't where it would be with every piece in a `<bdi>`. The whole sentence comes first, with a line about where it's from, and then the pieces. It's shown as one string first, then with each piece in its tag, and each one has its HTML under it. It stays at the top of the screen while the pieces change, unless it's very long or the screen is very low. The real sentence is colored by piece, so a piece that gets torn apart shows up in two places.
+- **"Not mangled" can still look weird** (Moriel, 2027-01-01). An English sentence that starts from the right has all its pieces in order, and reads backwards. The tool says so, and has a `dir` for the `<p>` of both versions. It can also put one `<bdi>` around the single string, to compare with a `<bdi>` for each piece.
+- **Mangled is relative to the direction of the sentence**, so each version is compared with a correct one in the same direction.
+- [`play/carry.ts`](../../sites/rtl-wtf/src/play/carry.ts) takes the text along on a flip. Analytics, if we ever add any, must not record the part after the `#`.
 - Every tab ends with a note that this breaks on both sites, and that a site doesn't have to be flipped to break (Moriel, 2027-01-01).
 - [`tests/playground.spec.js`](../../tests/playground.spec.js) has the order of 16 texts on both sites, and a test for each rule about what people type. It runs in all three browser engines.
 - Emoji get their own look later, see [topics for later](../later.md).

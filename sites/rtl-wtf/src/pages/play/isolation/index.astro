@@ -1,13 +1,16 @@
 ---
 import IsolationTool from '../../../components/demos/IsolationTool.vue'
 import Playground from '../../../layouts/Playground.astro'
+import { twinUrl } from '../../../site'
 ---
 <Playground
   title="Play with isolation"
   description="Combine strings of different directions, and see what changes when each one is isolated with <bdi>."
   intro="Software builds sentences out of pieces. See what isolation does to them."
 >
-  <IsolationTool client:load />
+  <IsolationTool client:load>
+    <p class="flip-it gold fill"><strong>The same sentence can be mangled on rtl.wtf and fine on ltr.wtf, or the other way around.</strong> <a href={twinUrl + Astro.url.pathname} data-flip>Flip the page and compare</a>. Your text comes along.</p>
+  </IsolationTool>
   <noscript><p>The playground needs JavaScript.</p></noscript>
   <div class="why">
     <h2 id="dynamic-demo">What to look for</h2>
@@ -16,7 +19,7 @@ import Playground from '../../../layouts/Playground.astro'
       <li>If your inputs contain mixed directionality internally, watch carefully for the <strong>logical</strong> ordering of the pieces (what should come "first" and what "last" and what direction these mean). You can validate the logical direction by starting from the beginning (click "home"), clicking "shift" to start selecting, and moving with the "forward" arrow.</li>
       <li>In RTL.WTF mode, you may notice that the checkbox labels appear "broken" -- the &lt; is at the other end of the string, appearing to be wrong. This is because the string is LTR in an RTL context without isolation. <strong>This is another demonstration</strong> of why you should use &lt;bdi&gt; wrapper around directionalities that are different than the general context.</li>
     </ul>
-    <p><strong>What you type stays in your browser.</strong> This page doesn't send it or save it anywhere.</p>
+    <p><strong>What you type stays in your browser.</strong> This page doesn't send it or save it anywhere. When you flip to the other site, your browser takes it along in a part of the address that it never sends, and the page clears it right away.</p>
   </div>
   <div class="why">
     <h2 id="problem-statement">Why this keeps happening</h2>
@@ -30,3 +33,9 @@ import Playground from '../../../layouts/Playground.astro'
     </ul>
   </div>
 </Playground>
+
+<style>
+  /* What makes the biggest difference on this page, so it stands out. */
+  .flip-it { padding: 14px 18px; border-radius: 8px; font-size: 1.25rem; line-height: 1.5; }
+  .flip-it a { display: inline-block; padding-block: 6px; font-weight: 700; text-decoration: underline; }
+</style>

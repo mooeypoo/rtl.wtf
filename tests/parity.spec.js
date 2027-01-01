@@ -18,6 +18,11 @@ for (const { file, path } of pages) {
       doc.documentElement.removeAttribute('dir')
       // The flip bar, the opening of the home page, and the wordmark are meant to differ.
       for (const el of doc.querySelectorAll('.flip, .opening, .wordmark')) el.remove()
+      // A flip link in the text points at the other site. Astro makes the id of the demo around it from what's inside.
+      for (const el of doc.querySelectorAll('a[data-flip]')) {
+        el.setAttribute('href', new URL(el.href).pathname)
+        el.closest('astro-island')?.removeAttribute('uid')
+      }
       for (const el of doc.querySelectorAll('title, meta[property^="og:"], .strip bdi')) {
         const swap = s => s.replaceAll('LTR:WTF', 'RTL:WTF').replace('https://ltr.wtf', 'https://rtl.wtf').replace('share-ltr', 'share-rtl')
         if (el.content) el.setAttribute('content', swap(el.content))

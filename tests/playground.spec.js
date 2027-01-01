@@ -172,8 +172,9 @@ for (const path of ['/play/', '/play/isolation/']) test(`${path} typed text is o
 })
 
 test('a link can\'t fill the box', async ({ page }) => {
-  for (const extra of ['?text=hacked', '#hacked', 'isolation/?q=hacked#text=hacked']) {
-    await page.goto(`${origins.ltr}/play/${extra}`)
+  for (const extra of ['?text=hacked', '#hacked', 'isolation/?q=hacked#text=hacked', `#play=${encodeURIComponent('{"text":"hacked"}')}`, `isolation/#play=${encodeURIComponent('{"fields":[{"text":"hacked"}]}')}`]) {
+    await page.goto('about:blank')
+    await page.goto(`${origins.ltr}/play/${extra}`, { referer: 'https://example.com/' })
     await wake(page)
     expect(await page.locator('main').innerText()).not.toContain('hacked')
     for (const box of await page.getByRole('textbox').all()) await expect(box).not.toHaveValue(/hacked/)
@@ -232,8 +233,8 @@ const isolation = async (page, dir) => {
 
 // Each example, glued together. In tags, they're all fine.
 const glued = {
-  ltr: { 'Photos': '2 1 2 3 Mangled.', 'New user': '2 1 3 Mangled.', 'In stock': '1 2 3 Not mangled.', 'Names': '1 2 3 Mangled.' },
-  rtl: { 'Photos': '1 2 3 2 Mangled.', 'New user': '1 2 3 Not mangled.', 'In stock': '2 1 3 Mangled.', 'Names': '1 2 3 Not mangled.' },
+  ltr: { 'Photos': '2 1 2 3 Mangled.', 'New user': '1 2 3 Not mangled.', 'In stock': '1 2 3 Not mangled.', 'Names': '1 2 3 Mangled.' },
+  rtl: { 'Photos': '1 2 3 2 Mangled.', 'New user': '1 3 2 Mangled.', 'In stock': '2 1 3 Mangled.', 'Names': '1 2 3 Not mangled.' },
 }
 for (const dir of dirs) {
   test(`${dir}: isolation puts every piece back`, async ({ page }) => {
@@ -285,7 +286,7 @@ test('the whole sentence comes before its pieces, and stays in view while they c
 
       // Forward and back with the keyboard: what has focus is never behind the preview or the flip bar.
       await page.getByRole('textbox').first().focus()
-      const stops = await page.locator('.pieces input, .pieces ~ .row button').count()
+      const stops = await page.locator('.pieces input, .pieces ~ * :is(input, button)').count()
       for (const key of ['Tab', 'Shift+Tab']) for (let i = 1; i < stops; i++) {
         await page.keyboard.press(key)
         await expect.poll(() => page.evaluate(() => {
@@ -310,6 +311,71 @@ test('ready-made texts go to the piece you were in', async ({ page }) => {
   await expect(third).toHaveValue('שלום')
   await page.getByRole('button', { name: '2027' }).click()
   await expect(third).toHaveValue('שלום 2027')
+})
+
+test('the whole sentence can have one tag and a direction', async ({ page }) => {
+  const { says } = await isolation(page, 'ltr')
+  const way = name => page.getByRole('button', { name, exact: true }).click()
+  const html = version => page.locator(`[data-source=${version}]`)
+  await way('New user')
+  await way('rtl')
+  await expect(html('tagged')).toHaveText('<p dir="rtl"><bdi>דנה כהן 123</bdi> <bdi>joined</bdi> <bdi>10:53</bdi></p>')
+  await expect.poll(() => says('glued')).toBe('1 3 2 Mangled.')
+  expect(await says('tagged')).toBe('1 2 3 Not mangled.')
+  await way('ltr')
+  await expect.poll(() => says('glued')).toBe('1 2 3 Not mangled.')
+  // One tag around everything takes the direction of the first letter, which is Hebrew.
+  await page.getByRole('checkbox', { name: 'Wrap the one string with <bdi>' }).check()
+  await expect(html('glued')).toHaveText('<p dir="ltr"><bdi>דנה כהן 123 joined 10:53</bdi></p>')
+  await expect.poll(() => says('glued')).toBe('1 3 2 Mangled.')
+  // What the page says about auto: it skips what's in a <bdi>.
+  await way('auto')
+  await expect(page.locator('[data-result=tagged]')).toHaveCSS('direction', 'ltr')
+  await expect(page.getByText('With auto, the browser looks')).toBeVisible()
+  for (const box of await page.getByRole('checkbox', { name: 'Wrap with <bdi>' }).all()) await box.uncheck()
+  await expect(page.locator('[data-result=tagged]')).toHaveCSS('direction', 'rtl')
+  await way('Show me')
+  await expect.poll(() => says('tagged')).toBe('1 2 3 Not mangled.')
+  const [name, joined] = await page.locator('[data-result=tagged] [data-color]').evaluateAll(all => all.map(el => el.getBoundingClientRect().left))
+  expect(joined, '"joined" is to the left of the name').toBeLessThan(name)
+})
+
+test('a flip takes what was typed along, and only a flip does', async ({ page }) => {
+  const sent = []
+  page.on('request', r => sent.push(r.url()))
+  const bad = '"><img src=x onerror="window.ran=1"> % # שלום 😀'
+  await isolation(page, 'ltr')
+  await page.getByRole('textbox').first().fill(bad)
+  await page.getByRole('checkbox', { name: 'Parentheses' }).nth(1).check()
+  await page.getByRole('checkbox', { name: 'Wrap with <bdi>' }).nth(2).uncheck()
+  await page.getByRole('checkbox', { name: 'Wrap the one string' }).check()
+  await page.getByRole('button', { name: 'auto', exact: true }).click()
+  for (const [link, to] of [['.flip', 'rtl'], ['.flip-it a', 'ltr']]) {
+    await page.locator(link).click()
+    // The address is clean again.
+    await expect(page).toHaveURL(`${origins[to]}/play/isolation/`)
+    await expect(page.getByRole('textbox').first()).toHaveValue(bad)
+    await expect(page.getByRole('textbox').nth(1)).toHaveValue('12 photos')
+    await expect(page.getByRole('checkbox', { name: 'Parentheses' }).nth(1)).toBeChecked()
+    await expect(page.getByRole('checkbox', { name: 'Wrap with <bdi>' }).nth(2)).not.toBeChecked()
+    await expect(page.getByRole('checkbox', { name: 'Wrap the one string' })).toBeChecked()
+    await expect(page.getByRole('button', { name: 'auto', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('[data-result=glued]')).toContainText(bad)
+  }
+  // The same in Mixed text, by keyboard.
+  const play = await open(page)
+  await play.box.fill(bad)
+  await play.way('rtl')
+  await page.locator('.flip').focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(`${origins.rtl}/play/`)
+  await expect(play.box).toHaveValue(bad)
+  await expect(play.box).toHaveAttribute('dir', 'rtl')
+  // A right click doesn't put it in the link, so it's not in a copied one.
+  await page.locator('.flip').click({ button: 'right' })
+  expect(await page.locator('.flip').getAttribute('href')).not.toContain('play=')
+  expect(await page.evaluate(() => window.ran)).toBeUndefined()
+  expect(sent.filter(url => /onerror|%D7|play=/.test(url.split('#')[0]))).toEqual([])
 })
 
 test('every topic has the same tabs, and the flip stays on the topic', async ({ page }) => {

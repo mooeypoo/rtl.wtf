@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useId, watch } from 'vue'
 import { hiddenIn, isMangled, LIMIT, measure, piecesOf, readFromRight, type Piece } from '../../play/order'
+import { textFrom, useCarried } from '../../play/carry'
 import { boxSettings, insert, languageOf, useSpoken } from '../../play/typing'
 import AddText from './AddText.vue'
 
-// What people type is only ever shown as text. It isn't sent, saved, or put in the address.
+// What people type is only ever shown as text. It isn't sent or saved. See carry.ts for what happens on a flip.
 const examples = [
   { name: 'New user', text: 'דנה כהן 4821 joined', dir: 'ltr' },
   { name: 'Review', text: 'קפה תמר - 3 reviews', dir: 'ltr' },
@@ -47,6 +48,11 @@ const start = (example: typeof examples[number]) => {
   text.value = example.text
   direction.value = example.dir
 }
+
+useCarried(() => ({ text: text.value, dir: direction.value }), (state) => {
+  text.value = textFrom(state.text)
+  direction.value = directions.find(d => d === state.dir) ?? 'ltr'
+})
 
 const add = (piece: string) => {
   if (!insert(piece, text.value, box.value, (added) => { text.value = added })) full.value = true
