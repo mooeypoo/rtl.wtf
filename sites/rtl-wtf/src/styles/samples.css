@@ -45,6 +45,12 @@
 .sample .which path { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sample .which .solid { fill: #111; stroke: none; }
 
+.sample:has(.which) { grid-column: 1 / -1; }
+.tools { display: flex; gap: 32px; }
+.tools span { display: grid; gap: 4px; justify-items: center; font-weight: 700; }
+.sample .tools svg { inline-size: 44px; block-size: 44px; }
+.sample .tools path { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Broken on purpose: these samples show what physical CSS does. */
 /* stylelint-disable-next-line logical-css/require-logical-properties -- shows the problem */
 .quote-physical { padding-left: 16px; border-left: 6px solid #b0005c; }
@@ -63,7 +69,7 @@
 .back svg { inline-size: 24px; block-size: 24px; fill: none; stroke: currentcolor; stroke-width: 3; }
 .icons { display: flex; gap: 34px; justify-content: center; }
 .icons svg { inline-size: 62px; block-size: 62px; fill: none; stroke: currentcolor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.back.turned svg, .icons .turned, .which .turned { transform: scaleX(-1); }
+.back.turned svg, .icons .turned, .which .turned, .tools .turned { transform: scaleX(-1); }
 .steps { display: inline-flex; gap: 26px; font-weight: 700; }
 .steps i { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: #111; color: #fff; font-style: normal; }
 .steps i + i { background: #fff; color: #111; outline: 2px solid #111; outline-offset: -2px; }
