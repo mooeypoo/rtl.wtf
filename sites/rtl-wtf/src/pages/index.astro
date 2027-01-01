@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets'
+import Wordmark from '@rtl-works/ui/Wordmark.astro'
+import ticket from '../assets/ticket.jpg'
+import Cat from '../components/Cat.astro'
+import Next from '../components/Next.astro'
+import Chat from '../components/demos/Chat.vue'
+import Isolation from '../components/demos/Isolation.vue'
+import MirrorOrNot from '../components/demos/MirrorOrNot.vue'
+import TextBox from '../components/demos/TextBox.vue'
+import Base from '../layouts/Base.astro'
+import { description, isRtl, mark, twinUrl } from '../site'
+import '../styles/home.css'
+---
+<Base home>
+  <section class="hero gold fill">
+    <div class="opening">
+      <p class="name"><Wordmark name={mark} giant /></p>
+      {isRtl
+        ? <>
+          <h1>This website is flipped, so you can see the web like <span class="nowrap">right-to-left</span> readers do.</h1>
+          <p class="lead">{description}</p>
+        </>
+        : <>
+          <h1>You're on the readable side. Flip it to see the web like <span class="nowrap">right-to-left</span> readers do.</h1>
+          <p class="actions"><a class="button" href={`${twinUrl}/`}>Flip it!</a><a class="keep" href="#question-mark">Or keep reading in LTR, and learn what RTL is like</a></p>
+        </>}
+    </div>
+    <Cat />
+  </section>
+
+  <section class="question pink fill" id="question-mark">
+    <div>
+      <h2>Where did that question mark go?</h2>
+      <p>On rtl.wtf, sentences end on the left, so that's where the browser puts question marks and periods. Even in English.</p>
+      <p>Looks silly? Turn it around. This is what Hebrew and Arabic readers get whenever a page forgets about them.</p>
+    </div>
+    <dl>
+      <div><dt>English on a right-to-left page</dt><dd dir="rtl">Where did that question mark go?</dd></div>
+      <div><dt>Hebrew on a left-to-right page</dt><dd dir="ltr" lang="he">לאן הלך סימן השאלה?</dd></div>
+    </dl>
+  </section>
+
+  <section class="about" id="about">
+    <h2>What is this website??</h2>
+    <div>
+      <p>It's one site that faces two ways. On rtl.wtf everything starts from the right, the way it does for people who read Hebrew, Arabic, Persian or Urdu. On ltr.wtf, the same pages face left-to-right.</p>
+      <p>My first language is Hebrew. When I started out as a developer, I was surprised by how deep right-to-left support goes, and by how poorly it's often done. So I built a place where you can feel it.</p>
+      <p><a href="/intro/">The longer story</a></p>
+    </div>
+  </section>
+
+  <section id="break-something">
+    <div class="intro"><h2>Go on, break something</h2><p>Four small things that go wrong every day when two directions meet.</p></div>
+    <div class="demos">
+      <section class="demo blue fill" id="isolation">
+        <h3>Words that won't stay in line</h3>
+        <p>Follow the numbers. Each word brings its own direction, and it leaks into its neighbors.</p>
+        <Isolation client:visible={{ rootMargin: '600px' }} />
+        <a href="/explained/tools/multistringisolation.html">Play with isolation</a>
+      </section>
+      <section class="demo gold fill" id="mirror-or-not">
+        <h3>Mirror it, or not?</h3>
+        <p>The page flips. Should this flip with it?</p>
+        <MirrorOrNot client:visible={{ rootMargin: '600px' }} />
+      </section>
+      <section class="demo pink fill" id="text-box">
+        <h3>The text box that won't turn around</h3>
+        <TextBox client:visible={{ rootMargin: '600px' }} />
+        <a href="/explained/bidiintro.html">Try more text boxes</a>
+      </section>
+      <section class="demo dark" id="chat">
+        <h3>Your AI assistant, in Hebrew</h3>
+        <p>A pretend chat. The same answer, shown two ways.</p>
+        <Chat client:visible={{ rootMargin: '600px' }} />
+      </section>
+    </div>
+  </section>
+
+  <section class="wild" id="wild">
+    <figure><Image src={ticket} alt="A printed ticket in Hebrew that says: entry from age one year to 41" widths={[480, ticket.width]} sizes="(width <= 820px) 100vw, 52vw" /><figcaption class="credit">Photo shared by Amir Aharoni</figcaption></figure>
+    <div><h2>Kids aged 1 to 41 welcome</h2><p>A real ticket from an amusement park in Israel. It was meant to say 14, but the printer got the direction wrong.</p><p><a href="/inthewild/">More from the wild</a></p></div>
+  </section>
+
+  <Next />
+</Base>

@@ -1,0 +1,29 @@
+---
+// The way out of every page: to the sibling site, and to the bigger idea.
+---
+<section class="next" id="next" aria-label="Where to next">
+  <div class="blue fill"><h2>Ready to fix it?</h2><p>Tools to find and fix RTL and bidi problems: in your site, your code and your AI agent.</p><p class="go">rtl.works is coming soon.</p></div>
+  <div class="under">
+    <h2>It's not just right-to-left</h2>
+    <p>Right-to-left breaks when someone guesses that everybody reads the way they do. Software is full of guesses like that about people. When one is wrong, somebody runs into it: a form rejects their name, or a page falls apart in their language.</p>
+    <p>Human-centered development means looking for those guesses while you build, and asking who they leave out.</p>
+    <ul>
+      <li><a href="https://moriel.tech/projects/what-ai-assumes">See what AI coding agents assume about people</a></li>
+      <li><a href="https://moriel.tech/about">Why I care about human-centered software</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .next { display: grid; grid-template-columns: 1fr 1fr; }
+  .next > div { padding: clamp(36px, 5vi, 72px) var(--pad); }
+  h2 { font-size: clamp(1.6rem, 2.6vi, 2.3rem); }
+  p { margin-block: .8rem 1.2rem; max-inline-size: 42ch; font-size: 1.25rem; }
+  .go { margin-block: 0; font-weight: 700; }
+  .under { background: var(--card); }
+  ul { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; font-weight: 700; }
+
+  @media (width <= 820px) {
+    .next { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

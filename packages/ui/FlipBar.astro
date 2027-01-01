@@ -1,0 +1,42 @@
+---
+// A link, so it works without JavaScript. The script only adds the section you're reading.
+interface Props { href: string, text: string }
+const { href, text } = Astro.props
+---
+<nav aria-label="Flip this page"><a class="flip" href={href} data-flip><i></i><span>{text}</span></a></nav>
+
+<script>
+  const line = () => innerHeight * 0.4
+
+  /** The last section that started above the middle of the screen. */
+  const reading = () => {
+    if (scrollY < 80) return ''
+    let id = ''
+    for (const el of document.querySelectorAll<HTMLElement>('main section[id], main :is(h2, h3, h4)[id]')) {
+      if (el.getBoundingClientRect().top > line()) break
+      id = el.id
+    }
+    return id
+  }
+
+  const aim = (e: Event) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-flip]')
+    if (!link) return
+    const url = new URL(link.href)
+    url.hash = reading()
+    link.href = url.href
+  }
+  // pointerdown covers opening in a new tab, click covers the keyboard.
+  addEventListener('pointerdown', aim)
+  addEventListener('click', aim)
+</script>
+
+<style>
+  .flip { position: fixed; z-index: 5; inset-inline: 0; inset-block-end: 0; display: flex; justify-content: center; border-block-start: 2px solid #fff; background: var(--on-fill); color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+  .flip i { position: relative; inline-size: 22px; background: var(--secondary); }
+  .flip i::before, .flip i::after { content: ""; position: absolute; inset-inline-start: 7px; inset-block-start: 15px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--on-fill); }
+  .flip i::after { inset-block: auto 15px; }
+  .flip span { display: flex; align-items: center; min-block-size: 60px; padding: 8px 18px; }
+  .flip:hover span { text-decoration: underline; }
+  .flip:focus-visible { outline-offset: -6px; }
+</style>

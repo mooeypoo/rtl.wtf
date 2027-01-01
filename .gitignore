@@ -1,4 +1,7 @@
 node_modules/
-src/.vuepress/dist
+dist/
+.astro/
+test-results/
+playwright-report/
 # Local Netlify folder
 .netlify

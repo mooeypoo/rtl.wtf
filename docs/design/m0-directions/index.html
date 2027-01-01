@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RTL family design directions</title>
+<meta name="claude:search" content="Round three of a clickable mockup for RTL:WTF and LTR:WTF, in gold, pink and blue on dark plum. A reviewer flips the whole page between reading directions, plays with four small text-direction demos, and opens an article page. Also known as a design mockup or prototype.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="review" aria-label="Mockup controls">
+  <span>Round 3:</span>
+  <a href="index.html" aria-current="page">Home page</a>
+  <a href="article.html">Article page</a>
+  <a href="fonts.html">Hebrew, Arabic and Farsi</a>
+  <a class="old" href="round-2.html">Round 2</a>
+  <a href="round-1.html">Round 1</a>
+</section>
+
+<div class="screen" id="screen" dir="rtl">
+  <nav class="strip" aria-label="The RTL family">
+    <a href="#" aria-current="true"><span><span class="here">RTL:WTF</span> — understand</span></a>
+    <a href="#">RTL:WORKS — fix</a>
+    <a class="by" href="https://moriel.tech">by Moriel <span class="arr">→</span></a>
+  </nav>
+  <header class="head">
+    <span class="small">a <a href="https://moriel.tech">Moriel</a> project</span>
+    <nav aria-label="Main"><a href="article.html" data-keep>Understand</a><a href="#">In the wild</a><a href="#">Talks</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero gold fill">
+      <div>
+        <p><span class="wm" dir="ltr" id="wm"></span></p>
+        <h1 id="say"></h1>
+        <p class="lead" id="rtlonly">Feel why right-to-left breaks, and understand it.</p>
+        <div class="actions" id="ltronly"><button class="btn main" type="button" data-flip>Flip it!</button><a class="keep" href="#qm" data-jump>Or keep reading in LTR, and learn what RTL is like</a></div>
+      </div>
+      <figure>
+        <div class="door"><img src="cat.jpg" alt="An angry cat that looks like a tiger"></div>
+        <figcaption class="credit">Cat: <a href="https://commons.wikimedia.org/wiki/File:Angry_tiger.jpg">Guyon Morée</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, cropped</figcaption>
+      </figure>
+    </section>
+
+    <section class="qm pink fill" id="qm" tabindex="-1">
+      <div>
+        <h2>Where did that question mark go?</h2>
+        <p>On rtl.wtf, sentences end on the left, so that's where the browser puts question marks and periods. Even in English.</p>
+        <p>Looks silly? Turn it around. This is what Hebrew and Arabic readers get whenever a page forgets about them.</p>
+      </div>
+      <dl>
+        <div><dt>English on a right-to-left page</dt><dd dir="rtl">Where did that question mark go?</dd></div>
+        <div><dt>Hebrew on a left-to-right page</dt><dd dir="ltr" lang="he">לאן הלך סימן השאלה?</dd></div>
+      </dl>
+    </section>
+
+    <section class="about" id="about" tabindex="-1">
+      <h2>What is this website??</h2>
+      <div>
+        <p>It's one site that faces two ways. On rtl.wtf everything starts from the right, the way it does for people who read Hebrew, Arabic, Persian or Urdu. On ltr.wtf, the same pages face left-to-right.</p>
+        <p>My first language is Hebrew. When I started out as a developer, I was surprised by how deep right-to-left support goes, and by how poorly it's often done. So I built a place where you can feel it.</p>
+        <p><a href="#">The longer story</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="try">
+      <div class="intro"><h2 id="try">Go on, break something</h2><p>Four small things that go wrong every day when two directions meet.</p></div>
+      <div class="demos">
+        <section class="demo blue fill">
+          <h3>Words that won't stay in line</h3>
+          <p>Follow the numbers. Each word brings its own direction, and it leaks into its neighbors.</p>
+          <p class="line" id="iso"></p>
+          <fieldset class="pick"><legend>Keep each word separate with <bdi><code>&lt;bdi&gt;</code></bdi>?</legend><button type="button" data-iso="0">No</button><button type="button" data-iso="1">Yes</button></fieldset>
+          <a href="#">Play with isolation</a>
+        </section>
+        <section class="demo gold fill">
+          <h3>Mirror it, or not?</h3>
+          <p>The page flips. Should this flip with it?</p>
+          <div class="icon"><svg viewBox="0 0 100 100" aria-hidden="true" id="art"></svg><p id="thing"></p></div>
+          <fieldset class="pick"><legend>Your answer</legend><button type="button" data-guess="1">Flip it</button><button type="button" data-guess="0">Leave it</button></fieldset>
+          <p class="answer" id="answer" aria-live="polite"></p>
+          <a href="#">Take the whole quiz</a>
+        </section>
+        <section class="demo pink fill">
+          <h3>The text box that won't turn around</h3>
+          <label for="field">Watch the final period, or type your own</label>
+          <input id="field" value="ניפגש ב09:35 בחוף הים." autocomplete="off">
+          <fieldset class="pick"><legend>Text box direction</legend><button type="button" data-dir="ltr">ltr</button><button type="button" data-dir="rtl">rtl</button><button type="button" data-dir="auto">auto</button></fieldset>
+          <a href="#">Try more text boxes</a>
+        </section>
+        <section class="demo dark" style="background:var(--card)">
+          <h3>Your AI assistant, in Hebrew</h3>
+          <p>A pretend chat. The same answer, shown two ways.</p>
+          <div class="chat"><p class="me" dir="rtl" lang="he">איך מתקינים את זה?</p><p class="ai" id="ai" lang="he"></p></div>
+          <fieldset class="pick"><legend>How the chat shows the answer</legend><button type="button" data-chat="0">Like many chats do</button><button type="button" data-chat="1">With direction handled</button></fieldset>
+          <a href="#">See what went wrong</a>
+        </section>
+      </div>
+    </section>
+
+    <section class="wild">
+      <figure><img src="ticket.jpg" alt="A printed ticket in Hebrew that says: entry from age one year to 41"><figcaption class="credit small">Photo shared by Amir Aharoni</figcaption></figure>
+      <div><h2>Kids aged 1 to 41 welcome</h2><p>A real ticket from an amusement park in Israel. It was meant to say 14, but the printer got the direction wrong.</p><p><a href="#">More from the wild</a></p></div>
+    </section>
+
+    <section class="next">
+      <div class="blue fill"><h3>Ready to fix it?</h3><p>Tools to find and fix RTL and bidi problems: in your site, your code and your AI agent.</p><a href="#">Go to rtl.works</a></div>
+      <div class="under"><h3>The assumption underneath</h3><p>That everyone starts reading from the same side you do.</p><a href="https://moriel.tech">More assumptions software makes about people</a></div>
+    </section>
+  </main>
+  <footer class="foot">Made by Moriel Schottlender: human-centered software engineering. <a href="https://moriel.tech">RTL is just one of the assumptions software makes about people <span class="arr">→</span></a></footer>
+  <button class="flip" type="button" data-flip><i></i><span id="fl"></span></button>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id), s = $('screen'), all = q => document.querySelectorAll(q)
+  const press = (q, on) => all(q).forEach(b => b.setAttribute('aria-pressed', on(b)))
+  const draw = () => {
+    const rtl = s.dir === 'rtl', me = rtl ? 'RTL' : 'LTR', other = rtl ? 'LTR' : 'RTL'
+    $('wm').innerHTML = `<b class="${rtl ? 'pink' : 'blue'}">${me}</b><i>:</i><b class="${rtl ? 'blue' : 'pink'}">WTF</b>`
+    document.querySelector('.here').textContent = me + ':WTF'
+    $('fl').textContent = rtl ? 'This breaks my brain. Flip it!' : 'I\'m brave. Show me RTL!'
+    $('say').innerHTML = rtl ? 'This website is flipped, so you can see the web like <span class="nb">right-to-left</span> readers do.' : 'You\'re on the readable side. Flip it to see the web like <span class="nb">right-to-left</span> readers do.'
+    $('ltronly').hidden = rtl; $('rtlonly').hidden = !rtl
+    all('[data-keep]').forEach(a => { a.hash = s.dir })
+    all('.arr').forEach(a => { a.textContent = rtl ? '←' : '→' })
+  }
+  const words = ['1. Test', '2. String', '3. עברית', '4. אנגלית']
+  const iso = on => {
+    $('iso').textContent = ''
+    words.forEach((w, i) => { const e = document.createElement(on ? 'bdi' : 'span'); e.textContent = w; $('iso').append(i ? ', ' : '', e) })
+    press('[data-iso]', b => +b.dataset.iso === +on)
+  }
+  const things = [
+    ['A back arrow', '<path d="M88 50H14M44 18 12 50l32 32"/>', 1, 'Flip it. Back is where you came from, and that side changes.'],
+    ['A play button', '<path d="M28 14v72l58-36z"/>', 0, 'Leave it. It shows playback, not reading direction.'],
+    ['A clock', '<circle cx="50" cy="50" r="40"/><path d="M50 26v24l17 11"/>', 0, 'Leave it. Clocks run clockwise everywhere.']
+  ]
+  let n = 0, timer = 0, done = 0
+  const ask = () => { $('thing').textContent = things[n][0]; $('art').innerHTML = things[n][1]; $('art').style.transform = ''; press('[data-guess]', () => false) }
+  const guess = g => {
+    if (done) { done = 0; n = (n + 1) % things.length; ask(); $('answer').textContent = ''; label(); return }
+    const [, , a, why] = things[n]; $('answer').textContent = (g === a ? 'Yes. ' : 'Not this time. ') + why
+    press('[data-guess]', b => +b.dataset.guess === g); if (a) $('art').style.transform = s.dir === 'rtl' ? 'scaleX(-1)' : ''
+    done = 1; label()
+  }
+  const label = () => { const [a, b] = all('[data-guess]'); a.textContent = done ? 'Next one' : 'Flip it'; b.hidden = !!done; if (done) a.setAttribute('aria-pressed', 'false') }
+  const field = d => { $('field').dir = d; press('[data-dir]', b => b.dataset.dir === d) }
+  const reply = ['כדי להתקין, הריצו ', ['npm install'], ' ואז פתחו את ', ['index.html'], '. זהו!']
+  const chat = on => {
+    clearInterval(timer); const out = $('ai'); out.dir = on ? 'auto' : 'ltr'; out.textContent = ''
+    const bits = []; for (const p of reply) { const code = Array.isArray(p), t = code ? p[0] : p, e = document.createElement(code ? 'code' : 'span'); if (code && on) { e.dir = 'ltr'; e.style.unicodeBidi = 'isolate' } out.append(e); for (const c of t) bits.push([e, c]) }
+    const put = () => { const b = bits.shift(); if (b) b[0].textContent += b[1]; else clearInterval(timer) }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || chat.first !== false) { while (bits.length) put() } else timer = setInterval(put, 35)
+    chat.first = false; press('[data-chat]', b => +b.dataset.chat === +on)
+  }
+  const hash = () => { const h = location.hash.slice(1); if (h === 'ltr' || h === 'rtl') s.dir = h; draw() }
+  addEventListener('click', e => {
+    const b = e.target.closest('button, a[href="#"]'); if (!b) return
+    const d = b.dataset
+    if (b.matches('a')) e.preventDefault()
+    else if ('flip' in d) { const y = scrollY; s.dir = s.dir === 'rtl' ? 'ltr' : 'rtl'; draw(); scrollTo(0, y); history.replaceState(null, '', '#' + s.dir) }
+    else if (d.iso) iso(+d.iso)
+    else if (d.guess) guess(+d.guess)
+    else if (d.dir) field(d.dir)
+    else if (d.chat) chat(+d.chat)
+  })
+  addEventListener('hashchange', hash)
+  hash(); iso(0); ask(); field('ltr'); chat(0)
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+---
+import Cat from '../components/Cat.astro'
+import Base from '../layouts/Base.astro'
+---
+<Base title="Page not found" unlisted>
+  <div class="lost">
+    <div>
+      <!-- "Uh oh!" as it looks when nobody handles direction. Isolated, so it looks the same on both sites. -->
+      <h1><span dir="ltr" aria-hidden="true">!ho hU</span><span class="unseen">Uh oh! Page not found</span></h1>
+      <p>The Right-to-Left tiger can't find the page you requested. Maybe try something else?</p>
+      <p><a href="/">Take me home.</a></p>
+      <h2>RTL tips</h2>
+      <ul>
+        <li>You can swap between RTL and LTR alignment in this website by switching between the ltr.wtf and rtl.wtf domains. Or with the flip bar at the bottom!</li>
+        <li>Always set direction to your content, even if it's just LTR; your clients may read your content in a RTL-aligned client, especially if it is an email.</li>
+        <li>Beware of CSS absolute positioning rules <code>right: 0</code> and <code>left: 0</code>.</li>
+        <li>Name your directions "start/end" or "forward/backwards", not "left" and "right" to avoid confusion.</li>
+      </ul>
+    </div>
+    <Cat />
+  </div>
+</Base>
+
+<style>
+  .lost { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px clamp(28px, 6vi, 100px); padding: clamp(32px, 5vi, 72px) var(--pad); font-size: 1.25rem; }
+  h1 { font-size: clamp(4rem, 12vi, 10rem); }
+  h1 [dir] { display: inline-block; }
+  h2 { margin-block: 2.5rem 1rem; }
+  p { margin-block-start: 1.2rem; }
+  ul { display: grid; gap: .8rem; max-inline-size: 62ch; margin: 0; padding-inline-start: 1.3em; }
+  code { color: var(--secondary); }
+
+  @media (width <= 820px) {
+    .lost { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RTL family design directions</title>
+<meta name="claude:search" content="Three clickable design directions for the RTL:WTF and RTL:WORKS sites, each shown on both sites and in both reading directions. A reviewer picks a direction, switches site, and flips the page. Dark magenta ground with gold and pink. Also known as mockups, mood boards or style options.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: Anybody; font-weight: 100 900; font-stretch: 50% 150%; src: url(Anybody.woff2) format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; src: url(FamiljenGrotesk.woff2) format("woff2"); }
+@font-face { font-family: "Noto Sans Hebrew"; font-weight: 100 900; src: url(NotoSansHebrew.woff2) format("woff2"); unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+:root {
+  color-scheme: dark;
+  --bg: #1c0a20; --bg-2: #2a0f31; --card: #2e1336; --card-2: #22102a; --deep: #170818;
+  --tint-1: #3d1746; --line: #52265c; --line-strong: #9466a0;
+  --ink: #fbf2fb; --soft: #ecd9ef; --mute: #cdb1d2;
+  --primary: #ff5fa8; --secondary: #ffc83d; --accent: #7fd8ff; --on: #111;
+  --display: Anybody, "Noto Sans Hebrew", system-ui, sans-serif;
+  --text: "Familjen Grotesk", "Noto Sans Hebrew", system-ui, sans-serif;
+  --code: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  --pad: clamp(18px, 4.4vw, 72px);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #0c0c0c; color: var(--ink); font: 400 1.0625rem/1.5 var(--text); overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 88%; line-height: 1; text-wrap: balance; }
+a { color: var(--primary); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+button, input, textarea { font: inherit; color: inherit; }
+
+/* The review bar belongs to the mockup, not to the design. */
+.review { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px var(--pad); background: #0c0c0c; color: #eee; }
+.review fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.review legend { float: inline-start; padding: 10px 8px 0 0; }
+.review button { min-height: 44px; padding: 0 14px; border: 1px solid #8a8a8a; border-radius: 6px; background: #0c0c0c; cursor: pointer; }
+.review button[aria-pressed=true] { background: #eee; color: #111; }
+.review p { flex-basis: 100%; max-width: 75ch; color: #cfcfcf; }
+
+/* Shared by every direction */
+.screen { background: var(--bg); overflow: clip; }
+.screen[dir=rtl] { --s: -1; } .screen[dir=ltr] { --s: 1; }
+.strip { display: flex; flex-wrap: wrap; gap: 0 26px; padding: 0 var(--pad); background: var(--deep); font-size: .98rem; }
+.strip a { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
+.strip a:hover { text-decoration: underline; }
+.strip a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px var(--primary); }
+.strip .by { margin-inline-start: auto; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 30px; align-items: center; padding: 20px var(--pad); }
+.head nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-inline-start: auto; }
+.head nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
+.head nav a:hover { text-decoration: underline; }
+.end { color: var(--mute); font-size: .95rem; }
+.wm { display: inline-flex; align-items: center; font: 800 1.7rem/1 var(--display); font-stretch: 100%; }
+.wm b { font-weight: inherit; } .wm i { font-style: normal; }
+.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 1.5rem; border: 2px solid var(--primary); border-radius: 99px; background: var(--primary); color: var(--on); font-weight: 700; font-size: 1.1rem; text-decoration: none; cursor: pointer; }
+.btn.line { background: none; border-color: var(--line-strong); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 1.8rem; }
+em { font-style: normal; } .nb { white-space: nowrap; }
+.lead { max-width: 34ch; text-wrap: balance; margin-block-start: 1.2rem; font-size: clamp(1.15rem, 1.7vw, 1.45rem); color: var(--soft); }
+.credit { font-size: .85rem; color: var(--mute); }
+.credit a { color: inherit; }
+.hero { display: none; }
+[data-opt=hinge] .hinge, [data-opt=punct] .punct, [data-opt=runs] .runs { display: grid; }
+[data-site=works] .only-wtf, [data-site=wtf] .only-works { display: none !important; }
+
+/* Demo band: the same content in every direction */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px clamp(28px, 6vw, 96px); align-items: center; padding: clamp(48px, 7vw, 100px) var(--pad); background: var(--bg-2); }
+.demo h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); }
+.demo p { margin-block-start: 1rem; max-width: 46ch; }
+.pair { display: grid; gap: 14px; margin: 0; }
+.pair div { padding: 18px 20px; background: var(--card); border-radius: 12px; }
+.pair dt { color: var(--mute); } .pair dd { margin: 4px 0 0; font-size: clamp(1.15rem, 2vw, 1.6rem); }
+.next { display: grid; grid-template-columns: 1fr 1fr; }
+.next > div { padding: clamp(36px, 5vw, 72px) var(--pad); }
+.next h2 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); } .next p { margin-block: .8rem 1.2rem; max-width: 42ch; }
+.next .fix { background: var(--primary); color: var(--on); } .next .fix a { color: var(--on); font-weight: 700; }
+.next .under { background: var(--card); }
+.foot { padding: 28px var(--pad); background: var(--deep); color: var(--soft); }
+
+/* rtl.works, shared bones */
+.check { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px clamp(28px, 5vw, 80px); padding: clamp(28px, 5vw, 72px) var(--pad) clamp(40px, 6vw, 88px); align-items: start; }
+.check h1 { font-size: clamp(2.3rem, 5vw, 4.4rem); }
+.check label { display: block; margin-block-end: 8px; font-weight: 700; }
+.check textarea { display: block; width: 100%; min-height: 168px; padding: 16px; resize: vertical; background: var(--card-2); border: 2px solid var(--line-strong); border-radius: 12px; font: 400 1rem/1.6 var(--code); }
+.found { margin: 20px 0 0; padding: 0; list-style: none; }
+.found li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-block-start: 1px solid var(--line); }
+.found strong { font-weight: 700; } .found code { font: 400 .95em var(--code); overflow-wrap: anywhere; }
+.found p { grid-column: 2; }
+
+/* A. Hinge */
+[data-opt=hinge] .wm b { padding: .26em .42em; border: 2px solid var(--primary); }
+[data-opt=hinge] .wm i { display: grid; gap: .3em; align-content: center; width: .34em; align-self: stretch; margin-block: -5px; background: var(--secondary); justify-items: center; font-size: 1em; color: transparent; position: relative; }
+[data-opt=hinge] .wm i::before, [data-opt=hinge] .wm i::after { content: ""; width: .18em; height: .18em; border-radius: 50%; background: var(--on); position: absolute; inset-block-start: 27%; }
+[data-opt=hinge] .wm i::after { inset-block-start: 62%; }
+[data-opt=hinge] .wm .lit { background: var(--primary); color: var(--on); }
+[data-opt=hinge][data-site=wtf] .wm b:last-child { transform-origin: 0 0; transform: skewY(7deg); }
+.hinge { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: min(640px, 76vh); background: var(--bg); perspective: 1500px; }
+.hinge .say { align-self: center; padding: 36px var(--pad); }
+.hinge h1 { font-size: clamp(2.7rem, 5.9vw, 6rem); }
+.door { position: relative; background: var(--primary); border-inline-start: 14px solid var(--secondary); transform-origin: calc(50% - 50% * var(--s)) 50%; transform: rotateY(calc(var(--s) * 13deg)); transition: transform .5s; }
+.door:hover { transform: none; }
+.door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+[data-opt=hinge] .next { perspective: 1400px; } 
+[data-opt=hinge][data-site=works] .check form { border-inline-start: 14px solid var(--secondary); padding-inline-start: clamp(18px, 3vw, 40px); }
+
+/* B. Runaway punctuation */
+[data-opt=punct] h1, [data-opt=punct] h2 { font-stretch: 75%; }
+[data-opt=punct] .wm { font-stretch: 70%; font-size: 2.1rem; }
+[data-opt=punct] .wm i { position: relative; width: .62em; height: .8em; color: transparent; }
+[data-opt=punct] .wm i::before, [data-opt=punct] .wm i::after { content: ""; position: absolute; left: 50%; width: .3em; height: .3em; margin-left: -.15em; border-radius: 50%; background: var(--secondary); top: .03em; } /* centred in both directions */
+[data-opt=punct] .wm i::after { top: .48em; }
+[data-opt=punct][data-site=wtf] .wm i::after { top: .72em; margin-left: .02em; background: var(--primary); }
+.punct { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: center; min-height: min(640px, 76vh); padding: 40px var(--pad); background: var(--secondary); color: var(--on); }
+.punct h1 { font-size: clamp(3.2rem, 9.4vw, 9rem); line-height: .9; }
+.punct .lead { color: var(--on); }
+.punct .btn { background: var(--on); border-color: var(--on); color: #fff; } .punct .btn.line { background: none; color: var(--on); }
+.punct :focus-visible { outline-color: var(--on); }
+.mark { display: grid; justify-items: center; }
+.mark span { font: 900 clamp(13rem, 31vw, 29rem)/.74 var(--display); font-stretch: 100%; clip-path: inset(-10% 0 35% 0); margin-block-end: -30%; }
+.mark img { width: clamp(120px, 15vw, 215px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 53% 22%; }
+.punct .credit { color: var(--on); margin-block-start: 12px; text-align: center; }
+[data-opt=punct] .next .fix { background: var(--secondary); }
+[data-opt=punct][data-site=works] .check h1 em { font-style: normal; color: var(--secondary); }
+[data-opt=punct] .found li { border: 0; }
+[data-opt=punct] .found strong::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-inline-end: .5em; border-radius: 50%; border: 2px solid var(--secondary); }
+[data-opt=punct] .found .g1 strong::before { background: var(--secondary); } [data-opt=punct] .found .g2 strong::before { background: linear-gradient(var(--secondary) 50%, transparent 50%); }
+
+/* C. Direction runs */
+.run { display: inline-block; padding: .1em .5em .14em; color: var(--on); }
+.run.r { background: var(--primary); clip-path: polygon(0 50%, .38em 0, 100% 0, 100% 100%, .38em 100%); padding-left: .72em; }
+.run.l { background: var(--accent); clip-path: polygon(0 0, calc(100% - .38em) 0, 100% 50%, calc(100% - .38em) 100%, 0 100%); padding-right: .72em; }
+[data-opt=runs] .wm i { padding-inline: .14em; color: var(--secondary); }
+.runs { grid-template-columns: minmax(0, 1fr); gap: 26px; align-content: center; min-height: min(640px, 76vh); padding: 36px var(--pad) 48px; }
+.runs h1 { font-size: clamp(2.4rem, 5.4vw, 5rem); max-width: 17ch; }
+.runs .top { display: grid; grid-template-columns: minmax(0, 1fr) clamp(120px, 20vw, 270px); gap: 24px; align-items: end; }
+.runs figure { margin: 0; } .runs img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 53% 20%; display: block; }
+.type { padding: clamp(16px, 2.6vw, 34px); background: var(--card); }
+.type label { display: block; font-weight: 700; margin-block-end: 8px; }
+.type input { width: 100%; min-height: 52px; padding: 0 14px; background: var(--card-2); border: 2px solid var(--line-strong); font-size: 1.15rem; }
+.out { margin-block: 18px 12px; font: 700 clamp(1.35rem, 3.5vw, 3rem)/1.7 var(--text); overflow-wrap: anywhere; }
+.out span { padding: .08em 0; color: var(--on); } .out .r { background: var(--primary); } .out .l { background: var(--accent); } .out .n { background: var(--secondary); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; } .key span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-inline-end: .45em; background: var(--k); }
+[data-opt=runs] .btn, [data-opt=runs] .pair div, [data-opt=runs] .check textarea { border-radius: 0; }
+[data-opt=runs] .next .fix { background: var(--accent); }
+
+@media (max-width: 800px) {
+  .demo, .next, .check, .hinge, .punct { grid-template-columns: minmax(0, 1fr); }
+  .strip { gap: 0 18px; } .strip .by { margin: 0; }
+  .head nav { margin: 0; }
+  .door { min-height: 300px; order: -1; }
+  .hinge, .punct, .runs { min-height: 0; }
+  .mark { grid-template-columns: auto auto; justify-content: start; align-items: end; gap: 12px; }
+  .mark span { display: none; }
+  .punct .credit { text-align: start; }
+  .found li { grid-template-columns: 1fr; } .found p { grid-column: 1; }
+  .review legend { float: none; padding: 0; }
+  .runs .top { grid-template-columns: minmax(0, 1fr); } .runs figure { display: flex; gap: 12px; align-items: end; } .runs img { width: 120px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="review" aria-label="Mockup controls">
+  <fieldset><legend>Direction</legend>
+    <button type="button" data-set="opt" data-v="hinge">A. Hinge</button>
+    <button type="button" data-set="opt" data-v="punct">B. Runaway punctuation</button>
+    <button type="button" data-set="opt" data-v="runs">C. Direction runs</button>
+  </fieldset>
+  <fieldset><legend>Site</legend>
+    <button type="button" data-set="site" data-v="wtf">rtl.wtf / ltr.wtf</button>
+    <button type="button" data-set="site" data-v="works">rtl.works</button>
+  </fieldset>
+  <button type="button" id="flip">Flip direction</button>
+  <p id="note" aria-live="polite"></p>
+</section>
+
+<div class="screen" id="screen" data-opt="hinge" data-site="wtf" dir="rtl">
+  <nav class="strip" aria-label="The RTL family">
+    <a href="#" data-go="wtf">RTL:WTF — understand</a>
+    <a href="#" data-go="works">RTL:WORKS — fix</a>
+    <a href="#" data-flip id="stripflip">Read it LTR ↔</a>
+    <a class="by" href="https://moriel.tech">by Moriel <span class="arr">→</span></a>
+  </nav>
+  <header class="head">
+    <span class="wm" dir="ltr" id="wm"></span>
+    <span class="end">a <a href="https://moriel.tech">Moriel</a> project</span>
+    <nav class="only-wtf" aria-label="Main"><a href="#">Understand</a><a href="#">In the wild</a><a href="#">Talks</a><a href="#">About</a></nav>
+    <nav class="only-works" aria-label="Main"><a href="#">Check</a><a href="#">Tools</a><a href="#">Setup guides</a><a href="#">For AI agents</a></nav>
+  </header>
+
+  <main>
+    <section class="hero hinge only-wtf">
+      <div class="say">
+        <h1>Feel why <span class="nb">right-to-left</span> breaks, and understand it.</h1>
+        <p class="lead">Read the web like right-to-left readers do. It may make your head spin.</p>
+        <div class="actions"><a class="btn" href="#">What is this?</a><a class="btn line" href="#" data-flip>This breaks my brain. Flip it!</a></div>
+        <p class="credit" style="margin-block-start:1.6rem">Cat: <a href="https://commons.wikimedia.org/wiki/File:Angry_tiger.jpg">Guyon Morée</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, recolored</p>
+      </div>
+      <div class="door"><img src="cat.jpg" alt="An angry cat that looks like a tiger"></div>
+    </section>
+
+    <section class="hero punct only-wtf">
+      <div>
+        <h1>Where did that question mark go?</h1>
+        <p class="lead">Feel why right-to-left breaks, and understand it.</p>
+        <div class="actions"><a class="btn" href="#">What is this?</a><a class="btn line" href="#" data-flip>This breaks my brain. Flip it!</a></div>
+      </div>
+      <div class="mark"><span aria-hidden="true">?</span><img src="cat.jpg" alt="An angry cat that looks like a tiger">
+        <p class="credit">Cat: <a href="https://commons.wikimedia.org/wiki/File:Angry_tiger.jpg">Guyon Morée</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, cropped</p></div>
+    </section>
+
+    <section class="hero runs only-wtf">
+      <div class="top">
+        <h1>Feel why <span class="nb">right-to-left</span> breaks, and understand it.</h1>
+        <figure><img src="cat.jpg" alt="An angry cat that looks like a tiger"><figcaption class="credit">Cat: <a href="https://commons.wikimedia.org/wiki/File:Angry_tiger.jpg">Guyon Morée</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, cropped</figcaption></figure>
+      </div>
+      <div class="type">
+        <label for="t">Change this text and watch where the pieces go</label>
+        <input id="t" value="Test string (עברית עם אנגלית) ויקידאטא Q12345" autocomplete="off">
+        <p class="out" id="out"></p>
+        <p class="key"><span style="--k:var(--primary)">Right-to-left</span><span style="--k:var(--accent)">Left-to-right, numbers too</span><span style="--k:var(--secondary)">Depends on its neighbors</span></p>
+      </div>
+    </section>
+
+    <section class="only-works"><div class="check">
+      <div>
+        <h1>Find and fix RTL problems<em>.</em></h1>
+        <p class="lead">In your site, your code and your AI agent.</p>
+        <p style="margin-block-start:1.6rem;max-width:42ch">Your code stays in this browser tab. No score and no badge: you get what we found, how sure we are, and what only a person can check.</p>
+        <p style="margin-block-start:1.2rem"><a href="#" data-go="wtf">New to bidi? Start at rtl.wtf</a> (it's flipped on purpose)</p>
+      </div>
+      <form>
+        <label for="code">Paste your HTML or CSS</label>
+        <textarea id="code" dir="ltr" spellcheck="false">.card { margin-left: 16px; }
+.menu { transform: translateX(-100%); }
+&lt;input name="display-name"&gt;</textarea>
+        <div class="actions" style="margin-block-start:14px"><button class="btn" type="submit">Check it</button></div>
+        <ul class="found" aria-label="Sample findings">
+          <li class="g1"><strong>Definitely</strong><bdi><code>margin-left</code> → <code>margin-inline-start</code></bdi><p><a href="#">Why?</a></p></li>
+          <li class="g2"><strong>Likely</strong><bdi><code>&lt;input&gt;</code> takes free text without <code>dir="auto"</code></bdi><p><a href="#">Why?</a></p></li>
+          <li class="g3"><strong>Look yourself</strong><bdi><code>translateX(-100%)</code> may need to go the other way</bdi><p><a href="#">Why?</a></p></li>
+        </ul>
+      </form>
+    </div></section>
+
+    <section class="demo only-wtf">
+      <div><h2>Same four words. One tiny tag.</h2><p>Each piece of text brings its own direction, and it leaks into whatever is next to it. Follow the numbers. Wrap it in <bdi>&lt;bdi&gt;</bdi> and it stops.</p><p><a href="#">Play with the isolation demo</a></p></div>
+      <dl class="pair"><div><dt>Without isolation</dt><dd id="plain">1. Test, 2. String, 3. עברית, 4. אנגלית</dd></div><div><dt>With isolation</dt><dd id="iso"><bdi>1. Test</bdi>, <bdi>2. String</bdi>, <bdi>3. עברית</bdi>, <bdi>4. אנגלית</bdi></dd></div></dl>
+    </section>
+    <section class="next only-wtf">
+      <div class="fix"><h2>Ready to fix it?</h2><p>Tools to find and fix RTL and bidi problems: in your site, your code and your AI agent.</p><a href="#" data-go="works">Go to rtl.works</a></div>
+      <div class="under"><h2>The assumption underneath</h2><p>Text inside a sentence will flow the same direction as the sentence around it.</p><a href="https://moriel.tech">More assumptions software makes about people</a></div>
+    </section>
+  </main>
+  <footer class="foot">Made by Moriel Schottlender: human-centered software engineering. <a href="https://moriel.tech">RTL is just one of the assumptions software makes about people <span class="arr">→</span></a></footer>
+</div>
+
+<script>
+{
+  const s = document.getElementById('screen'), $ = id => document.getElementById(id)
+  const notes = {
+    hinge: 'The colon is a hinge. On rtl.wtf, one half hangs loose and the page swings on it. On rtl.works, the same hinge sits flush.',
+    punct: 'Punctuation is the first thing bidi breaks, so it becomes the art. The headline is real text: the browser moves the question mark, not the design.',
+    runs: 'Color stands for text direction, in the wordmark and in every demo. The home page opens inside a working demo (a rough one here).'
+  }
+  const runs = () => {
+    const out = $('out'); out.textContent = ''
+    for (const t of $('t').value.match(/[\u0590-\u08ff]+|[\p{L}\p{N}]+|[^\p{L}\p{N}]+/gu) || []) {
+      const e = document.createElement('span')
+      e.className = /[\u0590-\u08ff]/.test(t) ? 'r' : /[\p{L}\p{N}]/u.test(t) ? 'l' : 'n'
+      e.textContent = t; out.append(e)
+    }
+  }
+  const draw = () => {
+    const { opt, site } = s.dataset, rtl = s.dir === 'rtl', word = site === 'works' ? 'RTL' : rtl ? 'RTL' : 'LTR'
+    const end = site === 'works' ? 'WORKS' : 'WTF', c = (x, d) => opt === 'runs' ? ` class="run ${d}"` : x ? ' class="lit"' : ''
+    $('wm').innerHTML = `<b${c(word === 'RTL', word === 'RTL' ? 'r' : 'l')}>${word}</b><i>:</i><b${c(word === 'LTR', 'l')}>${end}</b>`
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', s.dataset[b.dataset.set] === b.dataset.v))
+    document.querySelectorAll('.strip [data-go]').forEach(a => a.dataset.go === site ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))
+    document.querySelector('.strip [data-go=wtf]').textContent = `${site === 'wtf' ? word : 'RTL'}:WTF — understand`
+    $('stripflip').textContent = site === 'works' ? 'Flip this UI ↔' : rtl ? 'Read it LTR ↔' : 'Read it RTL ↔'
+    $('note').textContent = notes[opt]
+    document.querySelectorAll('.arr').forEach(a => { a.textContent = rtl ? '←' : '→' })
+    runs()
+  }
+  const site = v => { s.dataset.site = v; s.dir = v === 'works' ? 'ltr' : 'rtl' }
+  const read = () => { const [o, w, d] = location.hash.slice(1).split('-'); if (notes[o]) { s.dataset.opt = o; site(w === 'works' ? 'works' : 'wtf'); if (d === 'ltr' || d === 'rtl') s.dir = d } draw() }
+  const save = () => { history.replaceState(null, '', `#${s.dataset.opt}-${s.dataset.site}-${s.dir}`); draw() }
+  addEventListener('click', e => {
+    const b = e.target.closest('[data-set],[data-go],[data-flip],#flip,a[href="#"]'); if (!b) return
+    e.preventDefault()
+    if (b.dataset.set === 'opt') s.dataset.opt = b.dataset.v
+    else if (b.dataset.set === 'site') site(b.dataset.v)
+    else if (b.dataset.go) site(b.dataset.go)
+    else if (b.id === 'flip' || 'flip' in b.dataset) s.dir = s.dir === 'rtl' ? 'ltr' : 'rtl'
+    else return
+    save()
+  })
+  addEventListener('submit', e => e.preventDefault())
+  addEventListener('hashchange', read)
+  $('t').addEventListener('input', runs)
+  read()
+}
+</script>
+</body>
+</html>
