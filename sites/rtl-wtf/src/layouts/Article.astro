@@ -7,13 +7,12 @@ interface Props {
   title: string
   description: string
   headings?: MarkdownHeading[]
-  assumption?: string
   date?: string
   tags?: string[]
   /** The list this page belongs to. */
   back?: { href: string, text: string }
 }
-const { title, description, headings = [], assumption = 'That text only ever goes one way.', date, tags = [], back } = Astro.props
+const { title, description, headings = [], date, tags = [], back } = Astro.props
 const sections = headings.filter(h => h.depth === 2)
 ---
 <Base title={title} description={description}>
@@ -34,7 +33,7 @@ const sections = headings.filter(h => h.depth === 2)
       </nav>
     )}
   </div>
-  <Next assumption={assumption} />
+  <Next />
 </Base>
 
 <script>

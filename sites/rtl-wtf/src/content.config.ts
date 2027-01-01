@@ -5,8 +5,6 @@ import { z } from 'astro/zod'
 const page = z.object({
   title: z.string(),
   description: z.string(),
-  /** Finishes "The assumption underneath" at the end of the page. */
-  assumption: z.string().optional(),
 })
 
 const post = z.object({
@@ -16,7 +14,6 @@ const post = z.object({
   /** Shown as written. Also sorts the lists, so it has to be a date JavaScript can read. */
   date: z.string().refine(text => !Number.isNaN(Date.parse(text)), 'Not a date'),
   tags: z.array(z.string()).default([]),
-  assumption: z.string().optional(),
 })
 
 const from = (folder: string) => `./src/content/${folder}`
