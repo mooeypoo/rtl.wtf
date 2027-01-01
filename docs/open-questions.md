@@ -65,10 +65,10 @@ Moriel: answer under each one, next to **Answer**. Our suggestion is what we'd d
 ## Before M4
 
 **18. Where does the playground live?** Suggestion: its own page at `/play/`, linked from the home page, "What is BiDi?" and Resources. It stays out of the menu, which is full on phones.
-**Answer:**
+**Answer (2027-01-01):** `/play/` is good. It also takes in the isolation page, and is split into topics.
 
-**19. Can the linux.conf.au page redirect once its parts have moved?** Its summary of the talk, five paragraphs and a list, isn't on moriel.tech. Suggestion: move the summary there first, in a small pull request, then redirect.
-**Answer:**
+**19. Can the linux.conf.au page redirect once its parts have moved?**
+**Answer (2027-01-01):** Yes, move the summary to moriel.tech. Pull requests [384](https://github.com/mooeypoo/moriel.tech/pull/384) there and [50](https://github.com/mooeypoo/rtl.wtf/pull/50) here.
 
 ## Before M5
 

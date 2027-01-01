@@ -1,68 +1,109 @@
-# M4: Things to play with, part 1
+# M4: The playground
 
-**Status:** planned, waiting for Moriel's OK. Nothing is built yet. Started 2027-01-01.
+**Status:** second plan, waiting for Moriel's OK. Started 2027-01-01.
 
-**Goal:** readers try the three most common surprises themselves, with their own text, and see why they happen.
+**Goal:** one place to play with mixed-direction text, one topic at a time, with ready-made Hebrew for people who can't type any.
 
-**Out of scope:** the icon, chat and invisible-character demos (M5), samples in Arabic or Farsi, saving or sharing what someone typed.
+**Out of scope:** the icon, chat and invisible-character demos (M5), examples in Arabic or Farsi until [someone can review them](../open-questions.md), saving or sharing what someone typed.
 
 Work merges into the `m4` branch. Merging `m4` into `main` publishes it.
 
-## What we'd build
+## What changed after Moriel's first look
 
-### 1. The playground: "Type something. See what the browser does with it"
+- The isolation page joins the playground, so there's one place to play and not two.
+- The playground has topics. The separate form and shop sign ideas became two of them.
+- A new topic: signing up, with names that get refused and usernames that fall apart.
+- Ready-made texts to add, next to free typing.
+- Rules for handling what people type, [below](#what-people-type).
 
-A new page, `/play/`. Two rows show the same text: the order you typed it, and the order on the screen.
+## The topics
+
+They look like tabs, and each one is a page with its own address. So they can be linked to, the flip lands on the same topic, and they open without JavaScript.
+
+| Topic | Address | What people do | Its problem page |
+|---|---|---|---|
+| **Mixed text** | `/play/` | Type, and compare the order they typed with the order on the screen | Punctuation and numbers |
+| **Isolation** | `/play/isolation/` | Put several pieces in one sentence, and isolate each one | Isolate names and other user text |
+| **Text boxes** | `/play/text-boxes/` | Fill in a comment, a phone number and an email, with each box left-to-right, right-to-left or auto | Let text boxes follow the person typing |
+| **Signing up** | `/play/sign-up/` | Try to register with their name | Isolate names and other user text |
+| **Signs and numbers** | `/play/signs/` | Read a Hebrew shop sign, say when it's closed, then change the dash and the spaces | Punctuation and numbers |
+
+### Mixed text
 
 ```text
-Direction:  [ Left to right ]  [ Right to left ]  [ Auto ]
-
 You typed        1 User 123    2 דנה    3 sent 5 files    4 !
 On the screen    4 !    3 sent 5 files    2 דנה    1 User 123
 ```
 
-- The text is split into numbered pieces, each with its own color and number. Each piece stays together, and the pieces change places.
-- Examples to start from: a username, a review, a phone number, a price, and the three text boxes from the linux.conf.au talk.
-- A button on each piece isolates it, so people can watch the rest fall into place.
-- One sentence says what happened, such as "The ! moved to the other end". Screen readers hear it too.
+The text is split into numbered pieces that change places. One sentence says what happened, such as "The ! moved to the other end".
 
-### 2. A form that gets it wrong
+### Isolation
 
-On [Let text boxes follow the person typing](https://rtl.wtf/c/bidi.dir-auto-on-inputs/), in place of the single text box there now. A short form with a name, an email, a phone number and a comment, and a switch between "every box follows the page" and "every box gets what it needs". Nothing can be sent.
+Everything from [today's page](https://rtl.wtf/explained/tools/multistringisolation.html) moves here: three fields, the parentheses, `<bdi>` for each one, the result with and without tags, and the explanation. The old address redirects. New: the same numbered pieces, so it's clear what moved.
 
-The phone number is the surprise: in a right-to-left box, `+1 (555) 010-0199` shows up as `010-0199 (555) 1+`.
+### Signing up
 
-### 3. "When is it closed?"
+1. **The name.** The form accepts only English letters, and asks for a first and a last name. Type דנה, and it says "Please enter a valid name". A switch changes the form's rules, and then the name goes through.
+2. **The username.** The site makes one from the name and adds it to the page, where it can't be edited. Then it greets the new user:
 
-On [Punctuation and numbers follow their neighbors](https://rtl.wtf/c/bidi.neutral-characters/). A shop sign in Hebrew with its hours. The reader says when it's closed, then sees that the same sign can mean two things. After that they can change the dash, the spaces or the word and watch the order change. It also works for ages, prices and sums. This covers [issue 7](https://github.com/mooeypoo/rtl.wtf/issues/7).
+| What the site wrote | What people see | Where |
+|---|---|---|
+| `@`, then `דנה`, then `_92` | The 92 comes before the name, right after the @ | Left-to-right page |
+| `דנה כהן`, then `4821 joined` | The 4821 comes before the name | Left-to-right page |
+| `@dana92` | `dana92@` | Right-to-left page |
 
-### 4. The animated BMP, as its own article
+3. **The fix.** One switch isolates the name and the username everywhere.
 
-`/explained/animated-bmp.html`, which [issue 1](https://github.com/mooeypoo/rtl.wtf/issues/1) asks for: how `pmb.gif` shows up as `fig.bmp`, with the dancing cat and the script from the talk. It tells the story, and doesn't say when to use control characters, because [that's still to be talked through](../later.md).
+There's no password and no email address. Nobody should think it's a real sign-up, or type something private.
 
-After this, the text boxes, the picture and the script all have a new home, and the last talk page could redirect to moriel.tech.
+### Ready-made texts
 
-## Tested before planning
+Most readers can't type Hebrew. Every text box gets a row of buttons that add a text where the cursor is: a Hebrew name, a Hebrew sentence, a name with a number, an English word, a phone number, a price, an emoji. Each Hebrew one has its English meaning next to it. The box starts with an example, and "Start over" brings it back. The three texts from the linux.conf.au talk are among the examples.
 
-In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each letter, and both gave the same order for 17 short texts, with Hebrew, Arabic, vowel marks and emoji. So the playground shows what the browser really did. It doesn't need a library, and it can't disagree with the page. Safari's engine gets the same test on GitHub.
+## What people type
+
+**Checked on the live site, 2027-01-01,** in Chromium and Firefox, in the isolation tool and the text box. Code typed into them showed up as plain text and didn't run. Nothing was sent, and nothing was saved. 20,000 letters didn't slow the page or stretch it.
+
+It stays that way, with these rules:
+
+| Rule | Why |
+|---|---|
+| Typed text is only ever shown as text, never as HTML | So code in it can't run. The pages also block scripts that aren't ours, as a second lock |
+| It's never sent, saved, or put in the address | Nothing to leak. And nobody can make a link that shows their words on our site |
+| No real forms. Pages aren't allowed to submit one anywhere | The sign-up can't send anything, even by mistake |
+| Spell-check and autofill are off in these boxes | Some browsers send text away to check its spelling, and autofill would offer people's real details |
+| 200 characters for each box | Measuring every letter of a very long text could freeze the page |
+| Each result is isolated from the page around it, and hidden characters are counted and named | Pasted text can contain invisible characters that rearrange what's near them |
+| Tests type hostile text into every box, and fail if anything runs, is sent or is saved | So a later change can't quietly break this |
+
+**Our packages:** GitHub lists 9 warnings, all in `domutils` and `css-what`. They're used when we build and check the site, they only read our own files, and nothing from them is in the published pages. One has no fix yet, and the other's would mean going back to an older Astro. Look again before M4 is published.
+
+## Measured before planning
+
+In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each letter, and both gave the same order for 25 short texts, with Hebrew, Arabic, vowel marks and emoji. So the playground shows what the browser really did, without a library that could disagree with it. Safari's engine gets the same test on GitHub.
 
 ## Acceptance criteria
 
-- [ ] The playground, the form and the sign work on both sites, and on a phone
+- [ ] All five topics work on both sites, and on a phone
 - [ ] The order shown is measured from the page, and tested in all three browser engines
+- [ ] Every rule under "What people type" has a test
+- [ ] Each topic can be enjoyed without typing anything
 - [ ] Everything works by keyboard, and color is never the only clue
 - [ ] Changes are announced to screen readers, without reading every keystroke
 - [ ] With less motion turned on, pieces change places without moving across the screen
-- [ ] What people type stays in their browser, and the page says so
-- [ ] Each one links to its problem page, and back
+- [ ] The isolation page's text, tool and address all survive
+- [ ] Each topic links to its problem page, and back
 - [ ] No axe violations
 - [ ] Moriel has checked the new Hebrew
 
 ## Order of work
 
-1. The playground. The other two reuse its way of reading the order.
-2. The sign, then the form.
-3. The animated BMP article.
-4. Links from the home page, "What is BiDi?" and Resources.
+1. The playground page with its tabs, the ready-made texts, the safety rules and **Mixed text**.
+2. **Isolation**, and the redirect from the old page.
+3. **Signing up**.
+4. **Text boxes**, then **Signs and numbers**, which covers [issue 7](https://github.com/mooeypoo/rtl.wtf/issues/7).
+5. Links from the home page, "What is BiDi?" and Resources.
 
 Each one is its own pull request into `m4`, so they can be tried one at a time.
+
+The animated BMP article was part of the first plan. It's done early, in [pull request 50](https://github.com/mooeypoo/rtl.wtf/pull/50), because the last talk page needed it.
