@@ -17,7 +17,7 @@ const firstFullFrame = async (file, frames = 1) => {
   return 0
 }
 
-for (const folder of ['', 'gifs', 'inthewild', 'talks']) {
+for (const folder of ['', 'concepts', 'gifs', 'inthewild', 'talks']) {
   for (const name of readdirSync(`${site}public/${folder}`).filter(n => /^(?!share|apple).*\.(gif|png|jpg)$/.test(n))) {
     const path = `${folder && `/${folder}`}/${name}`, file = `${site}public${path}`
     const { width, height, pageHeight, pages } = await sharp(file).metadata()

@@ -4,6 +4,7 @@ summary: "Mixed content without BiDi support in the terminal"
 image: /inthewild/mixed-content-terminal-sql_rtl_result-atom.png
 date: 19 November, 2016
 tags: [terminal, mangled]
+concepts: [bidi.isolate-user-content]
 ---
 
 Plain-text SQL results give us an example of the pitfall of displaying multilingual user-generated content. We can learn from this about how to protect and support Bidirectionality when creating user interfaces and applications in general.

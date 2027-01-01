@@ -1,0 +1,60 @@
+---
+import Next from '../../components/Next.astro'
+import ProblemCards from '../../components/ProblemCards.astro'
+import { conceptGroups } from '../../concepts'
+import sizes from '../../image-sizes.json'
+import Base from '../../layouts/Base.astro'
+import { addressOf, wildPosts } from '../../posts'
+
+const groups = await conceptGroups()
+const stories = (await wildPosts()).slice(0, 4)
+const pictureOf = (path: string) => {
+  const { light, width, height } = (sizes as Record<string, { light?: string, width: number, height: number }>)[path]!
+  return { src: light ?? path, width, height }
+}
+---
+<Base title="What goes wrong, and how to fix it" description="Right-to-left problems on the web, shown broken and fixed. Each one has a short page with the reason and the fix.">
+  <header class="top blue fill">
+    <h1>What goes wrong, and how to fix it</h1>
+    <p>Everything here is broken. Go on, fix it.</p>
+    <button type="button" hidden data-fix-all>Fix them all</button>
+  </header>
+  <div class="groups">
+  {groups.map(({ name, title, concepts }, i) => (
+    <>
+      <section class:list={['group', { small: concepts.length < 3 }]} aria-labelledby={name}>
+        <h2 id={name}>{title}</h2>
+        <ProblemCards concepts={concepts} />
+      </section>
+      {i === 0 && (
+        <section class="real pink fill" aria-labelledby="real-life">
+          <h2 id="real-life">It happens in real life, too</h2>
+          <ul>{stories.map(s => <li><a href={addressOf(s)}><img {...pictureOf(s.data.image)} alt="" loading="lazy" /><span>{s.data.title}</span></a></li>)}</ul>
+          <p><a href="/inthewild/">More from the wild</a></p>
+        </section>
+      )}
+    </>
+  ))}
+  </div>
+  <p class="why">Want to know why all this happens? Start with <a href="/explained/bidiintro.html">What is BiDi?</a></p>
+  <Next />
+</Base>
+
+<style>
+  .top { display: grid; gap: 1.2rem; justify-items: start; padding: clamp(32px, 5vi, 72px) var(--pad); }
+  h1 { max-inline-size: 16ch; font-size: clamp(2.6rem, 6vi, 5.6rem); }
+  .top p { font-size: 1.4rem; }
+  .top button { min-block-size: 52px; padding-inline: 1.4rem; border: 0; border-radius: 99px; background: var(--on-fill); color: #fff; font-weight: 700; font-size: 1.2rem; cursor: pointer; }
+  /* Small groups share a row. */
+  .groups { display: flex; flex-wrap: wrap; }
+  .groups > * { flex: 1 1 100%; }
+  .groups > .small { flex: 1 1 24rem; }
+  .groups > .small:last-child { flex-grow: 2; }
+  .group { padding: clamp(36px, 5vi, 64px) var(--pad); }
+  h2 { font-size: clamp(1.9rem, 3.4vi, 2.8rem); }
+  .real { padding: clamp(36px, 5vi, 64px) var(--pad); }
+  .real ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 22px; margin: 1.6rem 0; padding: 0; list-style: none; }
+  .real li a { display: grid; gap: 10px; font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+  .real img { inline-size: 100%; block-size: 11rem; background: #fff; object-fit: cover; }
+  .why { padding: 0 var(--pad) clamp(36px, 5vi, 64px); font-size: 1.3rem; }
+</style>

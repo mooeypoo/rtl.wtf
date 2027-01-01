@@ -1,6 +1,6 @@
 # M1: Foundation
 
-**Status:** built, passing its checks, and on preview in [pull request 39](https://github.com/mooeypoo/rtl.wtf/pull/39). Waiting for Moriel's look. Started 2026-12-31.
+**Status:** done, and live since 2027-01-01 together with M2. Started 2026-12-31.
 
 **Goal:** a real but nearly empty rtl.wtf and ltr.wtf, home page included, that the old pages can move into.
 

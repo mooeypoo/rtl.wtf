@@ -32,21 +32,19 @@ for (const dir of dirs) {
       expect(await leftOf(hebrew, '?')).toBeGreaterThan(await leftOf(hebrew, 'לאן'))
     })
 
-    test('isolation puts the words back in order', async ({ page }) => {
-      const demo = page.locator('#isolation'), line = demo.locator('.line')
-      // First letters, in reading order. Without isolation the two Hebrew words trade places on ltr.wtf.
-      const order = async () => {
-        const at = []
-        for (const word of ['Test', 'String', 'עברית', 'אנגלית']) at.push(await leftOf(line, word))
-        return dir === 'rtl' ? at.map(x => -x) : at
-      }
-      const sorted = list => [...list].sort((a, b) => a - b)
-      const before = await order()
-      expect(before).not.toEqual(sorted(before))
+    test('isolation puts the numbers back where they belong', async ({ page }) => {
+      const demo = page.locator('#isolation'), [latin, reviews, message] = await demo.locator('li').all()
+      // The plain English line is fine either way.
+      const plain = async () => await leftOf(latin, 'Blue') < await leftOf(latin, '3')
+      expect(await plain()).toBe(true)
+      expect(await leftOf(reviews, '3')).toBeLessThan(await leftOf(reviews, 'קפה'))
+      // Hebrew starts on the right, and so should a name that starts with a number.
+      expect(await leftOf(message, '123')).toBeLessThan(await leftOf(message, 'דנה'))
       await demo.getByRole('button', { name: 'Yes' }).click()
-      const after = await order()
-      expect(after).toEqual(sorted(after))
-      await expect(line.locator('bdi')).toHaveCount(4)
+      expect(await plain()).toBe(true)
+      expect(await leftOf(reviews, '3')).toBeGreaterThan(await leftOf(reviews, 'קפה'))
+      expect(await leftOf(message, '123')).toBeGreaterThan(await leftOf(message, 'דנה'))
+      await expect(demo.locator('li bdi')).toHaveCount(3)
     })
 
     test('the back arrow turns on the right-to-left site only', async ({ page }) => {
@@ -175,4 +173,75 @@ test('the chat types its answer when motion is fine', async ({ browser }) => {
   await expect(page.locator('#chat .ai')).not.toContainText('index.html', { timeout: 300 })
   await expect(page.locator('#chat .ai')).toContainText('זהו!')
   await context.close()
+})
+
+/** The characters of an element in the order they're drawn, from left to right. */
+const drawn = locator => locator.evaluate((el) => {
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), chars = [], range = document.createRange()
+  while (walk.nextNode()) {
+    for (let i = 0; i < walk.currentNode.length; i++) {
+      range.setStart(walk.currentNode, i)
+      range.setEnd(walk.currentNode, i + 1)
+      const box = range.getBoundingClientRect()
+      if (box.width) chars.push([box.left, walk.currentNode.data[i]])
+    }
+  }
+  return chars.sort((a, b) => a[0] - b[0]).map(c => c[1]).join('')
+})
+
+for (const dir of dirs) {
+  test(`${dir}: the samples on concept pages do what they say`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    const samples = async (id) => {
+      await page.goto(`${origins[dir]}/c/${id}/`)
+      await page.evaluate(() => document.fonts.ready)
+      return n => page.locator('.sample > div').nth(n)
+    }
+    let at = await samples('bidi.isolate-user-content')
+    expect(await drawn(at(0).locator('p').last())).toMatch(/^3 - .* reviews$/)
+    expect(await drawn(at(1).locator('p').last())).toMatch(/- 3 reviews$/)
+    expect(await drawn(at(2))).toMatch(/^User 123 /)
+    expect(await drawn(at(3))).toMatch(/ 123 sent you a message$/)
+
+    at = await samples('bidi.neutral-characters')
+    expect(await drawn(at(0))).toMatch(/!$/)
+    expect(await drawn(at(1))).toMatch(/^!/)
+    expect(await drawn(at(2))).toBe('2 = 3 - 5')
+    expect(await drawn(at(3))).toBe('5 - 3 = 2')
+    expect(await drawn(at(4).locator('p').first())).toMatch(/^23:00 - 06:00 /)
+    expect(await drawn(at(4).locator('p').last())).toMatch(/^06:00-23:00 /)
+
+    at = await samples('bidi.code-stays-ltr')
+    expect(await drawn(at(0).locator('p').first())).toMatch(/^0199 010 555 1\+/)
+    expect(await drawn(at(0).locator('p').last())).toMatch(/^help--/)
+    expect(await drawn(at(1).locator('p').first())).toMatch(/^\+1 555 010 0199/)
+    expect(await drawn(at(1).locator('p').last())).toMatch(/^--help/)
+
+    // Why the advice is to set the direction when the language is known.
+    at = await samples('ai.chat-mixed-direction')
+    expect(await drawn(at(0))).toMatch(/^React /)
+    expect(await drawn(at(1))).toMatch(/ React$/)
+
+    at = await samples('layout.transforms-and-positioning')
+    const inside = n => at(n).locator('.switch').evaluate((el) => {
+      const track = el.getBoundingClientRect(), knob = el.firstElementChild.getBoundingClientRect()
+      return knob.left >= track.left - 1 && knob.right <= track.right + 1
+    })
+    expect(await inside(0)).toBe(false)
+    expect(await inside(1)).toBe(true)
+  })
+}
+
+test('problem cards break and get fixed, one by one or all together', async ({ page }) => {
+  await page.goto(`${origins.ltr}/c/`)
+  const phone = page.locator('.card').filter({ hasText: 'A phone number' })
+  const shown = () => drawn(phone.locator('.picture > :not([hidden])'))
+  expect(await shown()).toMatch(/^0199 010 555 1\+/)
+  await phone.getByRole('button', { name: 'Fix it' }).click()
+  expect(await shown()).toMatch(/^\+1 555 010 0199/)
+  await page.getByRole('button', { name: 'Fix them all' }).click()
+  await expect(page.locator('[data-broken]:visible')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Break them all' }).click()
+  await expect(page.locator('[data-fixed]:visible')).toHaveCount(0)
+  await expect(phone.getByRole('button', { name: 'Fix it' })).toBeVisible()
 })

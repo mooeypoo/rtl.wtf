@@ -1,11 +1,9 @@
 # RTL family: project docs
 
-**Status (2026-12-31)**
-1. M0 (the plan) is done: every decision is approved.
-2. M1 (the foundation) is in review, as [pull request 39](https://github.com/mooeypoo/rtl.wtf/pull/39). See [M1](milestones/M1-foundation.md).
-3. M2 (every old page moved) is built and in review too. See [M2](milestones/M2-content.md).
-4. Waiting on Moriel: the two reviews, and the questions in the M2 file.
-5. The live sites still run the old build. Work merges into `redesign`; merging that into `main` is the launch.
+**Status (2027-01-01)**
+1. The new rtl.wtf and ltr.wtf are live. That was [M2](milestones/M2-content.md), and a few of its checks are still open.
+2. [M3](milestones/M3-registry.md), the concept pages, is ready to publish. Merging `m3` into `main` does it.
+3. Waiting on Moriel: approving each concept so it stops being a draft, and the questions marked "Before M3" and "Before M5".
 
 | File | What's in it |
 |---|---|
@@ -14,7 +12,7 @@
 | [decisions/](decisions/) | Decisions, with the options we turned down and why |
 | [design/m0-directions/](design/m0-directions/README.md) | The clickable mockup, now in round 3, with the earlier rounds |
 | [brand.md](brand.md) | Colors with measured contrast, type, wordmarks, voice |
-| [registry.md](registry.md) | How the concept registry will work, and how to add a concept |
+| [registry.md](registry.md) | How the concept registry works, and how to add or approve a concept |
 | [content-inventory.md](content-inventory.md) | Every live URL and where it goes |
 | [later.md](later.md) | Topics to talk through later, with what we know so far |
 | [open-questions.md](open-questions.md) | Decisions that are Moriel's. Answer inline |

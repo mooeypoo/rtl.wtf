@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import '../styles/samples.css'
+
+interface Props { concepts: CollectionEntry<'concepts'>[] }
+const { concepts } = Astro.props
+---
+<ul class="cards">
+  {concepts.map(({ id, data: { card } }) => (
+    <li class="card">
+      <div class="picture sample-text" lang={card.lang}>
+        <div data-broken set:html={card.broken} />
+        <div data-fixed hidden set:html={card.fixed} />
+      </div>
+      <h3><a href={`/c/${id}/`}>{card.problem}</a></h3>
+      <button type="button" hidden data-fix><span>Fix it</span><span class="unseen">: {card.problem}</span></button>
+    </li>
+  ))}
+</ul>
+
+<script>
+  const all = document.querySelector<HTMLButtonElement>('[data-fix-all]')
+  const cards = [...document.querySelectorAll('.card')].map(card => ({
+    button: card.querySelector<HTMLButtonElement>('[data-fix]')!,
+    broken: card.querySelector<HTMLElement>('[data-broken]')!,
+    fixed: card.querySelector<HTMLElement>('[data-fixed]')!,
+  }))
+  const isFixed = (card: typeof cards[number]) => card.broken.hidden
+  const show = (card: typeof cards[number], fix: boolean) => {
+    card.broken.hidden = fix
+    card.fixed.hidden = !fix
+    card.button.firstElementChild!.textContent = fix ? 'Break it' : 'Fix it'
+    if (all) all.textContent = cards.every(isFixed) ? 'Break them all' : 'Fix them all'
+  }
+  for (const card of cards) {
+    card.button.hidden = false
+    card.button.addEventListener('click', () => show(card, !isFixed(card)))
+  }
+  if (all) {
+    all.hidden = false
+    all.addEventListener('click', () => {
+      const fix = !cards.every(isFixed)
+      for (const card of cards) show(card, fix)
+    })
+  }
+</script>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 22px; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 9.5rem 1fr; gap: 12px; margin: 0; padding-block-end: 16px; border-radius: 10px; background: var(--card); overflow: hidden; }
+  .picture { display: grid; grid-column: 1 / -1; align-items: center; padding: 14px 20px; background: #fff; color: #111; font-size: 1.3rem; line-height: 1.45; }
+  h3 { margin: 0; padding-inline-start: 18px; align-self: center; font: 700 1.25rem/1.3 var(--text); font-stretch: normal; }
+  h3 a { color: var(--ink); }
+  button { align-self: center; min-inline-size: 6.4rem; min-block-size: 44px; margin-inline-end: 14px; padding-inline: 14px; border: 2px solid var(--line-strong); border-radius: 99px; background: none; color: var(--ink); font-weight: 700; font-size: 1.0625rem; cursor: pointer; }
+</style>

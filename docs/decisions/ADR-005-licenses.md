@@ -16,7 +16,7 @@ The repo disagreed with itself: `LICENSE` was GPL-2.0 and `package.json` said MI
 | Files people copy into their own projects: the skill, generated rules and configs, test strings | **MIT** |
 | Site text | CC BY-SA 4.0, as before |
 | Code snippets on the site | MIT, as before |
-| Registry data | Still open, [question 8](../open-questions.md) |
+| Registry data | CC BY 4.0, [ADR-006](ADR-006-registry.md) |
 
 `LICENSE`, `package.json` and `package-lock.json` are updated.
 

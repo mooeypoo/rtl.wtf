@@ -1,0 +1,78 @@
+/* Concept pages: the parts that articles don't have. */
+.prose .summary { color: var(--ink); font-size: clamp(1.45rem, 2.2vi, 1.75rem); line-height: 1.45; }
+.assumption blockquote { margin: .6rem 0 0; color: var(--ink); font-weight: 700; font-size: 1.45rem; line-height: 1.4; }
+.assumption blockquote p { margin: 0; }
+.samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 18px; }
+.sample { display: flex; flex-direction: column; margin: 0; border: 2px solid var(--primary); border-radius: 8px; background: var(--card); overflow: hidden; }
+.sample.works { border-color: var(--accent); }
+.sample.either { border-color: var(--line-strong); }
+.sample figcaption { display: grid; gap: 2px; padding: 12px 18px; font-size: 1.125rem; line-height: 1.4; }
+.prose .sample strong { color: var(--primary); }
+.prose .sample.works strong { color: var(--accent); }
+.sample > div { flex: 1; padding: 16px 18px; background: #fff; color: #111; }
+.sample > div > *, .sample-text :is(p, ul) { margin: 0; }
+.sample > div > * + *, .sample-text p + ul { margin-block-start: .5em; }
+.prose .sample code, .sample-text code { color: inherit; font-size: .9em; }
+.sample-text code[dir] { unicode-bidi: isolate; }
+/* The one place where code is left the way browsers show it without help. */
+.prose .sample code.bare, .sample-text code.bare { direction: inherit; unicode-bidi: normal; }
+.try { padding: 22px 24px; border-radius: 8px; background: var(--card); color: var(--ink); }
+.fix + .fix { margin-block-start: 2.4em; }
+.fix > * { margin: 0; }
+.fix > p + .code-name { margin-block-start: 10px; }
+.fix > pre { margin-block: 6px 14px; }
+.code-name { color: var(--ink); font-weight: 700; font-size: 1.125rem; }
+
+.photos { display: grid; gap: 28px; }
+.photos figure { margin: 0; }
+.photos img { inline-size: auto; max-block-size: 34rem; }
+.photos figcaption { margin-block-start: 10px; font-size: 1.125rem; line-height: 1.5; }
+.photos figcaption span { color: var(--mute); }
+
+/* Calendars and charts */
+.sample table { table-layout: fixed; line-height: 1.3; }
+.prose .sample :is(th, td) { padding: 6px 0; border: 1px solid #767676; color: #111; text-align: center; }
+.sample svg { display: block; inline-size: 100%; block-size: auto; }
+.sample svg rect { fill: #b0005c; }
+.sample svg path { fill: none; stroke: #111; stroke-width: 2; }
+.months { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 1.0625rem; text-align: center; }
+
+/* Icons, with what to do about each */
+.sample .which { table-layout: auto; }
+.prose .sample .which :is(th, td) { padding: 8px clamp(4px, 1vi, 14px); border-width: 0 0 1px; text-align: start; vertical-align: middle; overflow-wrap: normal; word-break: normal; }
+.sample .which th span { display: block; font-weight: 400; }
+.sample .which svg { inline-size: clamp(30px, 4vi, 40px); block-size: auto; }
+.sample .which path { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sample .which .solid { fill: #111; stroke: none; }
+
+.sample:has(.which) { grid-column: 1 / -1; }
+.tools { display: flex; gap: 32px; }
+.tools span { display: grid; gap: 4px; justify-items: center; font-weight: 700; }
+.sample .tools svg { inline-size: 44px; block-size: 44px; }
+.sample .tools path { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Broken on purpose: these samples show what physical CSS does. */
+/* stylelint-disable-next-line logical-css/require-logical-properties -- shows the problem */
+.quote-physical { padding-left: 16px; border-left: 6px solid #b0005c; }
+.quote-logical { padding-inline-start: 16px; border-inline-start: 6px solid #b0005c; }
+/* stylelint-disable-next-line logical-css/require-logical-keywords -- shows the problem */
+.align-physical { text-align: left; }
+.switch { display: inline-block; inline-size: 56px; block-size: 28px; margin-inline-start: 10px; border-radius: 14px; background: #767676; vertical-align: middle; }
+.switch span { display: block; inline-size: 28px; block-size: 28px; border: 3px solid #767676; border-radius: 50%; background: #fff; }
+.knob-physical { transform: translateX(100%); }
+.knob-logical { transform: translateX(-100%); }
+
+/* Pictures on the cards */
+.sample-text ul { padding-inline-start: 1.2em; }
+.sample-text .box { padding: 8px 12px; border: 2px solid #767676; border-radius: 6px; }
+.back { display: inline-flex; gap: 10px; align-items: center; padding: 8px 18px; border: 2px solid #111; border-radius: 99px; font-weight: 700; }
+.back svg { inline-size: 24px; block-size: 24px; fill: none; stroke: currentcolor; stroke-width: 3; }
+.icons { display: flex; gap: 34px; justify-content: center; }
+.icons svg { inline-size: 62px; block-size: 62px; fill: none; stroke: currentcolor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.back.turned svg, .icons .turned, .which .turned, .tools .turned { transform: scaleX(-1); }
+.steps { display: inline-flex; gap: 26px; font-weight: 700; }
+.steps i { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: #111; color: #fff; font-style: normal; }
+.steps i + i { background: #fff; color: #111; outline: 2px solid #111; outline-offset: -2px; }
+.headline { font: 800 1.9rem/1.25 var(--display); text-align: center; }
+/* What a browser does when the font has no Hebrew: it takes one from the computer. */
+.no-hebrew { font-family: "Times New Roman", Tinos, "Liberation Serif", serif; font-weight: 400; }

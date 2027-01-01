@@ -9,6 +9,10 @@ Here you can get some general and specific information about Right-to-Left langu
 
 This section includes some explanations, demonstration and experiments that demonstrate RTL hardships and solutions.
 
+## What goes wrong, and how to fix it
+
+Short pages, one problem each, with examples and fixes: [see all of them](/c/).
+
 ## RTL tools, helpers and demos
 
 - [Multi-string bidirectional isolation](/explained/tools/multistringisolation.html)

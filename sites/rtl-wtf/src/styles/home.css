@@ -26,14 +26,11 @@
 .demo > p { max-inline-size: 44ch; font-size: 1.25rem; }
 .demo > a { margin-block-start: auto; font-weight: 700; font-size: 1.2rem; }
 .demo astro-island { display: contents; }
-.demo-body { display: flex; flex-direction: column; gap: 16px; align-items: start; align-self: stretch; }
 
-.pick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
-.pick legend { padding: 0 0 8px; font-size: 1.2rem; }
-.pick button { min-block-size: 46px; padding-inline: 16px; border: 2px solid currentcolor; border-radius: 8px; background: none; font-weight: 700; cursor: pointer; }
-.pick button[aria-pressed="true"] { border-color: var(--on-fill); background: var(--on-fill); color: #fff; }
-.dark .pick button { border-color: var(--line-strong); }
-.dark .pick button[aria-pressed="true"] { background: var(--ink); color: var(--on-fill); }
+
+.problems { padding: clamp(48px, 7vi, 100px) var(--pad); background: var(--bg-2); }
+.problems > p { margin-block-start: .8rem; max-inline-size: 55ch; }
+.problems > .cards + p { margin-block-start: 1.8rem; font-size: 1.3rem; }
 
 .wild { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vi, 80px); align-items: center; padding: clamp(48px, 7vi, 100px) var(--pad); }
 .wild img { display: block; inline-size: 100%; block-size: auto; }

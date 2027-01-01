@@ -2,7 +2,7 @@ name: Checks
 
 on:
   push:
-    branches: [main, redesign]
+    branches: [main, m3]
   pull_request:
 
 permissions:
@@ -20,6 +20,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run registry
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build:both

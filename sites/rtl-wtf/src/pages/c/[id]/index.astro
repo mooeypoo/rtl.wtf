@@ -1,0 +1,118 @@
+---
+import { render } from 'astro:content'
+import Chat from '../../../components/demos/Chat.vue'
+import Isolation from '../../../components/demos/Isolation.vue'
+import MirrorOrNot from '../../../components/demos/MirrorOrNot.vue'
+import TextBox from '../../../components/demos/TextBox.vue'
+import { concepts } from '../../../concepts'
+import { addressOf, wildPosts } from '../../../posts'
+import sizes from '../../../image-sizes.json'
+import Article from '../../../layouts/Article.astro'
+import '../../../styles/demos.css'
+import '../../../styles/samples.css'
+
+export async function getStaticPaths() {
+  const all = await concepts()
+  return all.map(entry => ({
+    params: { id: entry.id },
+    props: { entry, related: entry.data.related.flatMap(id => all.find(c => c.id === id) ?? []) },
+  }))
+}
+const { entry, related } = Astro.props
+const { title, summary, status, assumption, affects, samples, photos, explorable, detection, fixes, agent_rule, lint, standards, sources } = entry.data
+const { Content } = await render(entry)
+
+const demos = ['isolation', 'text-box', 'mirror-or-not', 'chat']
+if (explorable && !demos.includes(explorable)) throw new Error(`${entry.id}: no demo called "${explorable}"`)
+
+const languages: Record<string, string> = { html: 'HTML', css: 'CSS', javascript: 'JavaScript', tailwind: 'Tailwind' }
+
+const findable = {
+  static: 'A linter or another tool can find this in your code.',
+  partial: 'A tool can find some of this. The rest needs you.',
+  runtime: 'A tool can find this, but only on a running page.',
+  human: 'No tool can find this. It needs someone who looks.',
+}[detection.level]
+const pictureOf = (path: string) => {
+  const { light, width, height } = (sizes as Record<string, { light?: string, width: number, height: number }>)[path]!
+  return { src: light ?? path, width, height }
+}
+const stories = (await wildPosts()).filter(post => post.data.concepts.some(c => c.id === entry.id))
+const seeIt = samples.length > 0 || photos.length > 0 || explorable
+const sections = [
+  seeIt && ['see-it', 'See it'],
+  fixes.length && ['fix', 'Fix it'],
+  ['why', 'Why it happens'],
+  stories.length && ['wild', 'Seen in the wild'],
+  ['check', 'Check your own'],
+  ['more', 'Read more'],
+].filter(Boolean) as [string, string][]
+const headings = sections.map(([slug, text]) => ({ depth: 2, slug, text }))
+const name = Object.fromEntries(sections)
+---
+<Article title={title} description={summary} headings={headings} back={{ href: '/c/', text: 'See everything that goes wrong' }}>
+  {status === 'draft' && <p class="box-note">This page is a draft. The wording may still change.</p>}
+  <p class="summary">{summary}</p>
+  {seeIt && <h2 id="see-it">{name['see-it']}</h2>}
+  {samples.length > 0 && (
+    <div class="samples">
+      {samples.map(({ caption, works, dir, lang, html }) => (
+        <figure class:list={['sample', { works, either: works === undefined }]}>
+          <figcaption>{works !== undefined && <strong>{works ? 'Works' : 'Broken'}</strong>}<span>{caption}</span></figcaption>
+          <div dir={dir} lang={lang} set:html={html} />
+        </figure>
+      ))}
+    </div>
+  )}
+  {photos.length > 0 && (
+    <div class="photos">
+      {photos.map(({ src, alt, caption, credit }) => (
+        <figure><img {...pictureOf(src)} alt={alt} loading="lazy" /><figcaption>{caption} <span>Photo: {credit}</span></figcaption></figure>
+      ))}
+    </div>
+  )}
+  {explorable && (
+    <div class="try dark">
+      {explorable === 'isolation' && <Isolation client:visible={{ rootMargin: '600px' }} />}
+      {explorable === 'text-box' && <TextBox client:visible={{ rootMargin: '600px' }} />}
+      {explorable === 'mirror-or-not' && <MirrorOrNot client:visible={{ rootMargin: '600px' }} />}
+      {explorable === 'chat' && <Chat client:visible={{ rootMargin: '600px' }} />}
+    </div>
+  )}
+
+  {fixes.length > 0 && <h2 id="fix">{name.fix}</h2>}
+  {fixes.map(({ context, before, after, note }) => (
+    <div class="fix">
+      {note && <p>{note}</p>}
+      {before && <><p class="code-name">Instead of this <bdi>({languages[context] ?? context})</bdi></p><pre><code>{before}</code></pre></>}
+      <p class="code-name">{before ? 'Write this' : <>Add this <bdi>({languages[context] ?? context})</bdi></>}</p>
+      <pre><code>{after}</code></pre>
+    </div>
+  ))}
+
+  <h2 id="why">{name.why}</h2>
+  <div class="assumption">
+    <p>It's easy to assume:</p>
+    <blockquote><p>{assumption}</p></blockquote>
+  </div>
+  <Content />
+  <p><strong>Who runs into it:</strong></p>
+  <ul>{affects.map(({ who, impact }) => <li><strong>{who}.</strong> {impact}</li>)}</ul>
+  <p class="tip">Want to know how browsers decide which way text goes? Start with <a href="/explained/bidiintro.html">What is BiDi?</a></p>
+
+  {stories.length > 0 && <><h2 id="wild">{name.wild}</h2><ul>{stories.map(s => <li><a href={addressOf(s)}>{s.data.title}</a>: {s.data.summary}</li>)}</ul></>}
+
+  <h2 id="check">{name.check}</h2>
+  <p>{findable}</p>
+  {lint.length > 0 && <ul>{lint.map(({ tool, rule, url, note }) => <li><a href={url}>{tool}</a>: <code>{rule}</code>{note && `. ${note}`}</li>)}</ul>}
+  {detection.human_questions.length > 0 && <><p>Ask yourself:</p><ul>{detection.human_questions.map(q => <li>{q}</li>)}</ul></>}
+
+  {agent_rule && <><p>Using a coding agent? Paste this into your project's instructions, such as <code>AGENTS.md</code>:</p><pre><code>{agent_rule}</code></pre></>}
+
+  <h2 id="more">{name.more}</h2>
+  <ul>
+    {related.map(c => <li><a href={`/c/${c.id}/`}>{c.data.title}</a></li>)}
+    {[...sources, ...standards].map(({ title, url }) => <li><a href={url}>{title}</a></li>)}
+  </ul>
+  <p>You can reuse this page anywhere, with credit: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</Article>
