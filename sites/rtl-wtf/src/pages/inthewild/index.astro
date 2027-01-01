@@ -1,0 +1,11 @@
+---
+import PostList from '../../components/PostList.astro'
+import Article from '../../layouts/Article.astro'
+import { wildPosts } from '../../posts'
+
+const intro = 'Examples of failures and challenges when encountering websites and print-media trying to use Right to Left languages.'
+---
+<Article title="BiDi in the Wild" description={intro}>
+  <p>{intro}</p>
+  <PostList posts={await wildPosts()} />
+</Article>

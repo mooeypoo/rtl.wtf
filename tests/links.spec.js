@@ -1,26 +1,23 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { dirs, filesIn, notMovedYet, pages, read } from './pages.js'
+import { dirs, filesIn, pages, read } from './pages.js'
 
 const paths = pages.map(p => p.path)
 const attrs = (html, tag, name) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*?\\s${name}="([^"]*)"`, 'g'))].map(m => m[1].replaceAll('&amp;', '&'))
 
-test('a page that has moved is off the "not moved yet" list', () => {
-  expect(notMovedYet.filter(p => paths.includes(p))).toEqual([])
-})
+const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8')
+const redirects = [...toml.matchAll(/^from = "([^"]+)"\nto = "([^"]+)"/gm)].map(([, from, to]) => ({ from, to }))
 
-test('every old address in the content inventory is built or on the list', () => {
+test('every old address in the content inventory is a page or a redirect', () => {
   const inventory = readFileSync(new URL('../docs/content-inventory.md', import.meta.url), 'utf8')
   const old = [...inventory.matchAll(/^\| `(\/[^`]*)` \|.*[☐☑] \|$/gm)].map(m => m[1])
   expect(old.length).toBeGreaterThan(15)
-  expect(old.filter(p => !paths.includes(p) && !notMovedYet.includes(p))).toEqual([])
+  expect(old.filter(p => !paths.includes(p) && !redirects.some(r => r.from === p))).toEqual([])
 })
 
 test('every redirect leads to a page', () => {
-  const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8')
-  const targets = [...toml.matchAll(/^to = "([^"]+)"/gm)].map(m => m[1])
-  expect(targets).toHaveLength(7)
-  expect(targets.filter(p => !paths.includes(p) && !notMovedYet.includes(p))).toEqual([])
+  expect(redirects).toHaveLength(8)
+  expect(redirects.filter(r => !paths.includes(r.to))).toEqual([])
 })
 
 for (const dir of dirs) {
@@ -39,7 +36,7 @@ for (const dir of dirs) {
         } else if (paths.includes(target)) {
           const id = url.hash.slice(1)
           if (id && !read(dir, pages.find(p => p.path === target).file).includes(`id="${id}"`)) broken.push(href)
-        } else if (!files.includes(target.slice(1)) && !notMovedYet.includes(target)) broken.push(href)
+        } else if (!files.includes(target.slice(1))) broken.push(href)
       }
       expect(broken).toEqual([])
       expect(html).not.toContain('href="#"')
@@ -61,6 +58,12 @@ for (const dir of dirs) {
     })
   }
 }
+
+test('llms.txt lists pages that exist', () => {
+  const listed = [...read('rtl', 'llms.txt').matchAll(/\(https:\/\/rtl\.wtf([^)]+)\)/g)].map(m => m[1])
+  expect(listed.length).toBeGreaterThan(8)
+  expect(listed.filter(p => !paths.includes(p))).toEqual([])
+})
 
 test('one sitemap, on rtl.wtf, listing every page', () => {
   const listed = [...read('rtl', 'sitemap.xml').matchAll(/<loc>([^<]+)</g)].map(m => m[1])

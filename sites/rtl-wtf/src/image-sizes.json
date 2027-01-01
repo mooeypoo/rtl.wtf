@@ -1,0 +1,104 @@
+{
+  "/angry_tiger-320px.jpg": {
+    "width": 320,
+    "height": 240
+  },
+  "/angry_tiger-640px.jpg": {
+    "width": 640,
+    "height": 480
+  },
+  "/gifs/bill_ted_whoa.gif": {
+    "width": 300,
+    "height": 150,
+    "light": "/gifs/bill_ted_whoa.webp"
+  },
+  "/gifs/crying_facepalm_house_of_cards1.gif": {
+    "width": 250,
+    "height": 250,
+    "light": "/gifs/crying_facepalm_house_of_cards1.webp"
+  },
+  "/gifs/i_dont_even_ndt-1.gif": {
+    "width": 380,
+    "height": 286,
+    "light": "/gifs/i_dont_even_ndt-1.webp"
+  },
+  "/gifs/intriguing_spock.gif": {
+    "width": 150,
+    "height": 172,
+    "light": "/gifs/intriguing_spock.webp"
+  },
+  "/gifs/mind_blown_nph.gif": {
+    "width": 250,
+    "height": 138,
+    "light": "/gifs/mind_blown_nph.webp"
+  },
+  "/gifs/nevermind_nathan_fillion.gif": {
+    "width": 350,
+    "height": 197,
+    "light": "/gifs/nevermind_nathan_fillion.webp"
+  },
+  "/gifs/pmb.gif": {
+    "width": 500,
+    "height": 500,
+    "light": "/gifs/pmb.webp"
+  },
+  "/gifs/sam_dean_whoa.gif": {
+    "width": 200,
+    "height": 148,
+    "light": "/gifs/sam_dean_whoa.webp"
+  },
+  "/gifs/wtf_eddie_murphy.gif": {
+    "width": 108,
+    "height": 163,
+    "light": "/gifs/wtf_eddie_murphy.webp"
+  },
+  "/inthewild/children-1-to-41.jpg": {
+    "width": 1536,
+    "height": 2048,
+    "light": "/inthewild/children-1-to-41.webp"
+  },
+  "/inthewild/mangled-subject-gmail-gmail-inbox-rtl-bidi-mobile-arrows.png": {
+    "width": 300,
+    "height": 108
+  },
+  "/inthewild/mangled-subject-gmail-gmail-inbox-rtl-bidi-mobile.png": {
+    "width": 417,
+    "height": 140
+  },
+  "/inthewild/mangled-subject-gmail-gmail-inbox-rtl-bidi.png": {
+    "width": 651,
+    "height": 51
+  },
+  "/inthewild/mixed-content-terminal-sql_rtl_result-atom.png": {
+    "width": 1024,
+    "height": 195
+  },
+  "/inthewild/mixed-content-terminal-sql_rtl_result-gnome-terminal.png": {
+    "width": 916,
+    "height": 136
+  },
+  "/inthewild/mixed-content-terminal-sql_rtl_result-konsole.png": {
+    "width": 1024,
+    "height": 178
+  },
+  "/talks/2015-11-02-Wikimedia.png": {
+    "width": 890,
+    "height": 624,
+    "light": "/talks/2015-11-02-Wikimedia.webp"
+  },
+  "/talks/2016-11-02-linux-conf-au.png": {
+    "width": 1276,
+    "height": 715,
+    "light": "/talks/2016-11-02-linux-conf-au.webp"
+  },
+  "/talks/2017-10-30-Strangeloop.png": {
+    "width": 1158,
+    "height": 565,
+    "light": "/talks/2017-10-30-Strangeloop.webp"
+  },
+  "/talks/2018-08-23-BiDi-WAT.png": {
+    "width": 1188,
+    "height": 621,
+    "light": "/talks/2018-08-23-BiDi-WAT.webp"
+  }
+}

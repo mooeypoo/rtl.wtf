@@ -31,22 +31,22 @@ Moriel: answer under each one, next to **Answer**. Our suggestion is what we'd d
 ## Before M2
 
 **1. Which social links stay on Contact?** Today: Twitter, Polywork, LinkedIn, GitHub. Polywork goes.
-**Answer:**
+**Answer:** Twitter, LinkedIn, Github, Bluesky, Mastodon. Take those from moriel.tech
 
 **2. Should Contact send everyone to moriel.tech's form, and drop the two email addresses?** Suggestion: yes.
-**Answer:**
+**Answer:** yes
 
 **3. Is rtl.wtf canonical for both builds?** Suggestion: yes, [ADR-002](decisions/ADR-002-urls-and-canonical.md).
 **Answer (2026-12-31):** Whatever is best for search. That's rtl.wtf, [ADR-002](decisions/ADR-002-urls-and-canonical.md).
 
 **4. Analytics?** Suggestion: none at launch. The blog already uses Plausible, so that would be the natural choice later.
-**Answer:**
+**Answer:** can use Plausible, later.
 
 **5. Your employer is named in existing content,** in the 2015 talk and the terminal post, among others. The brief says not to mention it, and also to keep all content. Suggestion: leave the old pages as they are, and never name it in new copy.
-**Answer:**
+**Answer:** leave old pages as they are
 
 **6. Can `/config/` go?** It's a VuePress sample page that was published by accident. Suggestion: redirect it to the home page.
-**Answer:**
+**Answer:** redirect to home page
 
 **7. The five mistakes in old posts.**
 **Answer (2026-12-31):** Fix them. Done, see the [content inventory](content-inventory.md#mistakes-in-the-text).
@@ -54,7 +54,7 @@ Moriel: answer under each one, next to **Answer**. Our suggestion is what we'd d
 ## Before M3
 
 **8. License for the registry data?** CC-BY-SA like the site, or CC-BY, which is easier for companies to embed. Suggestion: CC-BY.
-**Answer:**
+**Answer:** CC-BY is fine
 
 **9. Who reviews the Arabic and Farsi samples?** Until someone does, demos ship with Hebrew only.
 **Answer:**

@@ -1,0 +1,12 @@
+---
+import PostList from '../../components/PostList.astro'
+import Article from '../../layouts/Article.astro'
+import { talks } from '../../posts'
+
+const intro = 'This is a list of talks and presentations about Unicode BiDi and Right-to-Left support.'
+---
+<Article title="Talks and Presentations" description={intro}>
+  <p>{intro}</p>
+  <p>Want me to speak in your event? <a href="/contact/">Talk to me!</a></p>
+  <PostList posts={await talks()} />
+</Article>

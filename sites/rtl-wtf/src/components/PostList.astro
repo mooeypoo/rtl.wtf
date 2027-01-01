@@ -1,0 +1,40 @@
+---
+import sizes from '../image-sizes.json'
+import { addressOf, type Post } from '../posts'
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props
+const pictureOf = (path: string) => {
+  const { light, width, height } = (sizes as Record<string, { light?: string, width: number, height: number }>)[path]!
+  return { src: light ?? path, width, height }
+}
+---
+<ul class="posts">
+  {posts.map(post => (
+    <li>
+      <img {...pictureOf(post.data.image)} alt="" loading="lazy" />
+      <div>
+        <h2><a href={addressOf(post)}>{post.data.title}</a></h2>
+        <p class="date">{post.data.date}</p>
+        <p>{post.data.summary}</p>
+        {post.data.tags.length > 0 && <p>Tags: {post.data.tags.map(tag => <a class="tag" href={`/tags.html#${tag}`}>{tag}</a>)}</p>}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul.posts { display: grid; gap: clamp(32px, 4vi, 56px); margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px clamp(20px, 3vi, 44px); align-items: start; }
+  img { inline-size: 100%; block-size: auto; max-block-size: 260px; border: 8px solid var(--primary); background: #fff; object-fit: contain; }
+  li:nth-child(3n + 2) img { border-color: var(--secondary); }
+  li:nth-child(3n) img { border-color: var(--accent); }
+  .posts h2 { margin: 0; font-size: clamp(1.5rem, 2.6vi, 2.2rem); }
+  p { margin-block-start: .6rem; }
+  .date { color: var(--mute); }
+  .tag { margin-inline-end: .7em; }
+
+  @media (width <= 640px) {
+    li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -22,6 +22,7 @@
     "build:both": "node scripts/build-both.mjs",
     "preview": "node scripts/serve.mjs",
     "brand": "node packages/ui/make-brand.mjs",
+    "stills": "node scripts/make-stills.mjs",
     "lint": "stylelint \"{packages,sites}/**/*.{css,astro,vue}\"",
     "typecheck": "SITE_DIR=rtl npm run check -w sites/rtl-wtf",
     "test:browser": "playwright test",

@@ -85,6 +85,44 @@ for (const dir of dirs) {
   })
 }
 
+test('YouTube loads only after pressing play', async ({ page }) => {
+  const outside = []
+  await page.route(/youtube/, (route) => {
+    outside.push(route.request().url())
+    return route.fulfill({ contentType: 'text/html', body: 'video' })
+  })
+  await page.goto(`${origins.rtl}/talks/2018-08-23-bidi-wat.html`)
+  await page.locator('.video').scrollIntoViewIfNeeded()
+  expect(outside).toEqual([])
+  await page.getByRole('button', { name: 'Play the video' }).click()
+  await expect(page.locator('.video iframe')).toHaveAttribute('title', 'Lightning talk: BiDi WAT??')
+  await expect.poll(() => outside[0]).toContain('youtube-nocookie.com/embed/17R_P_oRYnM?autoplay=1&start=2159')
+})
+
+test('GIFs stay still until played, and stop again', async ({ page }) => {
+  await page.goto(`${origins.ltr}/explained/bidiintro.html`)
+  const gif = page.locator('.gif').first(), button = gif.getByRole('button', { name: 'Play the GIF' })
+  await expect(gif.locator('img')).toHaveAttribute('src', /\.webp$/)
+  await button.click()
+  await expect(gif.locator('img')).toHaveAttribute('src', /\.gif$/)
+  await expect(button).toHaveAttribute('aria-pressed', 'true')
+  await button.click()
+  await expect(gif.locator('img')).toHaveAttribute('src', /\.webp$/)
+})
+
+test('the isolation tool wraps and isolates each field', async ({ page }) => {
+  await page.goto(`${origins.ltr}/explained/tools/multistringisolation.html`)
+  await wake(page)
+  const shown = page.locator('[data-result=tags]')
+  await expect(shown.locator('bdi')).toHaveCount(1)
+  await page.getByRole('checkbox', { name: 'Wrap with <bdi>' }).first().check()
+  await expect(shown.locator('bdi')).toHaveCount(2)
+  await page.getByRole('textbox').first().fill('שלום')
+  await page.getByRole('checkbox', { name: 'Wrap with parentheses' }).first().check()
+  await expect(shown).toContainText('(שלום)')
+  await expect(page.getByText('<bdi>(field1)</bdi>')).toBeVisible()
+})
+
 test('the chat types its answer when motion is fine', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'no-preference' })
   const page = await context.newPage()

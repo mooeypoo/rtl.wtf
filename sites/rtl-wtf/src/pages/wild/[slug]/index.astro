@@ -1,0 +1,12 @@
+---
+import { render } from 'astro:content'
+import Article from '../../../layouts/Article.astro'
+import { wildPosts } from '../../../posts'
+
+export const getStaticPaths = async () => (await wildPosts()).map(post => ({ params: { slug: post.id }, props: { post } }))
+const { post } = Astro.props
+const { Content, headings } = await render(post)
+---
+<Article {...post.data} description={post.data.summary} headings={headings} back={{ href: '/inthewild/', text: 'More BiDi in the Wild' }}>
+  <Content />
+</Article>

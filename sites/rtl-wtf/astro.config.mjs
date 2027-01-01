@@ -1,7 +1,7 @@
 import { satteri } from '@astrojs/markdown-satteri'
 import vue from '@astrojs/vue'
 import { defineConfig } from 'astro/config'
-import { oldHeadingIds, tipBoxes } from './markdown.mjs'
+import { imageSizes, mediaBlocks, oldHeadingIds, tipBoxes } from './markdown.mjs'
 import { siteFiles } from './site-files.mjs'
 import { resolveTwin } from './twin.mjs'
 
@@ -24,8 +24,8 @@ export default defineConfig({
     processor: satteri({
       // No curly quotes: the articles talk about exact characters.
       features: { directive: true, smartPunctuation: false },
-      mdastPlugins: [tipBoxes],
-      hastPlugins: [oldHeadingIds],
+      mdastPlugins: [tipBoxes, mediaBlocks],
+      hastPlugins: [oldHeadingIds, imageSizes],
     }),
   },
   security: {
@@ -34,6 +34,8 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
+        // Talk videos. Nothing loads from here until someone presses play.
+        "frame-src https://www.youtube-nocookie.com",
         "base-uri 'self'",
         "form-action 'self'",
         "object-src 'none'",

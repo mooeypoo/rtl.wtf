@@ -1,0 +1,17 @@
+---
+import Article from '../layouts/Article.astro'
+import { addressOf, wildPosts } from '../posts'
+
+const posts = await wildPosts()
+const tags = [...new Set(posts.flatMap(post => post.data.tags))].sort()
+---
+<Article title="Post tags" description="Posts and examples from BiDi in the Wild, by tag.">
+  <p>Here you can find posts and examples by their tags:</p>
+  <h2 id="all-tags">All tags</h2>
+  <ul>{tags.map(tag => <li><a href={`#${tag}`}>{tag}</a> ({posts.filter(p => p.data.tags.includes(tag)).length})</li>)}</ul>
+  <h2 id="posts-by-tags">Posts by tags</h2>
+  {tags.map(tag => (
+    <h3 id={tag}>{tag}</h3>
+    <ul>{posts.filter(p => p.data.tags.includes(tag)).map(p => <li><a href={addressOf(p)}>{p.data.title}</a></li>)}</ul>
+  ))}
+</Article>

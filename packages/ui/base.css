@@ -10,7 +10,9 @@ h2 { font-size: clamp(2.1rem, 4.4vi, 3.9rem); }
 h3 { font-size: clamp(1.6rem, 2.6vi, 2.3rem); }
 a { color: var(--primary); text-underline-offset: .18em; }
 button, input, textarea { font: inherit; color: inherit; }
-code { font-family: var(--code); }
+
+/* No ligatures: they'd merge characters that we write about. */
+code { font-family: var(--code); font-variant-ligatures: none; }
 :focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
 [hidden] { display: none !important; }
 

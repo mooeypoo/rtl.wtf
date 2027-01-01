@@ -2,10 +2,10 @@
 
 **Status (2026-12-31)**
 1. M0 (the plan) is done: every decision is approved.
-2. M1 (the foundation) is built on the `m1-foundation` branch and passes its checks. Nothing has been deployed. See [M1](milestones/M1-foundation.md).
-3. Next: a preview for Moriel, then M2, which moves the other old pages.
-4. Waiting on Moriel: the questions marked "before M2", in [open questions](open-questions.md).
-5. The live sites still run the old VuePress build. Work merges into `redesign` until M2 is done; merging that into `main` is the launch.
+2. M1 (the foundation) is in review, as [pull request 39](https://github.com/mooeypoo/rtl.wtf/pull/39). See [M1](milestones/M1-foundation.md).
+3. M2 (every old page moved) is built and in review too. See [M2](milestones/M2-content.md).
+4. Waiting on Moriel: the two reviews, and the questions in the M2 file.
+5. The live sites still run the old build. Work merges into `redesign`; merging that into `main` is the launch.
 
 | File | What's in it |
 |---|---|
