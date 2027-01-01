@@ -4,8 +4,8 @@ Status is one of: planned, active, blocked, done. Phases follow the brief; the m
 
 | ID | Phase | Goal | What Moriel can click through at the end | Status |
 |---|---|---|---|---|
-| [M0](milestones/M0-plan.md) | 1. Plan | Docs, decisions, roadmap, design directions | The mockup | **active**, two decisions to confirm |
-| M1 | 2–3. rtl.wtf | Foundation: workspace, Astro, tokens, wordmarks, top strip, footer, the flip, automated checks | An empty but real rtl.wtf and ltr.wtf, home page included | planned |
+| [M0](milestones/M0-plan.md) | 1. Plan | Docs, decisions, roadmap, design directions | The mockup | done, 2026-12-31 |
+| [M1](milestones/M1-foundation.md) | 2–3. rtl.wtf | Foundation: workspace, Astro, tokens, wordmarks, top strip, footer, the flip, automated checks | An empty but real rtl.wtf and ltr.wtf, home page included | **active**, waiting for a preview |
 | M2 | 2–3. rtl.wtf | Every existing page moved, every old URL checked, all ten quick fixes done | The complete site on both directions. **First launch, with Moriel's OK** | planned |
 | M3 | 3. rtl.wtf | Registry: schema, CI rules, 15 drafted concepts, `/c/<id>` pages, `llms.txt` from data | Concept pages to review for wording | planned |
 | M4 | 3. rtl.wtf | Explorables 1: bidi playground, form fields, punctuation and numbers | Three working explorables | planned |

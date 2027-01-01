@@ -1,6 +1,6 @@
 # ADR-001: Stack and repo layout
 
-**Status:** proposed, 2026-12-31
+**Status:** accepted by Moriel, 2026-12-31
 
 ## Context
 

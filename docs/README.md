@@ -1,11 +1,11 @@
 # RTL family: project docs
 
 **Status (2026-12-31)**
-1. M0 (the plan): design, URLs, fonts and licenses are approved. Nothing has been built or deployed.
-2. Still to confirm: the stack, and folding the quick fixes into the migration. See [M0](milestones/M0-plan.md).
-3. Next: M1, the foundation both sites stand on. It starts once those are confirmed and we know how Netlify is set up.
-4. Waiting on Moriel: the questions marked "before M1" in [open questions](open-questions.md).
-5. The live sites still run the old VuePress build.
+1. M0 (the plan) is done: every decision is approved.
+2. M1 (the foundation) is built on the `m1-foundation` branch and passes its checks. Nothing has been deployed. See [M1](milestones/M1-foundation.md).
+3. Next: a preview for Moriel, then M2, which moves the other old pages.
+4. Waiting on Moriel: the questions marked "before M2", in [open questions](open-questions.md).
+5. The live sites still run the old VuePress build. M1 must not reach `main` before M2 is done.
 
 | File | What's in it |
 |---|---|

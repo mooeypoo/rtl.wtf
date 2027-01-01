@@ -1,6 +1,6 @@
 # Brand
 
-**Status:** colors are fixed. Type and the overall look are approved (round 3). M1 draws the final wordmarks.
+**Status:** colors are fixed. Type and the overall look are approved (round 3). The wordmark is `packages/ui/Wordmark.astro`; icons and share images come from `npm run brand`.
 
 ## Colors: Magenta night
 

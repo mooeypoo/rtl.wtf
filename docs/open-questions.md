@@ -5,7 +5,7 @@ Moriel: answer under each one, next to **Answer**. Our suggestion is what we'd d
 ## Before M1
 
 **D. Are the stack and the quick-fix timing OK?** Astro with Vue in this one repo, [ADR-001](decisions/ADR-001-stack-and-repo.md), and the quick fixes done during the migration, [ADR-003](decisions/ADR-003-quick-fixes-in-migration.md).
-**Answer:**
+**Answer (2026-12-31):** Yes to both.
 
 **A. Which design direction: A, B or C?**
 **Answer (2026-12-31):** A mix of A and B, with the cat in its own colors and more color overall. Built as [round 2](design/m0-directions/README.md).
@@ -23,7 +23,10 @@ Moriel: answer under each one, next to **Answer**. Our suggestion is what we'd d
 **Answer (2026-12-31):** moriel.tech's. They had to work for Hebrew, Arabic and Farsi too: tested, [ADR-004](decisions/ADR-004-typography.md).
 
 **C. How is Netlify set up today?** The build command and direction setting aren't in the repo, so they must be in Netlify's own settings. We need to know them, and whether pull requests can get a preview for both rtl.wtf and ltr.wtf.
-**Answer:**
+**Answer (2026-12-31):** rtl.wtf runs `npm run build:rtl` and ltr.wtf runs `npm run build:ltr`, both from this repo. The new setup keeps those commands, and the rest is now in `netlify.toml`.
+
+**C2. What are the two sites called inside Netlify, and are deploy previews on?** Past pull requests show no sign of previews. With the names, the flip on a preview opens the other site's preview.
+**Answer (2026-12-31):** `rtlwtf` and `ltrwtf`, now in `sites/rtl-wtf/twin.mjs`. Whether previews are on shows with the first pull request.
 
 ## Before M2
 

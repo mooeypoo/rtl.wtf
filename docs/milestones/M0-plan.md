@@ -1,6 +1,6 @@
 # M0: Plan
 
-**Status:** active. Mostly approved, two decisions to confirm. Started 2026-12-31.
+**Status:** done, 2026-12-31.
 
 **Goal:** agree on what we're building, on what, and how it should look, before anything is built.
 
@@ -11,9 +11,9 @@
 | | Decision | Status |
 |---|---|---|
 | 1 | Design: [round 3](../design/m0-directions/README.md), a mix of A and B | **Approved** 2026-12-31 |
-| 2 | Stack and repo: Astro 7 with Vue, one workspace in this repo. [ADR-001](../decisions/ADR-001-stack-and-repo.md) | To confirm |
+| 2 | Stack and repo: Astro 7 with Vue, one workspace in this repo. [ADR-001](../decisions/ADR-001-stack-and-repo.md) | **Approved** 2026-12-31 |
 | 3 | URLs: nothing moves, and rtl.wtf is canonical for both. [ADR-002](../decisions/ADR-002-urls-and-canonical.md) | **Approved** 2026-12-31 |
-| 4 | Quick fixes: done during the migration. [ADR-003](../decisions/ADR-003-quick-fixes-in-migration.md) | To confirm |
+| 4 | Quick fixes: done during the migration. [ADR-003](../decisions/ADR-003-quick-fixes-in-migration.md) | **Approved** 2026-12-31 |
 | 5 | Type: moriel.tech's fonts, plus Noto for Hebrew, Arabic and Farsi. [ADR-004](../decisions/ADR-004-typography.md) | **Approved** 2026-12-31 |
 | 6 | Licenses: GPLv3 for code, MIT for files people copy. [ADR-005](../decisions/ADR-005-licenses.md) | **Approved** 2026-12-31 |
 
@@ -27,7 +27,7 @@ The [roadmap](../roadmap.md) and the "before M1" [questions](../open-questions.m
 - [x] Roadmap with reviewable milestones
 - [x] Three design directions in a clickable mockup
 - [x] Every live URL inventoried
-- [ ] Every decision confirmed by Moriel
+- [x] Every decision confirmed by Moriel
 
 ## What we checked
 
@@ -52,4 +52,4 @@ The [roadmap](../roadmap.md) and the "before M1" [questions](../open-questions.m
 
 ## Outcome
 
-To be written when the last two decisions are confirmed.
+All six decisions are approved. The design took three rounds: the first offered three directions, and the chosen one mixes two of them. Nothing was built or deployed in M0, apart from license changes and factual fixes in the old content.
