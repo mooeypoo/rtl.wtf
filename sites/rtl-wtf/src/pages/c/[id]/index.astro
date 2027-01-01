@@ -56,8 +56,8 @@ const name = Object.fromEntries(sections)
   {samples.length > 0 && (
     <div class="samples">
       {samples.map(({ caption, works, dir, lang, html }) => (
-        <figure class:list={['sample', { works }]}>
-          <figcaption><strong>{works ? 'Works' : 'Broken'}</strong><span>{caption}</span></figcaption>
+        <figure class:list={['sample', { works, either: works === undefined }]}>
+          <figcaption>{works !== undefined && <strong>{works ? 'Works' : 'Broken'}</strong>}<span>{caption}</span></figcaption>
           <div dir={dir} lang={lang} set:html={html} />
         </figure>
       ))}

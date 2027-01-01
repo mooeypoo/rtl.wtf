@@ -29,7 +29,8 @@ export const concept = z.strictObject({
   /** Shown live on the page. html may use real markup, because the markup is the point. */
   samples: z.array(z.strictObject({
     caption: text,
-    works: z.boolean(),
+    /** Leave it out when neither way is wrong. */
+    works: z.boolean().optional(),
     dir: z.enum(['rtl', 'ltr']),
     lang: z.enum(['en', 'he', 'ar', 'fa', 'ur']),
     html: text,

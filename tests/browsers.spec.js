@@ -206,8 +206,10 @@ for (const dir of dirs) {
     at = await samples('bidi.neutral-characters')
     expect(await drawn(at(0))).toMatch(/!$/)
     expect(await drawn(at(1))).toMatch(/^!/)
-    expect(await drawn(at(2))).toMatch(/^14 - 1 /)
-    expect(await drawn(at(3))).toMatch(/^1 - 14 /)
+    expect(await drawn(at(2))).toBe('2 = 3 - 5')
+    expect(await drawn(at(3))).toBe('5 - 3 = 2')
+    expect(await drawn(at(4).locator('p').first())).toMatch(/^23:00 - 06:00 /)
+    expect(await drawn(at(4).locator('p').last())).toMatch(/^06:00-23:00 /)
 
     at = await samples('bidi.code-stays-ltr')
     expect(await drawn(at(0).locator('p').first())).toMatch(/^0199 010 555 1\+/)

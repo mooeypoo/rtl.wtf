@@ -5,6 +5,7 @@
 .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 18px; }
 .sample { display: flex; flex-direction: column; margin: 0; border: 2px solid var(--primary); border-radius: 8px; background: var(--card); overflow: hidden; }
 .sample.works { border-color: var(--accent); }
+.sample.either { border-color: var(--line-strong); }
 .sample figcaption { display: grid; gap: 2px; padding: 12px 18px; font-size: 1.125rem; line-height: 1.4; }
 .prose .sample strong { color: var(--primary); }
 .prose .sample.works strong { color: var(--accent); }
@@ -20,6 +21,14 @@
 .fix > p + .code-name { margin-block-start: 10px; }
 .fix > pre { margin-block: 6px 14px; }
 .code-name { color: var(--ink); font-weight: 700; font-size: 1.125rem; }
+
+/* Calendars and charts */
+.sample table { table-layout: fixed; line-height: 1.3; }
+.prose .sample :is(th, td) { padding: 6px 0; border: 1px solid #767676; color: #111; text-align: center; }
+.sample svg { display: block; inline-size: 100%; block-size: auto; }
+.sample svg rect { fill: #b0005c; }
+.sample svg path { fill: none; stroke: #111; stroke-width: 2; }
+.months { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 1.0625rem; text-align: center; }
 
 /* Broken on purpose: these samples show what physical CSS does. */
 /* stylelint-disable-next-line logical-css/require-logical-properties -- shows the problem */
