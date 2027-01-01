@@ -14,10 +14,10 @@ const examples = [
   { key: 'english', name: 'In English', lang: 'en', ask: 'What does שלום mean?', text: 'שלום means hello in Hebrew. It also means peace.' },
 ] as const
 const ways = [
-  { key: 'none', name: 'It doesn\'t' },
-  { key: 'once', name: 'auto, once' },
-  { key: 'each', name: 'auto, each paragraph' },
-  { key: 'known', name: 'It knows the language' },
+  { key: 'none', code: 'no dir', where: '' },
+  { key: 'once', code: 'dir="auto"', where: 'on the whole answer' },
+  { key: 'each', code: 'dir="auto"', where: 'on each paragraph' },
+  { key: 'known', code: 'dir', where: 'from the known language' },
 ] as const
 const languages = { he: { name: 'Hebrew', dir: 'rtl' }, en: { name: 'English', dir: 'ltr' } } as const
 type Language = keyof typeof languages
@@ -94,7 +94,6 @@ const look = () => {
 onMounted(look)
 watch([text, way, language, keepCode], () => nextTick(look), { flush: 'post' })
 
-const named = (dir: string | undefined) => dir === 'rtl' ? 'right to left' : 'left to right'
 /** What auto looks at. It skips anything that has a direction of its own. */
 const firstLetter = (parts: Part[]) => /\p{L}/u.exec(parts.filter(part => !part.code || !keepCode.value).map(part => part.text).join(''))?.[0]
 const guesses = computed(() => {
@@ -137,21 +136,21 @@ const { type: _, ...areaSettings } = boxSettings
 
       <div class="controls">
         <fieldset class="row">
-          <legend>How does it decide on a direction?</legend>
-          <button v-for="w in ways" :key="w.key" type="button" :aria-pressed="way === w.key" @click="choose(w.key)">{{ w.name }}</button>
+          <legend>Which <code>dir</code> does the answer get?</legend>
+          <button v-for="w in ways" :key="w.key" type="button" :aria-pressed="way === w.key" @click="choose(w.key)"><code>{{ w.code }}</code>{{ w.where && ` ${w.where}` }}</button>
         </fieldset>
         <fieldset v-if="way === 'known'" class="row">
-          <legend>Which language does it say?</legend>
-          <button v-for="(l, key) in languages" :key="key" type="button" :aria-pressed="language === key" @click="speak(key)">{{ l.name }}</button>
+          <legend>The app knows the answer is in</legend>
+          <button v-for="(l, key) in languages" :key="key" type="button" :aria-pressed="language === key" @click="speak(key)">{{ l.name }}: <code>lang="{{ key }}" dir="{{ l.dir }}"</code></button>
         </fieldset>
-        <label class="check"><input v-model="keepCode" type="checkbox"> Keep code left to right</label>
+        <label class="check"><input v-model="keepCode" type="checkbox"> <span><code>dir="ltr"</code> on every <code>&lt;code&gt;</code></span></label>
         <div class="says" role="status">
-          <p v-if="way === 'none'">Nobody set a direction, so the answer follows the page: {{ named(went[0]) }}.</p>
-          <p v-else-if="way === 'known'">The app says it's in {{ languages[language].name }}, so the answer goes {{ named(went[0]) }}, whatever it starts with.</p>
+          <p v-if="way === 'none'">There's no <code>dir</code>, so the answer inherits the page's: <code>{{ went[0] }}</code>.</p>
+          <p v-else-if="way === 'known'"><code>dir</code> is <code>{{ went[0] }}</code>, because the app knows it's in {{ languages[language].name }}. The first letter doesn't matter.</p>
           <template v-else>
-            <p v-for="g in guesses" :key="g.what">{{ g.what }} <template v-if="g.letter">starts with the letter <b><bdi>{{ g.letter }}</bdi></b></template><template v-else>has no letters</template>, so it goes {{ named(g.dir) }}.</p>
+            <p v-for="g in guesses" :key="g.what">{{ g.what }} <template v-if="g.letter">starts with the letter <b><bdi>{{ g.letter }}</bdi></b></template><template v-else>has no letters</template>, so <code>auto</code> means <code>{{ g.dir }}</code>.</p>
           </template>
-          <p v-if="wrong"><strong>But this answer is in {{ languages[example.lang].name }}, and that goes {{ named(languages[example.lang].dir) }}.</strong></p>
+          <p v-if="wrong"><strong>But this answer is in {{ languages[example.lang].name }}, and needs <code>{{ languages[example.lang].dir }}</code>.</strong></p>
           <p v-if="dotMoved">Look at <code dir="ltr">./index.html</code>, too. Its first dot is on the wrong side.</p>
         </div>
         <button type="button" class="again" @click="write">Write it again</button>
@@ -163,7 +162,7 @@ const { type: _, ...areaSettings } = boxSettings
     <div>
       <label :for="`${id}-text`">Or write the answer yourself</label>
       <textarea :id="`${id}-text`" v-model="text" dir="auto" rows="4" v-bind="areaSettings" :aria-describedby="`${id}-how`" @input="finish" />
-      <p :id="`${id}-how`" class="how">A new line starts a new paragraph. Put code between <code>`backticks`</code>.</p>
+      <p :id="`${id}-how`" class="how">A new line starts a new paragraph. Put <code>`code`</code> between backticks.</p>
     </div>
 
     <div class="source">
@@ -195,6 +194,8 @@ const { type: _, ...areaSettings } = boxSettings
 .says { display: grid; gap: 8px; line-height: 1.5; }
 .says :is(b, strong) { color: var(--ink); }
 .says b { padding-inline: 8px; border-radius: 6px; background: var(--secondary); color: var(--on-fill); }
+/* These are English and code together. As a whole they read left to right, also on rtl.wtf. Isolating only the code would send it to the other end. */
+.controls .row button, .check span { direction: ltr; unicode-bidi: isolate; }
 .says code, .how code { color: var(--secondary); font-size: 1.0625rem; }
 .how { margin-block-start: 8px; color: var(--mute); font-size: 1.125rem; }
 textarea { display: block; inline-size: 100%; padding: 12px 14px; resize: block; border: 2px solid var(--line-strong); border-radius: 8px; background: #fff; color: #111; line-height: 1.5; }

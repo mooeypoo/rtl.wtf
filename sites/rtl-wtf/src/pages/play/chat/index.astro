@@ -6,17 +6,17 @@ import Playground from '../../../layouts/Playground.astro'
 <Playground
   title="Play with an AI chat"
   description="See why Hebrew answers in a chat come out scrambled, and what a browser's guess gets wrong."
-  intro="Which way should a Hebrew answer go? This chat is pretend, and no AI is involved."
+  intro="Which dir should a Hebrew answer get? This chat is pretend, and no AI is involved."
 >
   <ChatAnswer client:load>
-    <FlipNote>If the chat doesn't decide, the page does.</FlipNote>
+    <FlipNote>With no <code>dir</code>, the answer inherits the page's.</FlipNote>
   </ChatAnswer>
   <noscript><p>The playground needs JavaScript.</p></noscript>
   <div class="why">
     <h2>Why does it guess wrong?</h2>
     <p><strong><code>dir="auto"</code> only looks at the first letter.</strong> It doesn't count letters, and it doesn't know what language is. One English name at the start, and the whole Hebrew answer goes left to right.</p>
     <p><strong>A guess for each paragraph is better than one for everything.</strong> Then one wrong guess doesn't spoil the rest. It's still a guess.</p>
-    <p><strong>The answer can jump.</strong> Before the first letter arrives, there's nothing to guess from, so it starts on the left. Press "With code", choose one of the two autos, and watch the dots. If your device is set to show less motion, the answer appears all at once, and you won't see this.</p>
+    <p><strong>The answer can jump.</strong> Before the first letter arrives, there's nothing to guess from, so it starts on the left. Press "With code", choose one of the two <code>dir="auto"</code> buttons, and watch the dots. If your device is set to show less motion, the answer appears all at once, and you won't see this.</p>
   </div>
   <div class="why">
     <h2>So what can you do about it?</h2>
