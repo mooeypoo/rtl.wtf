@@ -7,7 +7,7 @@ import TextBox from '../../../components/demos/TextBox.vue'
 import { concepts } from '../../../concepts'
 import { topics } from '../../../play/topics'
 import { addressOf, wildPosts } from '../../../posts'
-import sizes from '../../../image-sizes.json'
+import { pictureOf } from '../../../pictures'
 import Article from '../../../layouts/Article.astro'
 import '../../../styles/demos.css'
 import '../../../styles/samples.css'
@@ -34,12 +34,8 @@ const findable = {
   runtime: 'A tool can find this, but only on a running page.',
   human: 'No tool can find this. It needs someone who looks.',
 }[detection.level]
-const pictureOf = (path: string) => {
-  const { light, width, height } = (sizes as Record<string, { light?: string, width: number, height: number }>)[path]!
-  return { src: light ?? path, width, height }
-}
 const stories = (await wildPosts()).filter(post => post.data.concepts.some(c => c.id === entry.id))
-const topic = topics.find(t => t.concept === entry.id)
+const play = topics.filter(t => t.concept === entry.id)
 const seeIt = samples.length > 0 || photos.length > 0 || explorable
 const sections = [
   seeIt && ['see-it', 'See it'],
@@ -82,7 +78,7 @@ const name = Object.fromEntries(sections)
     </div>
   )}
 
-  {topic && <p><a href={topic.href}>Try it with your own text</a></p>}
+  {play.length > 0 && <p>Try it with your own text: {play.map((t, i) => <>{i > 0 && ', '}<a href={t.href}>{t.title}</a></>)}</p>}
 
   {fixes.length > 0 && <h2 id="fix">{name.fix}</h2>}
   {fixes.map(({ context, before, after, note }) => (

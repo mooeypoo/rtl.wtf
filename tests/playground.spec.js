@@ -138,7 +138,7 @@ test('hidden characters are counted and named, and stay in their box', async ({ 
   await expect(play.verdict).toContainText('There are 2 characters')
 })
 
-for (const path of ['/play/', '/play/isolation/', '/play/sign-up/']) test(`${path} typed text is only text: nothing runs, is sent, or is saved`, async ({ page, context }) => {
+for (const path of ['/play/', '/play/isolation/', '/play/sign-up/', '/play/signs/']) test(`${path} typed text is only text: nothing runs, is sent, or is saved`, async ({ page, context }) => {
   await page.goto(origins.ltr + path)
   await wake(page)
   const boxes = await page.getByRole('textbox').all()
@@ -582,4 +582,106 @@ test('the direction buttons stay in view, and never cover what has focus', async
       return top >= edge('.switch').bottom && bottom <= edge('.flip').top && edge('.switch').top >= 0
     }), `${key} ${i}`).toBe(true)
   }
+})
+
+const signs = async (page, dir) => {
+  await page.goto(`${origins[dir]}/play/signs/`)
+  await wake(page)
+  await page.evaluate(() => document.fonts.ready)
+  return {
+    press: name => page.getByRole('button', { name, exact: true }).click(),
+    readings: () => page.locator('[data-reading]').evaluateAll(all => all.map(el => `${el.dataset.reading}: ${el.querySelector('.says').textContent}${el.querySelector('.meant') ? ' (typed)' : ''}`)),
+    spaces: page.getByRole('checkbox', { name: 'With spaces around it' }),
+  }
+}
+
+for (const dir of dirs) {
+  test(`${dir}: the dash decides which way the hours go`, async ({ page }) => {
+    const { press, readings, spaces } = await signs(page, dir)
+    const sign = page.locator('[data-sign]')
+    const night = 'Closed from 23:00 to 06:00', day = 'Closed from 06:00 to 23:00'
+    const together = [`right: ${day}`, `left: ${night} (typed)`], turned = [`right: ${night} (typed)`, `left: ${day}`]
+    // Nothing gives it away before people answer.
+    await expect(page.locator('[data-reading]')).toHaveCount(0)
+    await press('I can\'t tell')
+    await expect(page.getByRole('button', { name: 'I can\'t tell' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByText('Nobody can.')).toBeVisible()
+    for (const [button, space, drawing, result] of [
+      ['- Short dash', false, '23:00-06:00 רוגס', together],
+      ['- Short dash', true, '06:00 - 23:00 רוגס', turned],
+      ['– Long dash', false, '06:00–23:00 רוגס', turned],
+      ['– Long dash', true, '06:00 – 23:00 רוגס', turned],
+    ]) {
+      await press(button)
+      await spaces.setChecked(space)
+      await expect.poll(readings, `${button} ${space}`).toEqual(result)
+      expect(await drawn(sign)).toBe(drawing)
+      await expect(page.getByRole('button', { name: button })).toHaveAttribute('aria-pressed', 'true')
+    }
+    await press('The word "to"')
+    await expect.poll(readings).toEqual([`only: ${night}`])
+    expect(await drawn(sign)).toBe('06:00 דע 23:00 רוגס')
+    await expect(spaces).toBeDisabled()
+    await press('English')
+    expect(await drawn(sign)).toBe('Closed 23:00 to 06:00')
+    await press('- Short dash')
+    await expect.poll(readings).toEqual([`only: ${night}`])
+    await press('A toy')
+    await press('Hebrew')
+    await spaces.uncheck()
+    await expect.poll(readings).toEqual(['right: From 36 to 6 months', 'left: From 6 to 36 months (typed)'])
+  })
+}
+
+test('the bar shows the hours, and only when they are hours', async ({ page }) => {
+  const { press } = await signs(page, 'rtl')
+  await press('At night')
+  const closed = () => page.locator('[data-reading=left] .day i').evaluateAll(all => all.flatMap((el, hour) => el.classList.contains('closed') ? hour : []))
+  expect(await closed()).toEqual([0, 1, 2, 3, 4, 5, 23])
+  await expect(page.locator('[data-reading=left] .length')).toHaveText('7 hours a day')
+  const from = page.getByRole('textbox', { name: 'From' })
+  await from.fill('5:00')
+  await expect.poll(closed).toEqual([5])
+  await expect(page.locator('[data-reading=left] .length')).toHaveText('1 hour a day')
+  for (const odd of ['', '25:00', '06:00', '5:30', 'שלום']) {
+    await from.fill(odd)
+    await expect(page.locator('.day'), odd).toHaveCount(0)
+  }
+})
+
+test('on a phone, the sign stays in view and the controls don\'t jump', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const { press } = await signs(page, 'ltr')
+  await press('All day')
+  for (const name of ['– Long dash', 'The word "to"', 'A toy', '- Short dash', 'English', 'Hebrew']) {
+    const button = page.getByRole('button', { name, exact: true })
+    await button.scrollIntoViewIfNeeded()
+    const before = (await button.boundingBox()).y
+    await button.click()
+    await page.waitForTimeout(150)
+    expect(Math.abs((await button.boundingBox()).y - before), name).toBeLessThan(2)
+    await expect(page.locator('[data-sign]')).toBeInViewport({ ratio: 1 })
+  }
+  const stops = await page.locator('.controls :is(input, button):enabled').count()
+  for (const key of ['Shift+Tab', 'Tab']) for (let i = 1; i < stops - 3; i++) {
+    await page.keyboard.press(key)
+    await expect.poll(() => page.evaluate(() => {
+      const { top, bottom } = document.activeElement.getBoundingClientRect(), edge = s => document.querySelector(s).getBoundingClientRect()
+      return top >= edge('.board').bottom && bottom <= edge('.flip').top
+    }), `${key} ${i}`).toBe(true)
+  }
+  // All the tabs fit in one row.
+  expect(new Set(await page.locator('.tabs a').evaluateAll(all => all.map(el => el.getBoundingClientRect().top))).size).toBe(1)
+})
+
+test('a flip takes the sign along', async ({ page }) => {
+  const { press, readings } = await signs(page, 'ltr')
+  await press('– Long dash')
+  await page.getByRole('textbox', { name: 'From' }).fill('20:00')
+  const before = await readings()
+  await page.locator('.flip').click()
+  await expect(page).toHaveURL(`${origins.rtl}/play/signs/`)
+  await expect(page.getByRole('textbox', { name: 'From' })).toHaveValue('20:00')
+  await expect(page.getByRole('button', { name: '– Long dash' })).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(readings).toEqual(before)
 })
