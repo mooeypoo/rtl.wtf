@@ -5,6 +5,11 @@ status: draft
 tags: [punctuation, numbers]
 platforms: [any]
 assumption: Periods, dashes and numbers stay where I typed them.
+card:
+  problem: 'Punctuation lands at the wrong end'
+  lang: he
+  broken: '<p dir="ltr">איזה יופי!</p>'
+  fixed: '<p dir="rtl">איזה יופי!</p>'
 affects:
   - who: People reading in right-to-left languages
     impact: A period or an exclamation mark opens the sentence instead of closing it.
@@ -83,5 +88,3 @@ Numbers are somewhere in between. The digits of one number always read from left
 Ranges are where this hurts. In Hebrew, a range is supposed to run from right to left, like the rest of the sentence. With spaces around the dash, it does. Without them, the browser keeps it together as one piece, from left to right. So people see both, and can't know which one they're looking at. When both orders make sense, like opening hours or a parking sign, they have to guess. Write "to" instead.
 
 Arabic adds its own twist: after an Arabic word, the range turns around even without spaces.
-
-There's [a printed ticket for children aged 1 to 41](/wild/children-1-to-41/) to show for it.

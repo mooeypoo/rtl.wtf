@@ -5,6 +5,11 @@ status: draft
 tags: [forms, user-content, html]
 platforms: [web]
 assumption: People type in the same language as my website.
+card:
+  problem: 'The text box goes the wrong way'
+  lang: he
+  broken: '<p class="box" dir="ltr">מה שלומך?</p>'
+  fixed: '<p class="box" dir="rtl">מה שלומך?</p>'
 affects:
   - who: People writing Hebrew, Arabic, Persian or Urdu on an English site
     impact: Their words start from the wrong side and the punctuation jumps as they type, so it's hard to check what they wrote.

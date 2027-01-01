@@ -228,3 +228,17 @@ for (const dir of dirs) {
     expect(await inside(1)).toBe(true)
   })
 }
+
+test('problem cards break and get fixed, one by one or all together', async ({ page }) => {
+  await page.goto(`${origins.ltr}/c/`)
+  const phone = page.locator('.card').filter({ hasText: 'A phone number' })
+  const shown = () => drawn(phone.locator('.picture > :not([hidden])'))
+  expect(await shown()).toMatch(/^0199 010 555 1\+/)
+  await phone.getByRole('button', { name: 'Fix it' }).click()
+  expect(await shown()).toMatch(/^\+1 555 010 0199/)
+  await page.getByRole('button', { name: 'Fix them all' }).click()
+  await expect(page.locator('[data-broken]:visible')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Break them all' }).click()
+  await expect(page.locator('[data-fixed]:visible')).toHaveCount(0)
+  await expect(phone.getByRole('button', { name: 'Fix it' })).toBeVisible()
+})

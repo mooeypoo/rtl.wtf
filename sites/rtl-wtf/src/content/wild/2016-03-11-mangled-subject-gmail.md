@@ -4,6 +4,7 @@ summary: "Unencapsulated BiDi text mangles subject lines in Gmail"
 image: /inthewild/mangled-subject-gmail-gmail-inbox-rtl-bidi-mobile-arrows.png
 date: 11 March, 2016
 tags: [mangled, mobile]
+concepts: [bidi.isolate-user-content]
 ---
 
 Apparently, Gmail on mobile could use some Bidirectional isolation when displaying email subject lines.

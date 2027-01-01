@@ -5,6 +5,11 @@ status: draft
 tags: [chat, ai-chat, user-content, code]
 platforms: [web, ios, android, desktop]
 assumption: An answer is in one language, and it's the language of the app.
+card:
+  problem: 'The chatbot scrambles its answer'
+  lang: he
+  broken: '<p dir="ltr">כדי להתקין, הריצו <code class="bare">npm install</code> ואז פתחו את <code class="bare">index.html</code>.</p>'
+  fixed: '<p dir="rtl">כדי להתקין, הריצו <code dir="ltr">npm install</code> ואז פתחו את <code dir="ltr">index.html</code>.</p>'
 affects:
   - who: People who chat with an AI assistant in Hebrew, Arabic, Persian or Urdu
     impact: Sentences come out scrambled around every English word and piece of code, and that's in most answers about tech.

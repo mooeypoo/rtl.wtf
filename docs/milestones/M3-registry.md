@@ -43,6 +43,21 @@ Moriel shared the slides of an older talk, and they changed three things:
 
 Moriel found the list too hard to get to. Now it's in the main menu, has its own section on the home page with all 15 links, and is at the end of every page. Each concept links to "What is BiDi?". "Understand" in the menu is now called "Resources", which is what that page is.
 
+## How readers move around, 2027-01-01
+
+Moriel's read: people want to know what BiDi is, what can go wrong and how to fix it, and to see real examples.
+
+| | Now | Why |
+|---|---|---|
+| Menu | What is BiDi? · What goes wrong · In the wild · About | One item for each thing people come for |
+| Resources, history, talks, contact | In the footer | Useful to some, and mostly links to other pages |
+| The list of problems | Cards that show each one broken, with a button to fix it | People recognize a problem when they see it. The titles used to be solutions |
+| What goes wrong, and In the wild | Two pages, linked both ways | Only some problems have a story, so one page would bury the stories. Each story now names its problem, and each problem lists its stories |
+| A problem's own page | See it, fix it, then why | The fix used to be far down |
+| "a Moriel project" | "A @MorielTech project", in the footer, with more in About and the intro | Moriel's wording |
+
+**Waiting for Moriel: the talks.** moriel.tech has three of the four, and is missing the 2015 one. The linux.conf.au page here also has text boxes and an animated picture that moriel.tech doesn't. Once those have a place, the talk pages here redirect to moriel.tech. moriel.tech links to two of them, so those links change first.
+
 ## Learned while writing
 
 - A Hebrew username that ends with a number looks the same with and without `<bdi>`. One that starts with a number doesn't.

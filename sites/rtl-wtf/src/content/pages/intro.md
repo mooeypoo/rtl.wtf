@@ -51,6 +51,12 @@ This site is built to demonstrate and explain directionality issues online. It�
 
 It was important for me to demonstrate RTL issues, and for that purpose, I built a little “tool” to flip things for you, in the shape of the bar at the bottom: If you want to read the content in RTL (recommended, for best experience) then you can either go to rtl.wtf or click 'I'm brave. Show me RTL!' at the bottom. If you chicken-out and want your good ol’ favorite LTR layout, go to ltr.wtf or click on 'This breaks my brain. Flip it!'.
 
+## Who made this?
+
+I'm Moriel Schottlender. My first language is Hebrew, and I've been working on right-to-left support since I was a student.
+
+This site is part of something bigger that I care about: the guesses that software makes about people. Which way you read is only one of them. I build things about that, and talk and write about it, at [moriel.tech](https://moriel.tech).
+
 ## License and sharing
 
 * The content on this website is licensed under Creative Commons [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode).

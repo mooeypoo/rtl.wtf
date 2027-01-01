@@ -5,6 +5,11 @@ status: draft
 tags: [coding-agents, css, setup]
 platforms: [any]
 assumption: If right-to-left mattered here, my coding agent would have said something.
+card:
+  problem: 'Your coding agent picks left'
+  lang: en
+  broken: '<p dir="ltr"><code>margin-left: 1rem</code></p>'
+  fixed: '<p dir="ltr"><code>margin-inline-start: 1rem</code></p>'
 affects:
   - who: People who will use the product in a right-to-left language
     impact: The work is put off without anyone deciding to, and they get the version that was patched later.

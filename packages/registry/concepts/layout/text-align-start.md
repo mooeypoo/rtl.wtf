@@ -5,6 +5,11 @@ status: draft
 tags: [css, text]
 platforms: [web, email]
 assumption: Left-aligned is what text looks like when nobody did anything to it.
+card:
+  problem: 'Every line starts somewhere else'
+  lang: he
+  broken: '<p dir="rtl" class="align-physical">העין צריכה לחפש בכל פעם איפה מתחילה השורה הבאה.</p>'
+  fixed: '<p dir="rtl">העין צריכה לחפש בכל פעם איפה מתחילה השורה הבאה.</p>'
 affects:
   - who: People reading in right-to-left languages
     impact: Every line starts at a different spot, so their eyes have to hunt for the beginning of the next one.

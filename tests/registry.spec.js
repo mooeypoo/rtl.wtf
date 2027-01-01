@@ -8,6 +8,7 @@ import { load } from '../packages/registry/check.ts'
 
 const good = {
   id: 'bidi.one', title: 'One', status: 'draft', platforms: ['web'], assumption: 'It is fine.',
+  card: { problem: 'Broken', lang: 'en', broken: '<p>a</p>', fixed: '<p>b</p>' },
   affects: [{ who: 'People', impact: 'It breaks.' }], summary: 'Short.', detection: { level: 'human' },
 }
 /** Writes concepts to an empty folder and returns what the check says. */

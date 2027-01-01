@@ -5,6 +5,11 @@ status: draft
 tags: [css, animation, javascript]
 platforms: [web]
 assumption: If I use logical properties everywhere, my whole page will flip.
+card:
+  problem: 'The switch jumps out of its track'
+  lang: he
+  broken: '<p dir="rtl">התראות <span class="switch"><span class="knob-physical"></span></span></p>'
+  fixed: '<p dir="rtl">התראות <span class="switch"><span class="knob-logical"></span></span></p>'
 affects:
   - who: People using the right-to-left version of a site
     impact: Panels slide in from the wrong side, switches jump out of their tracks, and carousels refuse to move.

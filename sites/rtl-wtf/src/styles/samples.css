@@ -10,11 +10,12 @@
 .prose .sample strong { color: var(--primary); }
 .prose .sample.works strong { color: var(--accent); }
 .sample > div { flex: 1; padding: 16px 18px; background: #fff; color: #111; }
-.sample > div > * { margin: 0; }
-.sample > div > * + * { margin-block-start: .5em; }
-.prose .sample code { color: inherit; }
+.sample > div > *, .sample-text :is(p, ul) { margin: 0; }
+.sample > div > * + *, .sample-text p + ul { margin-block-start: .5em; }
+.prose .sample code, .sample-text code { color: inherit; font-size: .9em; }
+.sample-text code[dir] { unicode-bidi: isolate; }
 /* The one place where code is left the way browsers show it without help. */
-.prose .sample code.bare { direction: inherit; unicode-bidi: normal; }
+.prose .sample code.bare, .sample-text code.bare { direction: inherit; unicode-bidi: normal; }
 .try { padding: 22px 24px; border-radius: 8px; background: var(--card); color: var(--ink); }
 .fix + .fix { margin-block-start: 2.4em; }
 .fix > * { margin: 0; }
@@ -46,3 +47,15 @@
 .switch span { display: block; inline-size: 28px; block-size: 28px; border: 3px solid #767676; border-radius: 50%; background: #fff; }
 .knob-physical { transform: translateX(100%); }
 .knob-logical { transform: translateX(-100%); }
+
+/* Pictures on the cards */
+.sample-text ul { padding-inline-start: 1.2em; }
+.sample-text .box { padding: 8px 12px; border: 2px solid #767676; border-radius: 6px; }
+.back { display: inline-flex; gap: 10px; align-items: center; padding: 8px 18px; border: 2px solid #111; border-radius: 99px; font-weight: 700; }
+.back svg { inline-size: 24px; block-size: 24px; fill: none; stroke: currentcolor; stroke-width: 3; }
+.back.turned svg, .brand.turned { transform: scaleX(-1); }
+.brand { display: inline-block; font: 800 2.4rem/1 var(--display); }
+.steps { display: inline-flex; gap: 26px; font-weight: 700; }
+.steps i { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: #111; color: #fff; font-style: normal; }
+.steps i + i { background: #fff; color: #111; outline: 2px solid #111; outline-offset: -2px; }
+.fallback { font-family: "Familjen Grotesk", "Times New Roman", serif; font-size: 1.15em; }

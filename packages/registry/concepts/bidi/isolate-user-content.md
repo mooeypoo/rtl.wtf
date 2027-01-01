@@ -5,6 +5,11 @@ status: draft
 tags: [user-content, html]
 platforms: [web, email, terminal]
 assumption: I can drop someone's name into my sentence, and the sentence will stay as I wrote it.
+card:
+  problem: 'A name scrambles the sentence'
+  lang: en
+  broken: '<p dir="ltr"><span lang="he">קפה תמר</span> - 3 reviews</p>'
+  fixed: '<p dir="ltr"><bdi lang="he">קפה תמר</bdi> - 3 reviews</p>'
 affects:
   - who: People whose names or posts are in Hebrew, Arabic, Persian or Urdu
     impact: Their name pulls in the punctuation and numbers next to it, so the line with their name is the one that looks broken.
@@ -67,5 +72,3 @@ Nothing is wrong with the name, or with your sentence. The trouble is what sits 
 `<bdi>` draws a line around the name. Inside, the text goes whichever way it needs to. Outside, the browser treats it as one neutral object, so it can't pull anything along.
 
 `<bdi>` and `dir="auto"` do the same job here. Use `<bdi>` inside a sentence. Use `dir="auto"` when the text already has its own element, such as a heading or a list item.
-
-It also happens in the wild: [in a phone's inbox](/wild/mangled-subject-gmail/), and [in a database table](/wild/mixed-content-terminal/).

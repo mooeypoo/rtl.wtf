@@ -5,6 +5,11 @@ status: draft
 tags: [css, tailwind]
 platforms: [web]
 assumption: Left is where things begin.
+card:
+  problem: 'Borders and gaps stay on the left'
+  lang: he
+  broken: '<p dir="rtl" class="quote-physical">מי אמר שמתחילים משמאל?</p>'
+  fixed: '<p dir="rtl" class="quote-logical">מי אמר שמתחילים משמאל?</p>'
 affects:
   - who: People using the right-to-left version of a site
     impact: Margins, borders and icons stay on the side where they made sense in English, so text bumps into things and gaps open up where nothing starts.

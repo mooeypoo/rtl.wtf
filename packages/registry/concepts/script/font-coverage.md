@@ -5,6 +5,11 @@ status: draft
 tags: [fonts, css]
 platforms: [web, ios, android, desktop, print]
 assumption: If the text shows up, the font is working.
+card:
+  problem: 'Hebrew gets some other font'
+  lang: he
+  broken: '<p dir="rtl" class="fallback">שלום Hello</p>'
+  fixed: '<p dir="rtl">שלום Hello</p>'
 affects:
   - who: People reading in Persian or Urdu
     impact: Some letters come from another font, in the middle of a word, because the font was only made with Arabic in mind.

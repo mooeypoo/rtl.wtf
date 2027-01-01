@@ -5,6 +5,11 @@ status: draft
 tags: [icons, images, media]
 platforms: [web, ios, android, desktop]
 assumption: Supporting right-to-left means flipping everything, like a mirror.
+card:
+  problem: 'The logo is in mirror writing'
+  lang: en
+  broken: '<p dir="rtl"><span class="brand turned">Acme</span></p>'
+  fixed: '<p dir="rtl"><span class="brand">Acme</span></p>'
 affects:
   - who: People using an interface in a right-to-left language
     impact: Clocks run backwards, and logos and numbers turn into mirror writing.
