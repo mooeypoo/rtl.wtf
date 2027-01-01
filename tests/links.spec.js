@@ -12,12 +12,15 @@ test('every old address in the content inventory is a page or a redirect', () =>
   const inventory = readFileSync(new URL('../docs/content-inventory.md', import.meta.url), 'utf8')
   const old = [...inventory.matchAll(/^\| `(\/[^`]*)` \|.*[☐☑] \|$/gm)].map(m => m[1])
   expect(old.length).toBeGreaterThan(15)
-  expect(old.filter(p => !paths.includes(p) && !redirects.some(r => r.from === p))).toEqual([])
+  expect(old.filter(p => !paths.includes(p) && !redirects.some(r => r.from === p || (r.from.endsWith('/*') && p.startsWith(r.from.slice(0, -1)))))).toEqual([])
 })
 
-test('every redirect leads to a page', () => {
-  expect(redirects).toHaveLength(8)
-  expect(redirects.filter(r => !paths.includes(r.to))).toEqual([])
+test('every redirect leads to a page, or to the talks on moriel.tech', () => {
+  expect(redirects).toHaveLength(10)
+  expect(redirects.filter(r => !paths.includes(r.to))).toEqual([
+    { from: '/talks/', to: 'https://moriel.tech/talks' },
+    { from: '/talks/*', to: 'https://moriel.tech/talks/wait-tahw' },
+  ])
 })
 
 for (const dir of dirs) {
@@ -61,7 +64,7 @@ for (const dir of dirs) {
 
 test('llms.txt lists pages that exist', () => {
   const listed = [...read('rtl', 'llms.txt').matchAll(/\(https:\/\/rtl\.wtf([^)]+)\)/g)].map(m => m[1])
-  expect(listed.length).toBeGreaterThan(8)
+  expect(listed.length).toBeGreaterThanOrEqual(8)
   expect(listed.filter(p => !paths.includes(p))).toEqual([])
 })
 

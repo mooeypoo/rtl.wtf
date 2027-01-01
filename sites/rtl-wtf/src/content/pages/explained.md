@@ -22,7 +22,7 @@ This section includes some explanations, demonstration and experiments that demo
 
 ## Talks and presentations
 
-Make sure to check out the [talks section](/talks/) for live talks that cover many of the written concepts, and [BiDi in the Wild](/inthewild/) for real-life examples of what goes wrong.
+Make sure to check out [my talks on moriel.tech](https://moriel.tech/talks), which cover many of the written concepts. The [text boxes and the animated picture](/talks/2016-11-02-linux-conf-au.html) from my linux.conf.au talk are here to play with. See also [BiDi in the Wild](/inthewild/) for real-life examples of what goes wrong.
 
 ## Other resources
 

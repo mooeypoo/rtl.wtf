@@ -90,24 +90,9 @@
     "width": 1024,
     "height": 178
   },
-  "/talks/2015-11-02-Wikimedia.png": {
-    "width": 890,
-    "height": 624,
-    "light": "/talks/2015-11-02-Wikimedia.webp"
-  },
   "/talks/2016-11-02-linux-conf-au.png": {
     "width": 1276,
     "height": 715,
     "light": "/talks/2016-11-02-linux-conf-au.webp"
-  },
-  "/talks/2017-10-30-Strangeloop.png": {
-    "width": 1158,
-    "height": 565,
-    "light": "/talks/2017-10-30-Strangeloop.webp"
-  },
-  "/talks/2018-08-23-BiDi-WAT.png": {
-    "width": 1188,
-    "height": 621,
-    "light": "/talks/2018-08-23-BiDi-WAT.webp"
   }
 }

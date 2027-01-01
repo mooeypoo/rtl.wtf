@@ -2,7 +2,7 @@
 
 Every address that works today, checked on both live domains on 2026-12-31. All 18 sitemap pages answer on rtl.wtf and ltr.wtf.
 
-**Every page keeps its address.** New files live in `sites/rtl-wtf/`. "Moved" means the new page's text, links, pictures and text boxes were compared with the old one. The sources listed here are in the git history.
+**Every page keeps its address, except the talks,** which moved to moriel.tech in January 2027. New files live in `sites/rtl-wtf/`. "Moved" means the new page's text, links, pictures and text boxes were compared with the old one. The sources listed here are in the git history.
 
 | Address | Today's source, under `src/` | Plan | Moved |
 |---|---|---|---|
@@ -16,11 +16,11 @@ Every address that works today, checked on both live domains on 2026-12-31. All 
 | `/wild/mangled-subject-gmail/` | `_inthewild/2016-03-11-…` | Keep | ☑ |
 | `/wild/mixed-content-terminal/` | `_inthewild/2016-11-19-…` | Keep | ☑ |
 | `/wild/children-1-to-41/` | `_inthewild/2018-09-22-…` | Keep. Our copy of the photo replaces the Twitter embed, with credit and a link | ☑ |
-| `/talks/` | `talks/README.md` | Keep | ☑ |
-| `/talks/2018-08-23-bidi-wat.html` | `talks/2018-08-23-BiDi-WAT.md` | Keep. moriel.tech links here | ☑ |
-| `/talks/2017-10-30-strangeloop.html` | `talks/2017-10-30-Strangeloop.md` | Keep | ☑ |
-| `/talks/2016-11-02-linux-conf-au.html` | `talks/2016-11-02-linux-conf-au.md` | Keep, with its text boxes, GIF and script. moriel.tech links here | ☑ |
-| `/talks/2015-11-02-wikimedia.html` | `talks/2015-11-02-Wikimedia.md` | Keep | ☑ |
+| `/talks/` | `talks/README.md` | Redirects to moriel.tech/talks | ☑ |
+| `/talks/2018-08-23-bidi-wat.html` | `talks/2018-08-23-BiDi-WAT.md` | Redirects to moriel.tech/talks/wait-tahw | ☑ |
+| `/talks/2017-10-30-strangeloop.html` | `talks/2017-10-30-Strangeloop.md` | Redirects to moriel.tech/talks/wait-tahw | ☑ |
+| `/talks/2016-11-02-linux-conf-au.html` | `talks/2016-11-02-linux-conf-au.md` | Keep, with its text boxes, GIF and script, until those have another place | ☑ |
+| `/talks/2015-11-02-wikimedia.html` | `talks/2015-11-02-Wikimedia.md` | Redirects to moriel.tech/talks/wait-tahw | ☑ |
 | `/contact/` | `contact/README.md` | Keep, slimmer. Questions 1 and 2 | ☑ |
 | `/tags.html` | `tags.md` | Keep | ☑ |
 | `/config/` | `config/README.md` | VuePress sample page ("foo", "bar"). Redirects to `/` | ☑ |
