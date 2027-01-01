@@ -36,6 +36,7 @@ detection:
   human_questions:
     - When someone switches language, do both lang and dir change?
     - Do your emails set a direction too?
+    - Is there text in another language on the page? Does it have its own lang and dir?
 fixes:
   - context: html
     before: <html lang="he">
@@ -46,7 +47,7 @@ fixes:
       document.documentElement.lang = locale
       document.documentElement.dir = direction
     note: For sites with many languages. Browsers only all have getTextInfo() since 2026, so keep a fallback list for older ones.
-agent_rule: Set both lang and dir on the <html> element, and change both when the language changes. Never set the page direction with CSS.
+agent_rule: Set both lang and dir on the <html> element, and change both when the language changes. Never set the page direction with CSS. Do the same for any element whose language is known and different from the page.
 standards:
   - { title: "HTML: the dir attribute", url: "https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute" }
 sources:
@@ -59,5 +60,7 @@ related: [bidi.dir-auto-on-inputs, layout.logical-properties]
 `lang` and `dir` answer different questions. `lang` says which language the text is in. `dir` says which side it starts from. Setting one doesn't set the other, so a page marked as Hebrew with no `dir` is still laid out from the left.
 
 Letters inside each word come out right either way, because Unicode takes care of that. That's what makes this easy to miss if you don't read the language: the words look fine, and everything around them is backwards.
+
+The same goes for any part of the page in another language. If you know the language, you know the direction, so set both. Guessing with `dir="auto"` is for text you know nothing about.
 
 Direction belongs in the HTML. It's part of what the text means, so it has to survive when the CSS doesn't load, or when the content ends up in an email or a feed.

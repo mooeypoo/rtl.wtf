@@ -6,10 +6,10 @@ tags: [fonts, css]
 platforms: [web, ios, android, desktop, print]
 assumption: If the text shows up, the font is working.
 card:
-  problem: 'Hebrew gets some other font'
-  lang: he
-  broken: '<p dir="rtl" class="fallback">שלום Hello</p>'
-  fixed: '<p dir="rtl">שלום Hello</p>'
+  problem: 'The font has no Hebrew in it'
+  lang: en
+  broken: '<p class="headline" lang="en" dir="ltr">Summer sale</p><p class="headline no-hebrew" lang="he" dir="rtl">מבצע קיץ</p>'
+  fixed: '<p class="headline" lang="en" dir="ltr">Summer sale</p><p class="headline" lang="he" dir="rtl">מבצע קיץ</p>'
 affects:
   - who: People reading in Persian or Urdu
     impact: Some letters come from another font, in the middle of a word, because the font was only made with Arabic in mind.
@@ -20,6 +20,17 @@ questions:
   - Why does my Hebrew text look different from the rest of the site?
   - Why do a few letters in Persian look wrong?
   - Is it OK to use letter-spacing with Arabic?
+samples:
+  - caption: The design's font has no Hebrew letters. The browser quietly uses another font for them, and the same headline looks like it's from a different site
+    works: false
+    dir: ltr
+    lang: en
+    html: '<p class="headline" lang="en" dir="ltr">Summer sale</p><p class="headline no-hebrew" lang="he" dir="rtl">מבצע קיץ</p>'
+  - caption: A Hebrew font that someone picked to go with the English one
+    works: true
+    dir: ltr
+    lang: en
+    html: '<p class="headline" lang="en" dir="ltr">Summer sale</p><p class="headline" lang="he" dir="rtl">מבצע קיץ</p>'
 detection:
   level: partial
   human_questions:

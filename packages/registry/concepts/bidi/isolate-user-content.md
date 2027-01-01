@@ -53,16 +53,19 @@ fixes:
   - context: html
     before: <p>{{ name }} - {{ count }} reviews</p>
     after: <p><bdi>{{ name }}</bdi> - {{ count }} reviews</p>
+  - context: html
+    after: <p><bdi lang="he" dir="rtl">{{ name }}</bdi> - {{ count }} reviews</p>
+    note: If you know which language the text is in, set it. Then nobody has to guess.
   - context: plain text
     after: '`\u2068${name}\u2069 - ${count} reviews`'
     note: For notifications, page titles and other places with no HTML. These two invisible characters do what <bdi> does.
-agent_rule: Wrap any text that a person typed, or that could be in another language, in <bdi> when it goes inside a sentence. Where there's no HTML, put it between U+2068 and U+2069.
+agent_rule: Wrap any text that a person typed, or that could be in another language, in <bdi> when it goes inside a sentence. If its language is known, set lang and dir on the <bdi> too. Where there's no HTML, put it between U+2068 and U+2069.
 standards:
   - { title: "HTML: the bdi element", url: "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdi-element" }
   - { title: "Unicode Bidirectional Algorithm", url: "https://www.unicode.org/reports/tr9/" }
 sources:
   - { title: "W3C: Inline markup and bidirectional text", url: "https://www.w3.org/International/articles/inline-bidi-markup/" }
-related: [bidi.neutral-characters, bidi.dir-auto-on-inputs, bidi.control-characters]
+related: [bidi.neutral-characters, bidi.dir-auto-on-inputs]
 ---
 
 Most sites have sentences with a gap in them: "User ___ sent you a message". You write the sentence, and somebody else's text fills the gap. You can't know which language it will be in.
@@ -71,4 +74,4 @@ Nothing is wrong with the name, or with your sentence. The trouble is what sits 
 
 `<bdi>` draws a line around the name. Inside, the text goes whichever way it needs to. Outside, the browser treats it as one neutral object, so it can't pull anything along.
 
-`<bdi>` and `dir="auto"` do the same job here. Use `<bdi>` inside a sentence. Use `dir="auto"` when the text already has its own element, such as a heading or a list item.
+If you know the language of the text, say so: `<bdi lang="he" dir="rtl">`. If you don't, `<bdi>` guesses from the first letter, and so does `dir="auto"`. That's right for most names. It goes wrong for a Hebrew title that starts with an English word, because the whole title is then laid out as English. Even then, the mistake stays inside, and the rest of your sentence is safe.

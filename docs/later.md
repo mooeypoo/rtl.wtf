@@ -56,6 +56,16 @@ Round 2 shows the first four. The home page should hold about four, with the res
 
 To decide: which four go on the home page, and should they rotate?
 
+## Explaining control characters (no date)
+
+A first draft told people to avoid Unicode's direction characters in HTML. Moriel: sometimes we do need them, so let's not tell people not to. The page was removed, to brainstorm first. The draft is in the history of pull request 45.
+
+To work out:
+- When are they the right tool? Plain text, such as notifications, page titles and file names, is one case.
+- How do we show something invisible?
+- Does the security story, Trojan Source, belong on the same page, or does it scare people away from using them?
+- It affects the "Invisible characters" demo (M5) and the scanner (M11) too.
+
 ## The picture (before M1 ends)
 
 The mockup keeps the cat in its natural colors. If it still doesn't feel right:

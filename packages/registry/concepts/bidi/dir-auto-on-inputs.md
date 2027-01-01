@@ -39,7 +39,7 @@ fixes:
         direction: rtl;
       }
     note: An empty dir="auto" box counts as left-to-right, even on a right-to-left page. This keeps the hint on the right until someone types.
-agent_rule: Add dir="auto" to every input and textarea that takes free text. Use dir="ltr" for email addresses, URLs and codes.
+agent_rule: Add dir="auto" to inputs and textareas that take free text in an unknown language. If the language is known, set lang and dir instead. Use dir="ltr" for email addresses, URLs and codes.
 standards:
   - { title: "HTML: the dir attribute", url: "https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute" }
 sources:
@@ -52,4 +52,4 @@ A text box takes its direction from the page around it. That's a guess about the
 
 With `dir="auto"`, the browser looks for the first letter that has a direction and goes with that. In a `<textarea>` it decides again for every paragraph, so someone can write one in Hebrew and the next in English.
 
-It isn't perfect. A Hebrew sentence that opens with an English brand name counts as English. It's still a much better guess than the page's own direction.
+It's still a guess. A Hebrew sentence that opens with an English brand name counts as English. So if you know which language someone is writing in, such as in a translation tool, set `lang` and `dir` and don't guess. For a box where anything can happen, `auto` is a much better guess than the page's own direction.

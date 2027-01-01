@@ -53,9 +53,12 @@
 .sample-text .box { padding: 8px 12px; border: 2px solid #767676; border-radius: 6px; }
 .back { display: inline-flex; gap: 10px; align-items: center; padding: 8px 18px; border: 2px solid #111; border-radius: 99px; font-weight: 700; }
 .back svg { inline-size: 24px; block-size: 24px; fill: none; stroke: currentcolor; stroke-width: 3; }
-.back.turned svg, .brand.turned { transform: scaleX(-1); }
-.brand { display: inline-block; font: 800 2.4rem/1 var(--display); }
+.icons { display: flex; gap: 34px; justify-content: center; }
+.icons svg { inline-size: 62px; block-size: 62px; fill: none; stroke: currentcolor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.back.turned svg, .icons .turned { transform: scaleX(-1); }
 .steps { display: inline-flex; gap: 26px; font-weight: 700; }
 .steps i { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: #111; color: #fff; font-style: normal; }
 .steps i + i { background: #fff; color: #111; outline: 2px solid #111; outline-offset: -2px; }
-.fallback { font-family: "Familjen Grotesk", "Times New Roman", serif; font-size: 1.15em; }
+.headline { font: 800 1.9rem/1.25 var(--display); text-align: center; }
+/* What a browser does when the font has no Hebrew: it takes one from the computer. */
+.no-hebrew { font-family: "Times New Roman", Tinos, "Liberation Serif", serif; font-weight: 400; }

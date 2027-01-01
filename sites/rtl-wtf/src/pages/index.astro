@@ -17,7 +17,7 @@ import '../styles/home.css'
 
 const all = await concepts()
 // The ones that the demos above don't already show.
-const six = ['bidi.html-dir-lang', 'bidi.code-stays-ltr', 'layout.do-not-mirror', 'layout.transforms-and-positioning', 'layout.direction-of-time', 'layout.logical-properties']
+const six = ['bidi.html-dir-lang', 'bidi.code-stays-ltr', 'script.font-coverage', 'layout.transforms-and-positioning', 'layout.direction-of-time', 'layout.logical-properties']
   .map(id => all.find(c => c.id === id)!)
 ---
 <Base home>
@@ -78,7 +78,7 @@ const six = ['bidi.html-dir-lang', 'bidi.code-stays-ltr', 'layout.do-not-mirror'
       <section class="demo pink fill" id="text-box">
         <h3>The text box that won't turn around</h3>
         <TextBox client:visible={{ rootMargin: '600px' }} />
-        <a href="/c/bidi.dir-auto-on-inputs/">The fix is one word</a>
+        <a href="/c/bidi.dir-auto-on-inputs/">Why this happens, and the fix</a>
         <a href="/explained/bidiintro.html">Try more text boxes</a>
       </section>
       <section class="demo dark" id="chat">

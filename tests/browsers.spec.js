@@ -219,6 +219,11 @@ for (const dir of dirs) {
     expect(await drawn(at(1).locator('p').first())).toMatch(/^\+1 555 010 0199/)
     expect(await drawn(at(1).locator('p').last())).toMatch(/^--help/)
 
+    // Why the advice is to set the direction when the language is known.
+    at = await samples('ai.chat-mixed-direction')
+    expect(await drawn(at(0))).toMatch(/^React /)
+    expect(await drawn(at(1))).toMatch(/ React$/)
+
     at = await samples('layout.transforms-and-positioning')
     const inside = n => at(n).locator('.switch').evaluate((el) => {
       const track = el.getBoundingClientRect(), knob = el.firstElementChild.getBoundingClientRect()
