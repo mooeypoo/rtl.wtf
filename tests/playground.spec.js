@@ -138,7 +138,7 @@ test('hidden characters are counted and named, and stay in their box', async ({ 
   await expect(play.verdict).toContainText('There are 2 characters')
 })
 
-for (const path of ['/play/', '/play/isolation/', '/play/sign-up/', '/play/signs/']) test(`${path} typed text is only text: nothing runs, is sent, or is saved`, async ({ page, context }) => {
+for (const path of ['/play/', '/play/isolation/', '/play/sign-up/', '/play/signs/', '/play/chat/']) test(`${path} typed text is only text: nothing runs, is sent, or is saved`, async ({ page, context }) => {
   await page.goto(origins.ltr + path)
   await wake(page)
   const boxes = await page.getByRole('textbox').all()
@@ -763,3 +763,110 @@ test('a flip takes the icons along', async ({ page }) => {
   await expect.poll(turned).toEqual(before)
   await expect(page.locator('.says')).toContainText('Search: flipped')
 })
+
+const chat = async (page, dir, still = true) => {
+  await page.emulateMedia({ reducedMotion: still ? 'reduce' : 'no-preference' })
+  await page.goto(`${origins[dir]}/play/chat/`)
+  await wake(page)
+  return {
+    press: name => page.getByRole('button', { name, exact: true }).click(),
+    went: () => page.locator('[data-answer] p').evaluateAll(all => all.map(p => getComputedStyle(p).direction).join(' ')),
+    says: page.locator('.says'),
+    answer: page.locator('[data-answer]'),
+  }
+}
+
+for (const dir of dirs) {
+  test(`${dir}: each way to decide on a direction`, async ({ page }) => {
+    const { press, went, says } = await chat(page, dir)
+    for (const [example, none, once, each, known] of [
+      ['English word first', dir, 'ltr', 'ltr', 'rtl'],
+      ['With code', dir, 'rtl', 'rtl', 'rtl'],
+      ['Two paragraphs', `${dir} ${dir}`, 'ltr ltr', 'ltr rtl', 'rtl rtl'],
+      ['In English', dir, 'rtl', 'rtl', 'ltr'],
+    ]) {
+      await press(example)
+      const right = known.split(' ')[0]
+      for (const [way, result] of [['no dir', none], ['dir="auto" on the whole answer', once], ['dir="auto" on each paragraph', each], ['dir from the known language', known]]) {
+        await press(way)
+        await expect.poll(went, `${example}, ${way}`).toBe(result)
+        await expect(says.getByText('But this answer is in'), `${example}, ${way}`).toHaveCount(result.split(' ').some(d => d !== right) ? 1 : 0)
+        await expect(says).toContainText(result.split(' ')[0])
+      }
+    }
+    await expect(says).toContainText('the app knows it\'s in English')
+    await press('Hebrew: lang="he" dir="rtl"')
+    await expect.poll(went).toBe('rtl')
+    await expect(page.locator('[data-source]')).toContainText('<div lang="he" dir="rtl">')
+  })
+
+  test(`${dir}: code keeps its dot`, async ({ page }) => {
+    const { press, says, answer } = await chat(page, dir)
+    await press('With code')
+    const path = answer.locator('code').last()
+    expect(await drawn(path)).toBe('index.html/.')
+    await expect(says).toContainText('Its first dot is on the wrong side.')
+    await page.getByRole('checkbox', { name: 'dir="ltr" on every <code>' }).check()
+    await expect(says).not.toContainText('dot')
+    expect(await drawn(path)).toBe('./index.html')
+  })
+
+  test(`${dir}: a guess makes the answer jump, and a known language doesn't`, async ({ page }) => {
+    const { press, went, answer } = await chat(page, dir, false)
+    await press('With code')
+    for (const [way, first] of [['dir="auto" on the whole answer', 'ltr'], ['dir="auto" on each paragraph', 'ltr'], ['dir from the known language', 'rtl']]) {
+      await press(way)
+      await expect(answer.locator('.dots')).toBeVisible()
+      expect(await went(), way).toBe(first)
+      await expect(answer, way).toContainText('כדי')
+      expect(await went(), way).toBe('rtl')
+    }
+    await expect(answer).toHaveText('כדי להתקין, הריצו npm install ואז פתחו את ./index.html. זהו!')
+  })
+}
+
+test('an answer of your own, and a flip takes it along', async ({ page }) => {
+  const { press, went, says, answer } = await chat(page, 'ltr')
+  const box = page.getByRole('textbox')
+  await box.fill('123\n\n`npm` שלום\nhello')
+  await press('dir="auto" on each paragraph')
+  await expect.poll(went).toBe('ltr ltr ltr')
+  await expect(says).toContainText('Paragraph 1 has no letters')
+  await expect(says).toContainText('Paragraph 2 starts with the letter n')
+  // auto skips code that has a direction of its own.
+  await page.getByRole('checkbox', { name: 'dir="ltr" on every <code>' }).check()
+  await expect.poll(went).toBe('ltr rtl ltr')
+  await expect(says).toContainText('Paragraph 2 starts with the letter ש')
+  await expect(says).not.toContainText('But this answer')
+  await page.locator('.flip').click()
+  await expect(page).toHaveURL(`${origins.rtl}/play/chat/`)
+  await expect(box).toHaveValue('123\n\n`npm` שלום\nhello')
+  await expect(answer.locator('p')).toHaveCount(3)
+  await expect(page.getByRole('checkbox', { name: 'dir="ltr" on every <code>' })).toBeChecked()
+  await expect(page.getByRole('button', { name: 'dir="auto" on each paragraph' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('on a phone, the answer stays in view and doesn\'t change its height while it\'s written', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const { press, answer } = await chat(page, 'rtl', false)
+  await press('Two paragraphs')
+  const height = async () => (await page.locator('.chat').boundingBox()).height
+  await expect(answer.locator('.dots')).toBeVisible()
+  const before = await height()
+  for (const name of ['dir="auto" on each paragraph', 'dir from the known language', 'no dir']) {
+    await press(name)
+    await expect(page.locator('.chat')).toBeInViewport({ ratio: 1 })
+  }
+  await expect(answer).toContainText('זהו!', { timeout: 10000 })
+  expect(Math.abs(await height() - before)).toBeLessThan(2)
+})
+
+for (const dir of dirs) {
+  test(`${dir}: the names of the chat's controls read in order`, async ({ page }) => {
+    const { press } = await chat(page, dir)
+    await press('dir from the known language')
+    const names = page.locator('.controls .row button, .check span')
+    expect(await names.count()).toBe(7)
+    for (const name of await names.all()) expect(await drawn(name)).toBe(await name.textContent())
+  })
+}
