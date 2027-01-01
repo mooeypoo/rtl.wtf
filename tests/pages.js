@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { expect } from '@playwright/test'
 
 export const origins = { rtl: 'http://localhost:4401', ltr: 'http://localhost:4402' }
 export const dirs = Object.keys(origins)
@@ -38,14 +39,12 @@ export const notMovedYet = [
   '/config/',
 ]
 
-/** Scrolls through the page so every demo starts, then goes back to the top. */
+/** Brings each demo into view and waits until it has started, then goes back to the top. */
 export const wake = async (page) => {
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
-      scrollTo(0, y)
-      await new Promise(done => setTimeout(done, 30))
-    }
-  })
-  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'))
+  const demos = page.locator('astro-island')
+  for (let i = 0; i < await demos.count(); i++) {
+    await demos.nth(i).evaluate(el => el.firstElementChild.scrollIntoView({ block: 'center' }))
+    await expect(demos.nth(i)).not.toHaveAttribute('ssr')
+  }
   await page.evaluate(() => scrollTo(0, 0))
 }

@@ -33,3 +33,9 @@ code { font-family: var(--code); }
 
 /* Read aloud, but not shown. */
 .unseen { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/*
+ * Netlify adds its feedback toolbar to previews, on top of the flip bar. Our security policy
+ * keeps it empty, so all it does is swallow clicks. The live sites don't have it.
+ */
+[data-netlify-deploy-id] { display: none !important; }
