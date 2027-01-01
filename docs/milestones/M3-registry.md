@@ -23,14 +23,20 @@ Work merges into the `m3` branch. Merging `m3` into `main` publishes it.
 
 ## For Moriel to check first
 
-1. **Is "1 - 14" really broken in Hebrew?** In `bidi.neutral-characters`, the browser draws it as "14 - 1". Someone who reads the whole line from the right may still get "1 to 14", and find the isolated version the strange one. You'd know better than we do. If so, the example should be a score or a calculation instead.
-2. **Hebrew samples.** All of them are new: `bidi.html-dir-lang`, `bidi.isolate-user-content`, `bidi.neutral-characters`, `bidi.code-stays-ltr`, `layout.logical-properties`, `layout.text-align-start`, `layout.transforms-and-positioning`.
-3. **Claims from general knowledge, without a source we could quote:**
-   - `layout.charts-and-timelines`: right-to-left readers are split on which way charts should go.
+1. **Hebrew samples.** All of them are new: `bidi.html-dir-lang`, `bidi.isolate-user-content`, `bidi.neutral-characters`, `bidi.code-stays-ltr`, `layout.logical-properties`, `layout.text-align-start`, `layout.transforms-and-positioning`, `layout.direction-of-time`.
+2. **Claims from general knowledge, without a source we could quote:**
    - `layout.do-not-mirror`: play icons come from tape players, and Arabic question marks face the other way while Hebrew ones don't.
    - `script.font-coverage`: Hebrew and Arabic can look smaller than English at the same size, and not every Arabic font has the Persian and Urdu letters.
    - `ai.agent-physical-css-default`: a lot of the code agents learn from says left and right. Your [What AI assumes](https://moriel.tech/projects/what-ai-assumes) page doesn't mention direction. If those two runs show it, real numbers would be stronger.
-4. **The IDs.** They're permanent after the merge, so now is the time to rename one.
+3. **The IDs.** They're permanent after the merge, so now is the time to rename one.
+
+## From Moriel's slides, 2027-01-01
+
+Moriel shared the slides of an older talk, and they changed three things:
+
+- **Ranges.** The first draft called "14 - 1" broken. In Hebrew that's how a range is supposed to run; the trouble is that people see both orders. The page now says so, and the fix is a word instead of a dash.
+- **Calendars and charts.** The slides show real ones going each way, in Hebrew and Arabic. `layout.charts-and-timelines` became `layout.direction-of-time`. Our samples are drawn from scratch, because most of the pictures belong to other people.
+- **Icons.** Undo, redo, article and quotation mark icons flip. Clocks don't.
 
 ## Learned while writing
 

@@ -30,7 +30,7 @@ agent_rule: Never mirror logos, photos, clocks, checkmarks, media playback contr
 sources:
   - { title: "Firefox: RTL guidelines", url: "https://source.firefox.dev/docs/code-quality/coding-style/rtl_guidelines.html" }
   - { title: "Material Design: bidirectionality", url: "https://m2.material.io/design/usability/bidirectionality.html" }
-related: [layout.mirror-icons, layout.charts-and-timelines]
+related: [layout.mirror-icons, layout.direction-of-time]
 ---
 
 People who read from right to left don't live in a mirror. Their clocks run clockwise like everybody else's, and their play button points to the right.
@@ -38,5 +38,7 @@ People who read from right to left don't live in a mirror. Their clocks run cloc
 Play and fast-forward come from tape players, where they showed the way the tape moved. They aren't about reading, so they stay. Firefox's guidelines say the same for checkmarks, product logos, and icons with text or numbers in them.
 
 Question marks are a fun one. Arabic has its own, which faces the other way. Hebrew uses the same one as English. So a "help" icon can flip for one right-to-left language and not for another, and direction alone won't tell you.
+
+Some go either way depending on how they're drawn. A "history" icon that's a clock stays, and one that's an undo arrow flips.
 
 When you aren't sure, ask someone who reads the language.
