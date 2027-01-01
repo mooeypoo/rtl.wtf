@@ -25,3 +25,25 @@ export const wake = async (page) => {
   }
   await page.evaluate(() => scrollTo(0, 0))
 }
+
+/** The characters of an element or a text box, in the order they're drawn, from left to right. */
+export const drawn = locator => locator.evaluate((el) => {
+  let line = el
+  // A box is drawn as a line of text with the same direction.
+  if (el.matches('input')) {
+    line = document.createElement('p')
+    line.textContent = el.value
+    line.style.cssText = `position: absolute; white-space: pre; direction: ${getComputedStyle(el).direction}`
+    document.body.append(line)
+  }
+  const walk = document.createTreeWalker(line, NodeFilter.SHOW_TEXT), range = document.createRange(), all = []
+  while (walk.nextNode()) for (let i = 0; i < walk.currentNode.length; i++) {
+    range.setStart(walk.currentNode, i)
+    range.setEnd(walk.currentNode, i + 1)
+    // Safari sometimes adds an empty box for a letter at the edge of a piece.
+    const box = [...range.getClientRects()].sort((a, b) => b.width - a.width)[0]
+    if (box?.width) all.push([box.left, walk.currentNode.data[i]])
+  }
+  if (line !== el) line.remove()
+  return all.sort((a, b) => a[0] - b[0]).map(c => c[1]).join('')
+})
