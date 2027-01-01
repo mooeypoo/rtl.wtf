@@ -56,7 +56,7 @@ Moriel's read: people want to know what BiDi is, what can go wrong and how to fi
 | A problem's own page | See it, fix it, then why | The fix used to be far down |
 | "a Moriel project" | "A @MorielTech project", in the footer, with more in About and the intro | Moriel's wording |
 
-**The talks.** Moriel agreed to move them to moriel.tech. A pull request there adds the 2015 one and drops its two links to the talk pages here. Once it's live, the talk pages here redirect there. The linux.conf.au page also has text boxes and an animated picture, which need a place first (M4).
+**The talks.** They live on moriel.tech now. The talks list and the 2015, 2017 and 2018 pages redirect there. The linux.conf.au page is still here, because its text boxes and animated picture need a place first (M4).
 
 ## Moriel's corrections, 2027-01-01
 
