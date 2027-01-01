@@ -25,6 +25,7 @@ ${posts(await wildPosts()).join('\n')}
 
 ## Talks
 
+- [Wait, ?tahW: The Twisted Road to Right-to-Left Language Support](https://moriel.tech/talks/wait-tahw): Every version of the talk, with videos.
 ${posts(await talks()).join('\n')}
 `)
 }

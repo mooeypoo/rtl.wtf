@@ -94,12 +94,12 @@ test('YouTube loads only after pressing play', async ({ page }) => {
     outside.push(route.request().url())
     return route.fulfill({ contentType: 'text/html', body: 'video' })
   })
-  await page.goto(`${origins.rtl}/talks/2018-08-23-bidi-wat.html`)
+  await page.goto(`${origins.rtl}/talks/2016-11-02-linux-conf-au.html`)
   await page.locator('.video').scrollIntoViewIfNeeded()
   expect(outside).toEqual([])
   await page.getByRole('button', { name: 'Play the video' }).click()
-  await expect(page.locator('.video iframe')).toHaveAttribute('title', 'Lightning talk: BiDi WAT??')
-  await expect.poll(() => outside[0]).toContain('youtube-nocookie.com/embed/17R_P_oRYnM?autoplay=1&start=2159')
+  await expect(page.locator('.video iframe')).toHaveAttribute('title', 'LCA: Wait, ?tahW')
+  await expect.poll(() => outside[0]).toContain('youtube-nocookie.com/embed/OCQd02hORJQ?autoplay=1')
 })
 
 const gifsOn = async (page) => {

@@ -65,3 +65,14 @@ from = "/request-a-talk/"
 to = "/contact/"
 status = 301
 
+# The talks live on moriel.tech now. The linux.conf.au page is still here, for its text boxes and animated picture.
+# Netlify serves a page that exists before it looks at these rules.
+[[redirects]]
+from = "/talks/"
+to = "https://moriel.tech/talks"
+status = 301
+
+[[redirects]]
+from = "/talks/*"
+to = "https://moriel.tech/talks/wait-tahw"
+status = 301

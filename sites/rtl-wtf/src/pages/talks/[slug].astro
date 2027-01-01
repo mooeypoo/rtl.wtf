@@ -7,6 +7,6 @@ export const getStaticPaths = async () => (await talks()).map(post => ({ params:
 const { post } = Astro.props
 const { Content, headings } = await render(post)
 ---
-<Article {...post.data} description={post.data.summary} headings={headings} back={{ href: '/talks/', text: 'More talks and presentations' }}>
+<Article {...post.data} description={post.data.summary} headings={headings} back={{ href: 'https://moriel.tech/talks/wait-tahw', text: 'Every version of this talk, on moriel.tech' }}>
   <Content />
 </Article>
