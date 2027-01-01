@@ -1,7 +1,6 @@
 ---
 title: Intro to the Bidirectional Algorithm
 description: How browsers decide which way each character goes, and why punctuation, numbers and brackets end up in strange places.
-assumption: That text only ever goes one way, and punctuation always comes last on the right.
 ---
 
 English is written left to right. Hebrew is written right to left. We know that. Browsers (for the most part) know that too, just like they know that the default directionality of a web page is left-to-right (LTR), and that if there is a setting that explicitly defines the direction to right-to-left, the page should flip like a mirror. Browsers are smart like that. Mostly.
