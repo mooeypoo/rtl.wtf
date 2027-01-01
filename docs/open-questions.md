@@ -62,6 +62,14 @@ Moriel: answer under each one, next to **Answer**. Our suggestion is what we'd d
 **10. Are outside contributions to the registry welcome from the start?** Suggestion: gallery entries yes, concepts later.
 **Answer:**
 
+## Before M4
+
+**18. Where does the playground live?** Suggestion: its own page at `/play/`, linked from the home page, "What is BiDi?" and Resources. It stays out of the menu, which is full on phones.
+**Answer:**
+
+**19. Can the linux.conf.au page redirect once its parts have moved?** Its summary of the talk, five paragraphs and a list, isn't on moriel.tech. Suggestion: move the summary there first, in a small pull request, then redirect.
+**Answer:**
+
 ## Before M5
 
 **11. Gallery submissions: GitHub issues only, or a form too?** Suggestion: issues only. A form needs spam handling and a privacy note.

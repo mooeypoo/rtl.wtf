@@ -50,7 +50,7 @@ Round 2 shows the first four. The home page should hold about four, with the res
 | **Select this sentence** | Dragging across mixed text splits the selection | Already in the bidi intro. Mouse-only, so it needs a keyboard version |
 | **Add a tag to Hebrew text** | Typing HTML inside a right-to-left box | Already in the bidi intro, and very funny |
 | **Invisible characters** | Two identical strings that aren't | Links to the Trojan Source story |
-| **The animated BMP** | `gif.bmp` is really a GIF | From the 2016 talk. Issue #1 asks for it |
+| **The animated BMP** | `fig.bmp` is really a GIF | From the 2016 talk. Issue #1 asks for it |
 | **"Ask an AI for CSS"** | Typical answer next to one that flips | In the brief |
 | **Half-flipped page** | A page where only some parts were mirrored | New idea. Shows what "we added dir=rtl" looks like |
 
