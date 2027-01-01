@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, useId, watch } from 'vue'
-import { hiddenIn, LIMIT, measure } from '../../play/order'
+import { hiddenIn, isOutOfPlace, LIMIT, readSentence } from '../../play/order'
 import { textFrom, useCarried } from '../../play/carry'
-import { boxSettings, insert, useSpoken } from '../../play/typing'
+import { boxSettings, escaped, insert, uncover, useSpoken } from '../../play/typing'
 import AddText from './AddText.vue'
 
 // What people type is only ever shown as text. It isn't sent or saved. See carry.ts for what happens on a flip.
@@ -30,8 +30,6 @@ const shown = [
   { version: 'glued', title: 'All in one string' },
   { version: 'tagged', title: 'Each piece in its own tag' },
 ] as const
-/** The way someone would write it in HTML. */
-const escaped = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 
 /** Both versions as they are, and then what they should look like in each direction. */
 const lines = computed(() => [
@@ -45,21 +43,14 @@ const results = reactive({
   tagged: { order: [] as number[], mangled: false, dir: 'ltr' },
 })
 const look = () => {
-  const drawn = Object.fromEntries(rulers.value.map((ruler) => {
-    const sentence = ruler.firstElementChild!
-    const glyphs = [...sentence.children].flatMap((piece, field) => measure(piece as HTMLElement).map((g, i) => ({ ...g, field, id: `${field}-${i}` })))
-    return [ruler.dataset.line!, {
-      dir: getComputedStyle(sentence).direction,
-      glyphs: glyphs.filter(g => g.width > 0 && g.text.trim()).sort((a, b) => a.left - b.left),
-    }]
-  }))
+  const drawn = Object.fromEntries(rulers.value.map(ruler => [ruler.dataset.line!, readSentence(ruler.firstElementChild!)]))
   for (const name of ['glued', 'tagged'] as const) {
-    const { dir, glyphs } = drawn[name]!
-    const order = glyphs.map(g => g.field + 1).filter((n, i, all) => n !== all[i - 1])
+    const { dir } = drawn[name]!
+    const order = drawn[name]!.glyphs.map(g => g.field + 1).filter((n, i, all) => n !== all[i - 1])
     results[name] = {
       dir,
       order: dir === 'rtl' ? order.reverse() : order,
-      mangled: glyphs.some((g, i) => g.id !== drawn[dir]!.glyphs[i]!.id),
+      mangled: isOutOfPlace(drawn[name]!, drawn[dir]!),
     }
   }
 }
@@ -87,13 +78,6 @@ const about = computed(() => examples.find(isExample)?.about ?? 'Your own senten
 const stays = computed(() => fields.reduce((sum, f) => sum + f.text.length, 0) <= 50)
 
 const preview = ref<HTMLElement>()
-/** Safari doesn't scroll to a field that's only partly behind the preview. Only for the keyboard: scrolling during a click would miss it. */
-const uncover = ({ target }: FocusEvent) => requestAnimationFrame(() => {
-  const field = target as HTMLElement
-  if (!preview.value || preview.value.contains(field) || !field.matches(':focus-visible')) return
-  const covered = preview.value.getBoundingClientRect().bottom + 12 - field.getBoundingClientRect().top
-  if (covered > 0 && preview.value.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING) scrollBy(0, -covered)
-})
 
 const boxes = ref<HTMLInputElement[]>([])
 const last = ref(0)
@@ -109,7 +93,7 @@ const spoken = useSpoken([fields, whole, direction, full], () => shown.map(({ ve
 </script>
 
 <template>
-  <div class="play isolation" @focusin="uncover">
+  <div class="play isolation" @focusin="uncover($event, preview)">
     <div class="examples">
       <fieldset class="row">
         <legend>Start with an example</legend>
@@ -196,8 +180,6 @@ const spoken = useSpoken([fields, whole, direction, full], () => shown.map(({ ve
 .play .orders { align-content: start; padding-block: 8px; }
 .head h2 { margin-inline-end: auto; }
 .numbers { display: flex; flex-wrap: wrap; gap: 6px; }
-.source code { display: block; direction: ltr; text-align: start; color: var(--ink); font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
-.source [data-color] { padding-block: 1px; border-radius: 3px; }
 .play .verdict { margin: 0; }
 
 .pieces { display: grid; gap: 16px; }
