@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test'
 import { dirs, origins, pages, wake } from './pages.js'
 
 const problems = async (page) => {
+  // From the top, so nothing that sticks to the screen covers the text that gets measured.
+  await page.evaluate(() => scrollTo(0, 0))
   const { violations, incomplete } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze()
   expect(incomplete.filter(i => i.id === 'color-contrast').flatMap(i => i.nodes.map(n => n.html))
     .filter(html => !/<(b|i|span dir="ltr" class="wordmark)/.test(html)), 'contrast axe could not measure').toEqual([])

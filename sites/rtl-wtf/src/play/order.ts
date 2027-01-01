@@ -17,7 +17,7 @@ export interface Piece {
 }
 
 /** Emoji and letters with marks count as one. */
-const characters = (text: string) => 'Segmenter' in Intl
+export const characters = (text: string) => 'Segmenter' in Intl
   ? [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(text)].map(s => s.segment)
   : Array.from(text)
 
@@ -35,6 +35,19 @@ export const measure = (element: HTMLElement): Glyph[] => {
     return { text, left: box?.left ?? 0, width: box?.width ?? 0 }
   })
 }
+
+/** A sentence made of pieces, each in its own element: which way it goes, and its letters from the left. */
+export const readSentence = (sentence: Element) => {
+  const glyphs = [...sentence.children].flatMap((piece, field) => measure(piece as HTMLElement).map((g, i) => ({ ...g, field, id: `${field}-${i}` })))
+  return {
+    dir: getComputedStyle(sentence).direction,
+    glyphs: glyphs.filter(g => g.width > 0 && g.text.trim()).sort((a, b) => a.left - b.left),
+  }
+}
+export type Sentence = ReturnType<typeof readSentence>
+
+/** Some letter isn't where it would be if every piece were isolated. */
+export const isOutOfPlace = (sentence: Sentence, right: Sentence) => sentence.glyphs.some((g, i) => g.id !== right.glyphs[i]?.id)
 
 interface Run { from: number, to: number, step: number }
 

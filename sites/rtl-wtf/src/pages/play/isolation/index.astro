@@ -1,7 +1,7 @@
 ---
+import FlipNote from '../../../components/FlipNote.astro'
 import IsolationTool from '../../../components/demos/IsolationTool.vue'
 import Playground from '../../../layouts/Playground.astro'
-import { twinUrl } from '../../../site'
 ---
 <Playground
   title="Play with isolation"
@@ -9,7 +9,7 @@ import { twinUrl } from '../../../site'
   intro="Software builds sentences out of pieces. See what isolation does to them."
 >
   <IsolationTool client:load>
-    <p class="flip-it gold fill"><strong>The same sentence can be mangled on rtl.wtf and fine on ltr.wtf, or the other way around.</strong> <a href={twinUrl + Astro.url.pathname} data-flip>Flip the page and compare</a>. Your text comes along.</p>
+    <FlipNote>The same sentence can be mangled on rtl.wtf and fine on ltr.wtf, or the other way around.</FlipNote>
   </IsolationTool>
   <noscript><p>The playground needs JavaScript.</p></noscript>
   <div class="why">
@@ -33,9 +33,3 @@ import { twinUrl } from '../../../site'
     </ul>
   </div>
 </Playground>
-
-<style>
-  /* What makes the biggest difference on this page, so it stands out. */
-  .flip-it { padding: 14px 18px; border-radius: 8px; font-size: 1.25rem; line-height: 1.5; }
-  .flip-it a { display: inline-block; padding-block: 6px; font-weight: 700; text-decoration: underline; }
-</style>

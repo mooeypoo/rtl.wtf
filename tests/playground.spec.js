@@ -138,7 +138,7 @@ test('hidden characters are counted and named, and stay in their box', async ({ 
   await expect(play.verdict).toContainText('There are 2 characters')
 })
 
-for (const path of ['/play/', '/play/isolation/']) test(`${path} typed text is only text: nothing runs, is sent, or is saved`, async ({ page, context }) => {
+for (const path of ['/play/', '/play/isolation/', '/play/sign-up/']) test(`${path} typed text is only text: nothing runs, is sent, or is saved`, async ({ page, context }) => {
   await page.goto(origins.ltr + path)
   await wake(page)
   const boxes = await page.getByRole('textbox').all()
@@ -388,6 +388,158 @@ test('every topic has the same tabs, and the flip stays on the topic', async ({ 
     expect(await tabs.getByRole('link').allInnerTexts()).toEqual(names)
     await expect(page).toHaveURL(/\/play\//)
   }
+  const last = new URL(page.url()).pathname
   await page.locator('.flip').click()
-  await expect(page).toHaveURL(`${origins.rtl}/play/isolation/`)
+  await expect(page).toHaveURL(origins.rtl + last)
+})
+
+const signUp = async (page, dir) => {
+  await page.goto(`${origins[dir]}/play/sign-up/`)
+  await wake(page)
+  await page.evaluate(() => document.fonts.ready)
+  return {
+    press: name => page.getByRole('button', { name, exact: true }).click(),
+    // In the form: name, email, phone, website. After signing up: username, welcome, list of members.
+    says: () => page.locator('.place .verdict').allInnerTexts().then(all => all.map(v => v === 'Mangled.' ? 'X' : 'ok').join(' ')),
+  }
+}
+const hebrew = 'דנה כהן Dana Cohen'
+
+for (const dir of dirs) {
+  test(`${dir}: each box of the form breaks in the wrong direction, and not in the recommended one`, async ({ page }) => {
+    const { press, says } = await signUp(page, dir)
+    const broken = ['X ok X X', 'ok ok X X'], fine = ['ok ok ok ok', 'ok ok ok ok']
+    for (const [way, results] of [['none', dir === 'rtl' ? broken : fine], ['ltr', fine], ['rtl', broken], ['Recommended', fine]]) {
+      await press(way)
+      for (const [i, name] of ['Dana C.', hebrew].entries()) {
+        await press(name)
+        await expect.poll(says, `${way} ${name}`).toBe(results[i])
+      }
+    }
+    expect(await page.locator('.boxes input').evaluateAll(all => all.map(el => el.dir))).toEqual(['auto', 'ltr', 'ltr', 'ltr'])
+    await expect(page.locator('.boxes .source').nth(1)).toHaveText('<input dir="ltr">')
+    // An email address only breaks while someone types it.
+    await press('rtl')
+    await page.getByRole('textbox', { name: 'Email' }).fill('dana@')
+    await expect.poll(says).toBe('ok X X X')
+  })
+}
+
+test('what the page says about phone boxes is true', async ({ page }) => {
+  await page.setContent('<html dir="rtl"><input type="tel"><input type="email"><input type="url">')
+  expect(await page.locator('input').evaluateAll(all => all.map(el => getComputedStyle(el).direction))).toEqual(['ltr', 'rtl', 'rtl'])
+})
+
+test('the form types itself, and stops when someone else types', async ({ page }) => {
+  const { press } = await signUp(page, 'rtl')
+  const email = page.getByRole('textbox', { name: 'Email' }), website = page.getByRole('textbox', { name: 'Website' })
+  await page.evaluate(() => {
+    window.seen = []
+    const look = () => {
+      const now = document.querySelector('[data-box=email]')
+      const says = `${now.value} ${now.closest('.place').querySelector('.verdict').textContent.trim()}`
+      if (window.seen.at(-1) !== says) window.seen.push(says)
+      requestAnimationFrame(look)
+    }
+    look()
+  })
+  await press('Type it for me')
+  await expect(website).toHaveValue('')
+  await expect(website).toHaveValue('https://example.com/dana/', { timeout: 15000 })
+  const seen = await page.evaluate(() => window.seen)
+  expect(seen).toContain('dana@ Mangled.')
+  expect(seen.at(-1)).toBe('dana@example.com Not mangled.')
+  await expect(page.getByRole('button', { name: 'Type it for me' })).toBeVisible()
+  await press('Type it for me')
+  await email.press('x')
+  const now = await page.getByRole('textbox', { name: 'Name', exact: true }).inputValue()
+  await page.waitForTimeout(400)
+  await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue(now)
+})
+
+test('the strict form refuses real names, and the open one takes them', async ({ page }) => {
+  const { press } = await signUp(page, 'ltr')
+  await expect(page.locator('.says')).toHaveCount(0)
+  await press('Sign up')
+  const invalid = 'Please enter a valid name.'
+  for (const [name, says] of [
+    ['Dana C.', invalid], [hebrew, invalid], ['José Núñez', invalid], ['Kate O\'Brien', invalid],
+    ['Dewi one name', 'Please enter your first and last name.'],
+    ['Bo Li', 'Your name is too short. Use at least 6 characters.'],
+  ]) {
+    await press(name)
+    await expect(page.locator('.says'), name).toHaveText(says)
+  }
+  await press('דָּנָה Dana, with vowels')
+  await expect(page.getByText('You see 3 characters. A computer counts 6.')).toBeVisible()
+  await press('Dana Cohen')
+  await expect(page.locator('.counts')).toHaveCount(0)
+  await press('Sign up')
+  await expect(page.getByRole('heading', { name: 'You\'re in!' })).toBeInViewport()
+  await expect(page.getByRole('textbox', { name: 'Username' })).toHaveValue('@Dana_92')
+  await press('Back to the form')
+  await expect(page.getByRole('button', { name: 'Sign up', exact: true })).toBeFocused()
+  await press('José Núñez')
+  await press('Sign up')
+  await press('Fix the form')
+  await expect(page.locator('.inside')).toBeFocused()
+  await expect(page.getByRole('textbox', { name: 'Your name' })).toHaveValue('José Núñez')
+  await press('Back to the form')
+  await page.getByRole('textbox', { name: 'Name', exact: true }).fill(' ')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('What should we call you?')).toBeVisible()
+  await expect(page.locator('input[type=password]')).toHaveCount(0)
+})
+
+for (const [dir, results] of [['ltr', { [hebrew]: 'X ok X', 'Dana Cohen': 'ok ok ok', 'Bo Li': 'ok ok ok' }], ['rtl', { [hebrew]: 'ok X X', 'Dana Cohen': 'X X ok', 'Bo Li': 'X X ok' }]]) {
+  test(`${dir}: a name breaks on the page, and the fix puts it back`, async ({ page }) => {
+    const { press, says } = await signUp(page, dir)
+    await press('Sign up')
+    await press('Fix the form')
+    const fix = page.getByRole('checkbox', { name: 'Fix the page too' })
+    for (const [name, result] of Object.entries(results)) {
+      await press(name)
+      await fix.uncheck()
+      await expect.poll(says, name).toBe(result)
+      await fix.check()
+      await expect.poll(says, name).toBe('ok ok ok')
+    }
+    await expect(page.locator('.source')).toHaveText(['<input dir="auto" value="@Bo_92" readonly>', '<p dir="ltr">Welcome, <bdi>Bo Li</bdi>!</p>', '<p dir="ltr"><bdi>Bo Li</bdi> - 3 posts</p>'])
+  })
+}
+
+test('after signing up, a name is still only text, and a flip takes everything along', async ({ page }) => {
+  const { press } = await signUp(page, 'ltr')
+  await press('Recommended')
+  await page.getByRole('textbox', { name: 'Phone number' }).fill('123')
+  await press('Sign up')
+  await press('Fix the form')
+  const bad = '"><img/src=x/onerror="window.ran=1"> שלום'
+  await page.getByRole('textbox', { name: 'Your name' }).fill(bad)
+  await page.getByRole('checkbox').check()
+  await page.locator('.flip').click()
+  await expect(page).toHaveURL(`${origins.rtl}/play/sign-up/`)
+  await expect(page.getByRole('textbox', { name: 'Your name' })).toHaveValue(bad)
+  await expect(page.getByRole('checkbox')).toBeChecked()
+  await expect(page.locator('[data-place=welcome]')).toHaveText(`Welcome, ${bad}!`)
+  await expect(page.locator('.source').nth(0)).toContainText('&quot;>&lt;img/src=x/onerror=&quot;window.ran=1&quot;>_92')
+  expect(await page.locator('.play :is(img, script)').count()).toBe(0)
+  expect(await page.evaluate(() => window.ran)).toBeUndefined()
+  await press('Back to the form')
+  await expect(page.getByRole('textbox', { name: 'Phone number' })).toHaveValue('123')
+  await expect(page.getByRole('button', { name: 'Recommended' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('the direction buttons stay in view, and never cover what has focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await signUp(page, 'rtl')
+  await page.getByRole('textbox', { name: 'Name', exact: true }).focus()
+  const stops = await page.locator('.card :is(input, button)').count()
+  for (const key of ['Tab', 'Shift+Tab']) for (let i = 2; i < stops; i++) {
+    await page.keyboard.press(key)
+    await expect.poll(() => page.evaluate(() => {
+      const { top, bottom } = document.activeElement.getBoundingClientRect(), edge = s => document.querySelector(s).getBoundingClientRect()
+      return top >= edge('.switch').bottom && bottom <= edge('.flip').top && edge('.switch').top >= 0
+    }), `${key} ${i}`).toBe(true)
+  }
 })
