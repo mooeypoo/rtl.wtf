@@ -1,0 +1,41 @@
+---
+import Next from '../components/Next.astro'
+import { topics } from '../play/topics'
+import Base from './Base.astro'
+
+interface Props {
+  title: string
+  description: string
+  intro: string
+}
+const { title, description, intro } = Astro.props
+---
+<Base title={title} description={description}>
+  <header class="top gold fill">
+    <h1>{title}</h1>
+    <p>{intro}</p>
+  </header>
+  <nav class="tabs" aria-label="Playground">
+    {topics.map(t => <a href={t.href} aria-current={t.href === Astro.url.pathname ? 'page' : undefined}>{t.title}</a>)}
+  </nav>
+  <div class="stage">
+    <slot />
+  </div>
+  <Next />
+</Base>
+
+<style>
+  .top { padding: clamp(28px, 4vi, 56px) var(--pad); }
+  .top h1 { font-size: clamp(2.6rem, 6vi, 5.2rem); }
+  .top p { max-inline-size: 48ch; margin-block-start: 1rem; font-size: 1.3125rem; }
+  .tabs { display: flex; flex-wrap: wrap; padding-inline: calc(var(--pad) - 18px); background: var(--secondary); }
+  .tabs a { display: flex; align-items: center; min-block-size: 56px; padding-inline: 18px; border-radius: 10px 10px 0 0; color: var(--on-fill); font-size: 1.1875rem; font-weight: 700; }
+  .tabs a[aria-current] { background: var(--bg); color: var(--ink); text-decoration: none; }
+  .tabs a:focus-visible { outline-color: var(--on-fill); outline-offset: -5px; }
+  .tabs a[aria-current]:focus-visible { outline-color: var(--secondary); }
+  .stage { max-inline-size: calc(76rem + 2 * var(--pad)); padding: clamp(32px, 4vi, 56px) var(--pad); }
+  .stage :global(> * + *) { margin-block-start: clamp(36px, 5vi, 64px); }
+  .stage :global(.why) { max-inline-size: 62ch; color: var(--soft); font-size: 1.3125rem; line-height: 1.65; }
+  .stage :global(.why > * + *) { margin-block-start: 1em; }
+  .stage :global(.why h2) { color: var(--ink); font-size: clamp(1.7rem, 3vi, 2.3rem); }
+</style>

@@ -24,6 +24,7 @@ ${concepts.join('\n')}
 ## Articles and demos
 
 ${articles.join('\n')}
+${line('Playground: mixed text', '/play/', 'Type Hebrew, English and numbers together, and see the order typed next to the order on the screen.')}
 ${line('Demo: BiDi isolation', '/explained/tools/multistringisolation.html', 'Combine strings of different directions, with and without <bdi>.')}
 ${line('RTL Resources', '/explained/', 'Everything above, and good places to read more.')}
 

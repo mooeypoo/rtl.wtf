@@ -1,6 +1,6 @@
 # M4: The playground
 
-**Status:** second plan, waiting for Moriel's OK. Started 2027-01-01.
+**Status:** building, plan approved by Moriel. Mixed text is ready to try. Started 2027-01-01.
 
 **Goal:** one place to play with mixed-direction text, one topic at a time, with ready-made Hebrew for people who can't type any.
 
@@ -96,9 +96,19 @@ In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each 
 - [ ] No axe violations
 - [ ] Moriel has checked the new Hebrew
 
+## How it's built
+
+- [`play/order.ts`](../../sites/rtl-wtf/src/play/order.ts) asks the browser where it drew each character, and splits the text into pieces. The other topics use it too.
+- [`play/topics.ts`](../../sites/rtl-wtf/src/play/topics.ts) lists the tabs. A topic's problem page links to it on its own. Until Isolation moves in, its tab opens today's page.
+- "The order you typed" starts from the side the page starts from. "What's on the screen" always runs from left to right, on both sites, because a screen has a real left side.
+- [`tests/playground.spec.js`](../../tests/playground.spec.js) has the order of 12 texts on both sites, and a test for each rule about what people type. It runs in all three browser engines.
+- Emoji get their own look later, see [topics for later](../later.md).
+
+**New Hebrew for Moriel to check:** `דנה כהן 4821 joined`, and the buttons שלום (hello), דנה (Dana, a name) and מה שלומך? (how are you?).
+
 ## Order of work
 
-1. The playground page with its tabs, the ready-made texts, the safety rules and **Mixed text**.
+1. ☑ The playground page with its tabs, the ready-made texts, the safety rules and **Mixed text**.
 2. **Isolation**, and the redirect from the old page.
 3. **Signing up**.
 4. **Text boxes**, then **Signs and numbers**, which covers [issue 7](https://github.com/mooeypoo/rtl.wtf/issues/7).

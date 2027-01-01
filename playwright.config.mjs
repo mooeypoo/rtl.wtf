@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 // Chromium runs everything. Firefox and WebKit (Safari's engine) run what differs between browsers.
 // WebKit needs extra system packages, so locally it's opt-in: ALL_BROWSERS=1 npm run test:browser
-const everywhere = /browsers\.spec\.js/
+const everywhere = /(browsers|playground)\.spec\.js/
 const all = process.env.CI || process.env.ALL_BROWSERS
 
 export default defineConfig({
