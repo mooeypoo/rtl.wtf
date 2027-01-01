@@ -32,21 +32,19 @@ for (const dir of dirs) {
       expect(await leftOf(hebrew, '?')).toBeGreaterThan(await leftOf(hebrew, 'לאן'))
     })
 
-    test('isolation puts the words back in order', async ({ page }) => {
-      const demo = page.locator('#isolation'), line = demo.locator('.line')
-      // First letters, in reading order. Without isolation the two Hebrew words trade places on ltr.wtf.
-      const order = async () => {
-        const at = []
-        for (const word of ['Test', 'String', 'עברית', 'אנגלית']) at.push(await leftOf(line, word))
-        return dir === 'rtl' ? at.map(x => -x) : at
-      }
-      const sorted = list => [...list].sort((a, b) => a - b)
-      const before = await order()
-      expect(before).not.toEqual(sorted(before))
+    test('isolation puts the numbers back where they belong', async ({ page }) => {
+      const demo = page.locator('#isolation'), [latin, reviews, message] = await demo.locator('li').all()
+      // The plain English line is fine either way.
+      const plain = async () => await leftOf(latin, 'Blue') < await leftOf(latin, '3')
+      expect(await plain()).toBe(true)
+      expect(await leftOf(reviews, '3')).toBeLessThan(await leftOf(reviews, 'קפה'))
+      // Hebrew starts on the right, and so should a name that starts with a number.
+      expect(await leftOf(message, '123')).toBeLessThan(await leftOf(message, 'דנה'))
       await demo.getByRole('button', { name: 'Yes' }).click()
-      const after = await order()
-      expect(after).toEqual(sorted(after))
-      await expect(line.locator('bdi')).toHaveCount(4)
+      expect(await plain()).toBe(true)
+      expect(await leftOf(reviews, '3')).toBeGreaterThan(await leftOf(reviews, 'קפה'))
+      expect(await leftOf(message, '123')).toBeGreaterThan(await leftOf(message, 'דנה'))
+      await expect(demo.locator('li bdi')).toHaveCount(3)
     })
 
     test('the back arrow turns on the right-to-left site only', async ({ page }) => {
