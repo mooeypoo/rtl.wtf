@@ -26,7 +26,7 @@ Moriel: answer under each one, next to **Answer**. Our suggestion is what we'd d
 **Answer (2026-12-31):** rtl.wtf runs `npm run build:rtl` and ltr.wtf runs `npm run build:ltr`, both from this repo. The new setup keeps those commands, and the rest is now in `netlify.toml`.
 
 **C2. What are the two sites called inside Netlify, and are deploy previews on?** Past pull requests show no sign of previews. With the names, the flip on a preview opens the other site's preview.
-**Answer (2026-12-31):** `rtlwtf` and `ltrwtf`, now in `sites/rtl-wtf/twin.mjs`. Whether previews are on shows with the first pull request.
+**Answer (2026-12-31):** `rtlwtf` and `ltrwtf`, now in `sites/rtl-wtf/twin.mjs`. Previews are on for both.
 
 ## Before M2
 

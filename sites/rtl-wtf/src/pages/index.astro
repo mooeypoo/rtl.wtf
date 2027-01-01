@@ -56,23 +56,23 @@ import '../styles/home.css'
       <section class="demo blue fill" id="isolation">
         <h3>Words that won't stay in line</h3>
         <p>Follow the numbers. Each word brings its own direction, and it leaks into its neighbors.</p>
-        <Isolation client:visible />
+        <Isolation client:visible={{ rootMargin: '600px' }} />
         <a href="/explained/tools/multistringisolation.html">Play with isolation</a>
       </section>
       <section class="demo gold fill" id="mirror-or-not">
         <h3>Mirror it, or not?</h3>
         <p>The page flips. Should this flip with it?</p>
-        <MirrorOrNot client:visible />
+        <MirrorOrNot client:visible={{ rootMargin: '600px' }} />
       </section>
       <section class="demo pink fill" id="text-box">
         <h3>The text box that won't turn around</h3>
-        <TextBox client:visible />
+        <TextBox client:visible={{ rootMargin: '600px' }} />
         <a href="/explained/bidiintro.html">Try more text boxes</a>
       </section>
       <section class="demo dark" id="chat">
         <h3>Your AI assistant, in Hebrew</h3>
         <p>A pretend chat. The same answer, shown two ways.</p>
-        <Chat client:visible />
+        <Chat client:visible={{ rootMargin: '600px' }} />
       </section>
     </div>
   </section>

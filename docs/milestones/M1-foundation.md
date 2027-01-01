@@ -1,6 +1,6 @@
 # M1: Foundation
 
-**Status:** built and passing its checks. Waiting for a deploy preview and Moriel's look. Started 2026-12-31.
+**Status:** built, passing its checks, and on preview in [pull request 39](https://github.com/mooeypoo/rtl.wtf/pull/39). Waiting for Moriel's look. Started 2026-12-31.
 
 **Goal:** a real but nearly empty rtl.wtf and ltr.wtf, home page included, that the old pages can move into.
 
@@ -20,8 +20,9 @@
 - [x] 404 page, icons, share images, canonical links, one sitemap
 - [x] No axe violations, everything works by keyboard, no physical CSS
 - [ ] Listened to with a screen reader
-- [ ] Checked in Safari's engine. It runs on GitHub with the first pull request; this computer lacks the system packages for it
-- [ ] Deploy preview links for both sites, seen by Moriel
+- [x] Checked in Safari's engine. That runs on GitHub, because this computer lacks the system packages for it
+- [x] Deploy previews: [rtl.wtf](https://deploy-preview-39--rtlwtf.netlify.app) and [ltr.wtf](https://deploy-preview-39--ltrwtf.netlify.app), flipping between each other
+- [ ] Seen by Moriel
 
 ## How it works
 
@@ -29,6 +30,12 @@
 - **Old section links:** VuePress and Astro name headings differently, so `markdown.mjs` keeps the VuePress rule.
 - **Not moved yet:** `tests/pages.js` lists the old pages that links may still point to. M2 empties it.
 - **Security policy:** pages can only load from our own site. Inline `style="…"` is blocked too, so use a class. Code highlighting needs Prism instead of Astro's default, if M2 wants it.
+
+## Learned from the first preview
+
+- Netlify shortens `.html` in links between pages, as it does on the live sites today. The canonical address keeps `.html`.
+- Netlify's feedback toolbar covered the flip bar on previews, so we hide it there.
+- Mixed-case talk addresses can't be checked until the talks move, in M2.
 
 ## Different from the mockup
 
