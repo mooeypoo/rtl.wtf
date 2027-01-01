@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RTL family design directions</title>
+<meta name="claude:search" content="Round two of a clickable home page mockup for RTL:WTF and LTR:WTF, in gold, pink and blue on dark plum. A reviewer flips the whole page between reading directions, compares a floating flip button with a fixed bar, and plays with four small text-direction demos. Also known as a design mockup or prototype.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: Anybody; font-weight: 100 900; font-stretch: 50% 150%; src: url(Anybody.woff2) format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; src: url(FamiljenGrotesk.woff2) format("woff2"); }
+@font-face { font-family: "Noto Sans Hebrew"; font-weight: 100 900; src: url(NotoSansHebrew.woff2) format("woff2"); unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+:root {
+  color-scheme: dark;
+  --bg: #1c0a20; --bg-2: #2a0f31; --card: #2e1336; --card-2: #22102a; --deep: #170818; --line-strong: #9466a0;
+  --ink: #fbf2fb; --soft: #ecd9ef; --mute: #cdb1d2;
+  --primary: #ff5fa8; --secondary: #ffc83d; --accent: #7fd8ff; --on: #111;
+  --display: Anybody, "Noto Sans Hebrew", system-ui, sans-serif;
+  --text: "Familjen Grotesk", "Noto Sans Hebrew", system-ui, sans-serif;
+  --code: ui-monospace, "JetBrains Mono", Consolas, monospace;
+  --pad: clamp(18px, 4.4vw, 72px);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 var(--text); overflow-x: clip; }
+h1, h2, h3, p, figure, fieldset { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 80%; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.4vw, 3.9rem); }
+h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+a { color: var(--primary); text-underline-offset: .18em; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.fill { color: var(--on); } .fill a { color: inherit; } .fill :focus-visible { outline-color: var(--on); }
+.gold { background: var(--secondary); } .pink { background: var(--primary); } .blue { background: var(--accent); }
+
+/* The review bar belongs to the mockup, not to the design. */
+.review { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px var(--pad); background: #0c0c0c; color: #eee; }
+.review button { min-height: 44px; padding: 0 14px; border: 1px solid #8a8a8a; border-radius: 6px; background: none; cursor: pointer; }
+.review button[aria-pressed=true] { background: #eee; color: #111; }
+.review a { color: #eee; margin-inline-start: auto; }
+
+.screen { overflow-x: clip; }
+.screen[dir=rtl] { --s: -1; } .screen[dir=ltr] { --s: 1; }
+.strip { display: flex; flex-wrap: wrap; gap: 0 26px; padding: 0 var(--pad); background: var(--deep); font-size: .98rem; }
+.strip a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; color: var(--soft); text-decoration: none; }
+.strip a:hover, .head nav a:hover { text-decoration: underline; }
+.strip a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px var(--primary); }
+.strip .by { margin-inline-start: auto; }
+.head { display: flex; flex-wrap: wrap; gap: 10px 30px; align-items: center; padding: 18px var(--pad); }
+.head nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-inline-start: auto; }
+.head nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
+.small { color: var(--mute); font-size: .95rem; }
+
+/* Wordmark: pink reads right-to-left, blue reads left-to-right, the colon is the hinge */
+.wm { display: inline-flex; font: 800 1.7rem/1 var(--display); color: var(--on); }
+.wm b { padding: .3em .44em; font-weight: inherit; }
+.wm i { position: relative; width: .36em; margin-block: -5px; background: var(--secondary); color: transparent; overflow: hidden; }
+.wm i::before, .wm i::after { content: ""; position: absolute; inset-inline-start: .08em; inset-block-start: 26%; width: .2em; height: .2em; border-radius: 50%; background: var(--on); }
+.wm i::after { inset-block-start: 62%; }
+.wm b:last-child { transform-origin: 0 0; transform: skewY(7deg); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 64px); align-items: center; padding: clamp(28px, 4vw, 60px) var(--pad); }
+.hero figure { perspective: 1100px; }
+.hero h1 { font-size: clamp(3.3rem, 8.6vw, 8.6rem); font-stretch: 75%; line-height: .9; }
+.lead { max-width: 32ch; margin-block-start: 1.2rem; font-size: clamp(1.2rem, 1.8vw, 1.5rem); text-wrap: balance; }
+.door { position: relative; border: clamp(10px, 1.2vw, 18px) solid var(--primary); border-inline-start-width: clamp(26px, 3vw, 44px); transform-origin: calc(50% - 50% * var(--s)) 50%; transform: rotateY(calc(var(--s) * 14deg)); transition: transform .5s; }
+.door:hover { transform: none; }
+.door img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 52% 20%; }
+.door::before, .door::after { content: ""; position: absolute; inset-inline-start: calc(clamp(26px, 3vw, 44px) * -.72); width: clamp(12px, 1.35vw, 19px); aspect-ratio: 1; border-radius: 50%; background: var(--on); inset-block-start: 20%; }
+.door::after { inset-block-start: 74%; }
+.credit { margin-block-start: 12px; font-size: .88rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 1.6rem; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.4rem; border: 2px solid var(--on); border-radius: 99px; background: none; color: var(--on); font-weight: 700; font-size: 1.08rem; text-decoration: none; cursor: pointer; }
+.hero .btn.main { background: var(--on); color: #fff; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 6vw, 100px); padding: clamp(52px, 7vw, 110px) var(--pad); }
+.about div { display: grid; gap: 1rem; max-width: 58ch; font-size: 1.2rem; }
+
+.intro { padding: clamp(44px, 6vw, 84px) var(--pad) 32px; background: var(--bg-2); }
+.intro p { margin-block-start: .8rem; max-width: 55ch; }
+.demos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.demo { display: flex; flex-direction: column; gap: 16px; align-items: start; padding: clamp(28px, 4vw, 60px) var(--pad); }
+.demo:nth-child(1), .demo:nth-child(4) { grid-column: span 7; } .demo:nth-child(2), .demo:nth-child(3) { grid-column: span 5; }
+.demo > p { max-width: 46ch; } .demo > a { margin-block-start: auto; font-weight: 700; }
+.line { align-self: stretch; padding: 16px 0; font-weight: 700; font-size: clamp(1.25rem, 2.7vw, 2.2rem); }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
+.pick legend { padding: 0 0 6px; }
+.pick button { min-height: 46px; padding: 0 16px; border: 2px solid currentColor; border-radius: 8px; background: none; font-weight: 700; cursor: pointer; }
+.pick button[aria-pressed=true] { background: var(--on); border-color: var(--on); color: #fff; }
+.dark .pick button { border-color: var(--line-strong); } .dark .pick button[aria-pressed=true] { background: var(--ink); color: var(--on); }
+.demo label { font-weight: 700; } .demo input { align-self: stretch; width: 100%; min-height: 60px; padding: 0 16px; border: 2px solid var(--on); border-radius: 8px; background: #fff; color: #111; font-size: 1.3rem; }
+.icon { display: flex; gap: 22px; align-items: center; } .icon svg { width: clamp(84px, 9vw, 120px); height: auto; fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.icon p { font-weight: 700; font-size: 1.25rem; } .answer { min-height: 3.1em; }
+.chat { align-self: stretch; display: grid; gap: 10px; } .chat p { max-width: 90%; padding: 14px 18px; border-radius: 14px; }
+.chat .me { justify-self: end; background: var(--accent); color: var(--on); } .chat .ai { justify-self: stretch; max-width: none; min-height: 5.2em; background: var(--card-2); font-size: 1.15rem; }
+.chat code { font: 400 .92em var(--code); color: var(--secondary); }
+
+.wild { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 80px); align-items: center; padding: clamp(48px, 7vw, 100px) var(--pad); }
+.wild img { display: block; width: 100%; height: auto; } .wild p { margin-block-start: 1rem; max-width: 44ch; }
+.next { display: grid; grid-template-columns: 1fr 1fr; } .next > div { padding: clamp(36px, 5vw, 72px) var(--pad); } .next p { margin-block: .8rem 1.2rem; max-width: 42ch; } .next a { font-weight: 700; }
+.under { background: var(--card); }
+.foot { padding: 28px var(--pad) 110px; background: var(--deep); color: var(--soft); }
+
+/* The flip, always within reach */
+.flip { position: fixed; z-index: 5; inset-block-end: 18px; inset-inline-end: 18px; display: flex; align-items: stretch; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--on); color: #fff; font-weight: 700; font-size: 1.05rem; cursor: pointer; box-shadow: 0 0 0 2px #fff, 0 6px 24px #0009; }
+.flip:focus-visible { outline: 3px solid var(--secondary); outline-offset: 5px; }
+.flip i { position: relative; width: 20px; background: var(--secondary); } .flip i::before, .flip i::after { content: ""; position: absolute; inset-inline-start: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--on); inset-block-start: 14px; } .flip i::after { inset-block-start: auto; inset-block-end: 14px; }
+.flip span { display: flex; align-items: center; min-height: 54px; padding: 0 18px; }
+.flip:hover span { text-decoration: underline; }
+[data-flip-style=bar] .flip { inset-inline: 0; inset-block-end: 0; justify-content: center; border-radius: 0; box-shadow: 0 -2px #fff; background: var(--on); } 
+.flip .long { display: none; } [data-flip-style=bar] .flip .long { display: flex; } [data-flip-style=bar] .flip .short { display: none; }
+
+@media (max-width: 820px) {
+  .hero, .about, .wild, .next { grid-template-columns: minmax(0, 1fr); }
+  .demo:nth-child(n) { grid-column: 1 / -1; }
+  .strip { gap: 0 18px; } .strip .by, .head nav { margin: 0; }
+  .door { width: min(100%, 340px); } .review a { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="review" aria-label="Mockup controls">
+  <span>Round 2. Flip control:</span>
+  <button type="button" data-style="float">Floating button</button>
+  <button type="button" data-style="bar">Fixed bar</button>
+  <a href="round-1.html">See round 1</a>
+</section>
+
+<div class="screen" id="screen" dir="rtl" data-flip-style="float">
+  <nav class="strip" aria-label="The RTL family">
+    <a href="#" aria-current="true"><span><span class="here">RTL:WTF</span> — understand</span></a>
+    <a href="#">RTL:WORKS — fix</a>
+    <a class="by" href="https://moriel.tech">by Moriel <span class="arr">→</span></a>
+  </nav>
+  <header class="head">
+    <span class="wm" dir="ltr" id="wm"></span>
+    <span class="small">a <a href="https://moriel.tech">Moriel</a> project</span>
+    <nav aria-label="Main"><a href="#">Understand</a><a href="#">In the wild</a><a href="#">Talks</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero gold fill">
+      <div>
+        <h1>Where did that question mark go?</h1>
+        <p class="lead">Feel why right-to-left breaks, and understand it.</p>
+        <div class="actions"><a class="btn main" href="#about">What is this?</a><button class="btn" type="button" data-flip id="heroflip"></button></div>
+      </div>
+      <figure>
+        <div class="door"><img src="cat.jpg" alt="An angry cat that looks like a tiger"></div>
+        <figcaption class="credit">Cat: <a href="https://commons.wikimedia.org/wiki/File:Angry_tiger.jpg">Guyon Morée</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, cropped</figcaption>
+      </figure>
+    </section>
+
+    <section class="about" id="about" tabindex="-1">
+      <h2>What is this website??</h2>
+      <div>
+        <p>It's one site that faces two ways. On rtl.wtf everything starts from the right, the way it does for people who read Hebrew, Arabic, Persian or Urdu. On ltr.wtf, the same pages face left-to-right.</p>
+        <p>My first language is Hebrew. When I started out as a developer, I was surprised by how deep right-to-left support goes, and by how poorly it's often done. So I built a place where you can feel it.</p>
+        <p><a href="#">The longer story</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="try">
+      <div class="intro"><h2 id="try">Go on, break something</h2><p>Four small things that go wrong every day when two directions meet.</p></div>
+      <div class="demos">
+        <section class="demo blue fill">
+          <h3>Words that won't stay in line</h3>
+          <p>Follow the numbers. Each word brings its own direction, and it leaks into its neighbors.</p>
+          <p class="line" id="iso"></p>
+          <fieldset class="pick"><legend>Keep each word separate with <bdi><code>&lt;bdi&gt;</code></bdi>?</legend><button type="button" data-iso="0">No</button><button type="button" data-iso="1">Yes</button></fieldset>
+          <a href="#">Play with isolation</a>
+        </section>
+        <section class="demo gold fill">
+          <h3>Mirror it, or not?</h3>
+          <p>The page flips. Should this flip with it?</p>
+          <div class="icon"><svg viewBox="0 0 100 100" aria-hidden="true" id="art"></svg><p id="thing"></p></div>
+          <fieldset class="pick"><legend>Your answer</legend><button type="button" data-guess="1">Flip it</button><button type="button" data-guess="0">Leave it</button></fieldset>
+          <p class="answer" id="answer" aria-live="polite"></p>
+          <a href="#">Take the whole quiz</a>
+        </section>
+        <section class="demo pink fill">
+          <h3>The text box that won't turn around</h3>
+          <label for="field">Watch the final period, or type your own</label>
+          <input id="field" value="ניפגש ב09:35 בחוף הים." autocomplete="off">
+          <fieldset class="pick"><legend>Text box direction</legend><button type="button" data-dir="ltr">ltr</button><button type="button" data-dir="rtl">rtl</button><button type="button" data-dir="auto">auto</button></fieldset>
+          <a href="#">Try more text boxes</a>
+        </section>
+        <section class="demo dark" style="background:var(--card)">
+          <h3>Your AI assistant, in Hebrew</h3>
+          <p>A pretend chat. The same answer, shown two ways.</p>
+          <div class="chat"><p class="me" dir="rtl" lang="he">איך מתקינים את זה?</p><p class="ai" id="ai" lang="he"></p></div>
+          <fieldset class="pick"><legend>How the chat shows the answer</legend><button type="button" data-chat="0">Like many chats do</button><button type="button" data-chat="1">With direction handled</button></fieldset>
+          <a href="#">See what went wrong</a>
+        </section>
+      </div>
+    </section>
+
+    <section class="wild">
+      <figure><img src="ticket.jpg" alt="A printed ticket in Hebrew that says: entry from age one year to 41"><figcaption class="credit small">Photo shared by Amir Aharoni</figcaption></figure>
+      <div><h2>Kids aged 1 to 41 welcome</h2><p>A real ticket from an amusement park in Israel. It was meant to say 14, but the printer got the direction wrong.</p><p><a href="#">More from the wild</a></p></div>
+    </section>
+
+    <section class="next">
+      <div class="blue fill"><h3>Ready to fix it?</h3><p>Tools to find and fix RTL and bidi problems: in your site, your code and your AI agent.</p><a href="#">Go to rtl.works</a></div>
+      <div class="under"><h3>The assumption underneath</h3><p>That everyone starts reading from the same side you do.</p><a href="https://moriel.tech">More assumptions software makes about people</a></div>
+    </section>
+  </main>
+  <footer class="foot">Made by Moriel Schottlender: human-centered software engineering. <a href="https://moriel.tech">RTL is just one of the assumptions software makes about people <span class="arr">→</span></a></footer>
+  <button class="flip" type="button" data-flip><i></i><span class="short" id="fs"></span><span class="long" id="fl"></span></button>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id), s = $('screen'), all = q => document.querySelectorAll(q)
+  const press = (q, on) => all(q).forEach(b => b.setAttribute('aria-pressed', on(b)))
+  const draw = () => {
+    const rtl = s.dir === 'rtl', me = rtl ? 'RTL' : 'LTR', other = rtl ? 'LTR' : 'RTL'
+    $('wm').innerHTML = `<b class="${rtl ? 'pink' : 'blue'}">${me}</b><i>:</i><b class="${rtl ? 'blue' : 'pink'}">WTF</b>`
+    document.querySelector('.here').textContent = me + ':WTF'
+    const say = rtl ? 'This breaks my brain. Flip it!' : 'I\'m brave. Show me RTL!'
+    $('heroflip').textContent = say; $('fl').textContent = say; $('fs').textContent = `Flip to ${other}`
+    all('.arr').forEach(a => { a.textContent = rtl ? '←' : '→' })
+    press('[data-style]', b => b.dataset.style === s.dataset.flipStyle)
+  }
+  const words = ['1. Test', '2. String', '3. עברית', '4. אנגלית']
+  const iso = on => {
+    $('iso').textContent = ''
+    words.forEach((w, i) => { const e = document.createElement(on ? 'bdi' : 'span'); e.textContent = w; $('iso').append(i ? ', ' : '', e) })
+    press('[data-iso]', b => +b.dataset.iso === +on)
+  }
+  const things = [
+    ['A back arrow', '<path d="M88 50H14M44 18 12 50l32 32"/>', 1, 'Flip it. Back is where you came from, and that side changes.'],
+    ['A play button', '<path d="M28 14v72l58-36z"/>', 0, 'Leave it. It shows playback, not reading direction.'],
+    ['A clock', '<circle cx="50" cy="50" r="40"/><path d="M50 26v24l17 11"/>', 0, 'Leave it. Clocks run clockwise everywhere.']
+  ]
+  let n = 0, timer = 0, done = 0
+  const ask = () => { $('thing').textContent = things[n][0]; $('art').innerHTML = things[n][1]; $('art').style.transform = ''; press('[data-guess]', () => false) }
+  const guess = g => {
+    if (done) { done = 0; n = (n + 1) % things.length; ask(); $('answer').textContent = ''; label(); return }
+    const [, , a, why] = things[n]; $('answer').textContent = (g === a ? 'Yes. ' : 'Not this time. ') + why
+    press('[data-guess]', b => +b.dataset.guess === g); if (a) $('art').style.transform = s.dir === 'rtl' ? 'scaleX(-1)' : ''
+    done = 1; label()
+  }
+  const label = () => { const [a, b] = all('[data-guess]'); a.textContent = done ? 'Next one' : 'Flip it'; b.hidden = !!done; if (done) a.setAttribute('aria-pressed', 'false') }
+  const field = d => { $('field').dir = d; press('[data-dir]', b => b.dataset.dir === d) }
+  const reply = ['כדי להתקין, הריצו ', ['npm install'], ' ואז פתחו את ', ['index.html'], '. זהו!']
+  const chat = on => {
+    clearInterval(timer); const out = $('ai'); out.dir = on ? 'auto' : 'ltr'; out.textContent = ''
+    const bits = []; for (const p of reply) { const code = Array.isArray(p), t = code ? p[0] : p, e = document.createElement(code ? 'code' : 'span'); if (code && on) { e.dir = 'ltr'; e.style.unicodeBidi = 'isolate' } out.append(e); for (const c of t) bits.push([e, c]) }
+    const put = () => { const b = bits.shift(); if (b) b[0].textContent += b[1]; else clearInterval(timer) }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || chat.first !== false) { while (bits.length) put() } else timer = setInterval(put, 35)
+    chat.first = false; press('[data-chat]', b => +b.dataset.chat === +on)
+  }
+  const hash = () => { const h = location.hash.slice(1); if (h === 'ltr' || h === 'rtl') s.dir = h; draw() }
+  addEventListener('click', e => {
+    const b = e.target.closest('button, a[href="#"]'); if (!b) return
+    const d = b.dataset
+    if (b.matches('a')) e.preventDefault()
+    else if ('flip' in d) { const y = scrollY; s.dir = s.dir === 'rtl' ? 'ltr' : 'rtl'; draw(); scrollTo(0, y); history.replaceState(null, '', '#' + s.dir) }
+    else if (d.style) { s.dataset.flipStyle = d.style; draw() }
+    else if (d.iso) iso(+d.iso)
+    else if (d.guess) guess(+d.guess)
+    else if (d.dir) field(d.dir)
+    else if (d.chat) chat(+d.chat)
+  })
+  addEventListener('hashchange', hash)
+  hash(); iso(0); ask(); field('ltr'); chat(0)
+}
+</script>
+</body>
+</html>

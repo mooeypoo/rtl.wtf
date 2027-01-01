@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hebrew, Arabic and Farsi type</title>
+<meta name="claude:search" content="Type samples in Hebrew, Arabic and Farsi beside the English brand fonts for RTL:WTF: headlines, body text, mixed sentences, bold, code and text boxes. Used to check that the scripts match in size and weight.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+.spec { padding: clamp(28px, 4vw, 56px) var(--pad); border-block-start: 1px solid var(--line-strong); }
+.spec h2 { font-size: 1.5rem; color: var(--mute); } .spec > * + * { margin-block-start: 1rem; }
+.big { font: 800 clamp(2.4rem, 6.6vw, 6rem)/1.2 var(--display); font-stretch: 75%; } .body { max-width: 62ch; font-size: 1.3125rem; line-height: 1.65; }
+.spec label { display: block; font-weight: 700; } .spec input { width: min(100%, 30rem); min-height: 56px; margin-block-start: 8px; padding: 0 16px; border: 2px solid var(--line-strong); border-radius: 8px; background: #fff; color: #111; font-size: 1.3rem; }
+</style>
+</head>
+<body>
+<section class="review" aria-label="Mockup controls">
+  <span>Round 3:</span>
+  <a href="index.html">Home page</a>
+  <a href="article.html">Article page</a>
+  <a href="fonts.html" aria-current="page">Hebrew, Arabic and Farsi</a>
+</section>
+<main id="screen">
+    <section class="spec"><h1 class="big">Where did that question mark go?</h1><p class="body">The brand fonts have no Hebrew, Arabic or Farsi letters, so matching fonts step in. The Hebrew, Arabic and Farsi sentences here are drafts, and a native reader should check them.</p></section>
+    <section class="spec"><h2>Hebrew</h2>
+      <p class="big" lang="he" dir="rtl">לאן הלך סימן השאלה?</p>
+      <p class="body" lang="he" dir="rtl">אני כותבת קוד ב-JavaScript כבר 20 שנה, ועדיין הנקודה בורחת לי.</p>
+      <p class="body" dir="ltr">In an English sentence: <bdi lang="he">לאן הלך סימן השאלה?</bdi> Same size, same weight.</p>
+      <p class="body" lang="he" dir="rtl"><strong>לאן הלך סימן השאלה?</strong> <code dir="ltr">npm install</code></p>
+      <label for="he">In a text box</label><input id="he" dir="auto" lang="he" value="לאן הלך סימן השאלה?">
+    </section>
+    <section class="spec"><h2>Arabic</h2>
+      <p class="big" lang="ar" dir="rtl">أين ذهبت علامة الاستفهام؟</p>
+      <p class="body" lang="ar" dir="rtl">أكتب الكود بلغة JavaScript منذ ٢٠ سنة، وما زالت النقطة تهرب مني.</p>
+      <p class="body" dir="ltr">In an English sentence: <bdi lang="ar">أين ذهبت علامة الاستفهام؟</bdi> Same size, same weight.</p>
+      <p class="body" lang="ar" dir="rtl"><strong>أين ذهبت علامة الاستفهام؟</strong> <code dir="ltr">npm install</code></p>
+      <label for="ar">In a text box</label><input id="ar" dir="auto" lang="ar" value="أين ذهبت علامة الاستفهام؟">
+    </section>
+    <section class="spec"><h2>Farsi</h2>
+      <p class="big" lang="fa" dir="rtl">علامت سؤال کجا رفت؟</p>
+      <p class="body" lang="fa" dir="rtl">من ۲۰ سال است که با JavaScript کد می‌نویسم و هنوز نمی‌دانم نقطه کجا می‌رود.</p>
+      <p class="body" dir="ltr">In an English sentence: <bdi lang="fa">علامت سؤال کجا رفت؟</bdi> Same size, same weight.</p>
+      <p class="body" lang="fa" dir="rtl"><strong>علامت سؤال کجا رفت؟</strong> <code dir="ltr">npm install</code></p>
+      <label for="fa">In a text box</label><input id="fa" dir="auto" lang="fa" value="علامت سؤال کجا رفت؟">
+    </section>
+</main>
+</body>
+</html>
