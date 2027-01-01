@@ -24,6 +24,8 @@ const { href, text } = Astro.props
     if (!link) return
     const url = new URL(link.href)
     url.hash = reading()
+    // A page can take something along, by changing this address. Not for a right click, so it's never in a copied link.
+    if (!(e instanceof PointerEvent && e.button === 2)) dispatchEvent(new CustomEvent('flip', { detail: url }))
     link.href = url.href
   }
   // pointerdown covers opening in a new tab, click covers the keyboard.

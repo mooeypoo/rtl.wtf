@@ -137,19 +137,6 @@ test('GIFs stay still when the system asks for less motion, until played', async
   await expect(src(first)).toHaveAttribute('src', still)
 })
 
-test('the isolation tool wraps and isolates each field', async ({ page }) => {
-  await page.goto(`${origins.ltr}/explained/tools/multistringisolation.html`)
-  await wake(page)
-  const shown = page.locator('[data-result=tags]')
-  await expect(shown.locator('bdi')).toHaveCount(1)
-  await page.getByRole('checkbox', { name: 'Wrap with <bdi>' }).first().check()
-  await expect(shown.locator('bdi')).toHaveCount(2)
-  await page.getByRole('textbox').first().fill('שלום')
-  await page.getByRole('checkbox', { name: 'Wrap with parentheses' }).first().check()
-  await expect(shown).toContainText('(שלום)')
-  await expect(page.getByText('<bdi>(field1)</bdi>')).toBeVisible()
-})
-
 test('the chat types its answer when motion is fine', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'no-preference' })
   const page = await context.newPage()

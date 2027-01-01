@@ -11,7 +11,7 @@ Every address that works today, checked on both live domains on 2026-12-31. All 
 | `/explained/` | `explained/README.md` | Keep, refreshed as Resources | ☑ |
 | `/explained/bidiintro.html` | `explained/bidiintro.md` | Keep, with all 8 GIFs paused until played and all text boxes labelled | ☑ |
 | `/explained/rtlhistory.html` | Now `sites/rtl-wtf/src/content/explained/rtlhistory.md` | Keep | ☑ |
-| `/explained/tools/multistringisolation.html` | `explained/tools/multistringisolation.md` and two components | Keep, demo rebuilt. Grows into the playground in M4 | ☑ |
+| `/explained/tools/multistringisolation.html` | `explained/tools/multistringisolation.md` and two components | Redirects to `/play/isolation/`, which has the demo and the explanation | ☑ |
 | `/inthewild/` | `inthewild/README.md` | Keep | ☑ |
 | `/wild/mangled-subject-gmail/` | `_inthewild/2016-03-11-…` | Keep | ☑ |
 | `/wild/mixed-content-terminal/` | `_inthewild/2016-11-19-…` | Keep | ☑ |

@@ -16,7 +16,7 @@ test('every old address in the content inventory is a page or a redirect', () =>
 })
 
 test('every redirect leads to a page, or to the talks on moriel.tech', () => {
-  expect(redirects).toHaveLength(10)
+  expect(redirects).toHaveLength(12)
   expect(redirects.filter(r => !paths.includes(r.to))).toEqual([
     { from: '/talks/', to: 'https://moriel.tech/talks' },
     { from: '/talks/*', to: 'https://moriel.tech/talks/wait-tahw' },

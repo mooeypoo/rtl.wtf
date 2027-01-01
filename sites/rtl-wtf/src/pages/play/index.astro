@@ -1,0 +1,28 @@
+---
+import MixedText from '../../components/demos/MixedText.vue'
+import Playground from '../../layouts/Playground.astro'
+---
+<Playground
+  title="Play with mixed text"
+  description="Type Hebrew, English and numbers together, and see the order you typed next to the order on the screen."
+  intro="Put two directions in one line, and the browser decides what goes where. Type something, and see what it does."
+>
+  <MixedText client:load />
+  <noscript><p>The playground needs JavaScript.</p></noscript>
+  <div class="why">
+    <h2>What's going on?</h2>
+    <p>The text never changes. Letters know which way they go: Hebrew to the left, English to the right. Numbers and punctuation look at their neighbors, and at the direction of the box, to decide where to stand. That's why the same text can land in a different order in a different box.</p>
+    <p>The numbered pieces come from your own browser. This page asks it where it drew each letter.</p>
+    <p><strong>What you type stays in your browser.</strong> This page doesn't send it or save it anywhere. When you flip to the other site, your browser takes it along in a part of the address that it never sends, and the page clears it right away.</p>
+    <ul>
+      <li><a href="/c/bidi.neutral-characters/">Punctuation and numbers follow their neighbors</a>, and how to fix it</li>
+      <li><a href="/explained/bidiintro.html">What is BiDi?</a> The whole story</li>
+    </ul>
+  </div>
+  <div class="why">
+    <h2>So what can you do about it?</h2>
+    <p><strong>Ask for small pieces.</strong> Don't ask for a full sentence when you can ask for each part in its own input. For money, use a number input, and put the currency in a separate dropdown, or add it as text after. Then you decide what gets isolated, and which piece is <code>ltr</code>, <code>rtl</code> or <code>auto</code>.</p>
+    <p><strong>Expect people to mix languages.</strong> What they type isn't always in one language, and the result can depend on what the text starts with. Say someone writes a message in English and mentions a username in Hebrew. That's bidi, even if the person who wrote it only speaks English. <a href="/c/bidi.isolate-user-content/">Names and other user text need isolating</a>.</p>
+    <p><strong>Look for the least sucky way.</strong> Good HTML and CSS fix some of this, but some of it really depends on the context. Test with people who use right-to-left languages, then decide which tradeoffs work for them. Often "how do I fix this?" has no answer. "What's the least sucky way to do this?" usually does.</p>
+  </div>
+</Playground>

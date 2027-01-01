@@ -35,7 +35,8 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "base-uri 'self'",
-        "form-action 'self'",
+        // No page has a form that goes anywhere.
+        "form-action 'none'",
         "object-src 'none'",
       ],
     },

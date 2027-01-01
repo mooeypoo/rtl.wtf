@@ -5,6 +5,7 @@ import Isolation from '../../../components/demos/Isolation.vue'
 import MirrorOrNot from '../../../components/demos/MirrorOrNot.vue'
 import TextBox from '../../../components/demos/TextBox.vue'
 import { concepts } from '../../../concepts'
+import { topics } from '../../../play/topics'
 import { addressOf, wildPosts } from '../../../posts'
 import sizes from '../../../image-sizes.json'
 import Article from '../../../layouts/Article.astro'
@@ -38,6 +39,7 @@ const pictureOf = (path: string) => {
   return { src: light ?? path, width, height }
 }
 const stories = (await wildPosts()).filter(post => post.data.concepts.some(c => c.id === entry.id))
+const topic = topics.find(t => t.concept === entry.id)
 const seeIt = samples.length > 0 || photos.length > 0 || explorable
 const sections = [
   seeIt && ['see-it', 'See it'],
@@ -79,6 +81,8 @@ const name = Object.fromEntries(sections)
       {explorable === 'chat' && <Chat client:visible={{ rootMargin: '600px' }} />}
     </div>
   )}
+
+  {topic && <p><a href={topic.href}>Try it with your own text</a></p>}
 
   {fixes.length > 0 && <h2 id="fix">{name.fix}</h2>}
   {fixes.map(({ context, before, after, note }) => (

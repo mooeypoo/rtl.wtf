@@ -56,6 +56,15 @@ Round 2 shows the first four. The home page should hold about four, with the res
 
 To decide: which four go on the home page, and should they rotate?
 
+## Emoji (no date)
+
+Moriel asked to take a look at emoji. To find out:
+- Emoji have no direction of their own, so they move with their neighbors, like punctuation. The playground has one to try.
+- Some of them face a direction: a runner, a pointing hand, arrows, a speech bubble. Which should turn around on a right-to-left page, and can they?
+- Emoji made of several parts are joined by invisible characters. What happens to them next to Hebrew, or when someone deletes one letter at a time?
+- Do they look and land the same in every browser and on phones?
+- Where does it go: a playground topic, a problem page, or a part of "Not every icon should flip"?
+
 ## Explaining control characters (no date)
 
 A first draft told people to avoid Unicode's direction characters in HTML. Moriel: sometimes we do need them, so let's not tell people not to. The page was removed, to brainstorm first. The draft is in the history of pull request 45.
