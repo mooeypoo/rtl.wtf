@@ -1,6 +1,6 @@
 # M4: The playground
 
-**Status:** building, plan approved by Moriel. Mixed text is ready to try. Started 2027-01-01.
+**Status:** building, plan approved by Moriel. Mixed text and Isolation are ready to try. Started 2027-01-01.
 
 **Goal:** one place to play with mixed-direction text, one topic at a time, with ready-made Hebrew for people who can't type any.
 
@@ -27,6 +27,8 @@ They look like tabs, and each one is a page with its own address. So they can be
 | **Text boxes** | `/play/text-boxes/` | Fill in a comment, a phone number and an email, with each box left-to-right, right-to-left or auto | Let text boxes follow the person typing |
 | **Signing up** | `/play/sign-up/` | Try to register with their name | Isolate names and other user text |
 | **Signs and numbers** | `/play/signs/` | Read a Hebrew shop sign, say when it's closed, then change the dash and the spaces | Punctuation and numbers |
+
+**Every demo belongs here** (Moriel, 2027-01-01), so the playground feels like one section. The home page has three that aren't tabs yet. The text box becomes part of Text boxes. "Mirror it, or not?" and the AI chat get their own tabs in M5. The home page keeps its small versions, and links to the tabs.
 
 ### Mixed text
 
@@ -99,18 +101,20 @@ In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each 
 ## How it's built
 
 - [`play/order.ts`](../../sites/rtl-wtf/src/play/order.ts) asks the browser where it drew each character, and splits the text into pieces. The other topics use it too. Safari sometimes reports an extra, empty box for a letter at the edge of a piece, so only the widest box counts.
-- [`play/topics.ts`](../../sites/rtl-wtf/src/play/topics.ts) lists the tabs. A topic's problem page links to it on its own. Until Isolation moves in, its tab opens today's page.
+- [`play/topics.ts`](../../sites/rtl-wtf/src/play/topics.ts) lists the tabs. A topic's problem page links to it on its own.
 - "What's on the screen" sits right under the box, in the same size and on the same side as the text in it (Moriel, 2027-01-01). "The order you typed" is under that. **If the numbers line up, the text is fine. If they don't, it's mangled** (Moriel's rule). For that to be true in Hebrew too, this row starts from the right when most of the letters are Hebrew or Arabic. That's a guess about which language the sentence is in, and a short mixed text can fool it.
 - The page ends with Moriel's advice: ask for small pieces, expect mixed languages, and look for the least sucky way.
+- **Isolation counts as mangled** when any letter isn't where it would be with every piece in a `<bdi>`. The real sentence is colored by piece, so a piece that gets torn apart shows up in two places.
+- Every tab ends with a note that this breaks on both sites, and that a site doesn't have to be flipped to break (Moriel, 2027-01-01).
 - [`tests/playground.spec.js`](../../tests/playground.spec.js) has the order of 16 texts on both sites, and a test for each rule about what people type. It runs in all three browser engines.
 - Emoji get their own look later, see [topics for later](../later.md).
 
-**New Hebrew for Moriel to check:** `דנה כהן 4821 joined`, and the buttons שלום (hello), דנה (Dana, a name) and מה שלומך? (how are you?).
+**New Hebrew for Moriel to check:** `דנה כהן 4821 joined`, and the buttons שלום (hello), דנה (Dana, a name) and מה שלומך? (how are you?). In Isolation: במלאי (in stock).
 
 ## Order of work
 
 1. ☑ The playground page with its tabs, the ready-made texts, the safety rules and **Mixed text**.
-2. **Isolation**, and the redirect from the old page.
+2. ☑ **Isolation**, and the redirect from the old page.
 3. **Signing up**.
 4. **Text boxes**, then **Signs and numbers**, which covers [issue 7](https://github.com/mooeypoo/rtl.wtf/issues/7).
 5. Links from the home page, "What is BiDi?" and Resources.

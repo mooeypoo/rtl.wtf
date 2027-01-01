@@ -84,7 +84,13 @@ for (const dir of dirs) {
     }))
     expect(piece).toEqual(box)
     const gap = await page.evaluate(() => document.querySelector('.orders').getBoundingClientRect().top - document.querySelector('.play input').getBoundingClientRect().bottom)
-    expect(gap).toBe(0)
+    expect(gap).toBeCloseTo(0)
+    const starts = await page.evaluate(() => ['.play input', '.orders'].map((s) => {
+      const { paddingLeft, borderLeftWidth } = getComputedStyle(document.querySelector(s))
+      return parseFloat(paddingLeft) + parseFloat(borderLeftWidth)
+    }))
+    expect(starts[0], 'the text and the pieces start at the same place').toBe(starts[1])
+    await expect(page.locator('.play input')).toHaveCSS('border-bottom-left-radius', '0px')
   })
 }
 
@@ -132,8 +138,10 @@ test('hidden characters are counted and named, and stay in their box', async ({ 
   await expect(play.verdict).toContainText('There are 2 characters')
 })
 
-test('typed text is only text: nothing runs, is sent, or is saved', async ({ page, context }) => {
-  const play = await open(page)
+for (const path of ['/play/', '/play/isolation/']) test(`${path} typed text is only text: nothing runs, is sent, or is saved`, async ({ page, context }) => {
+  await page.goto(origins.ltr + path)
+  await wake(page)
+  const boxes = await page.getByRole('textbox').all()
   const sent = []
   page.on('request', r => sent.push(r.url()))
   page.on('dialog', d => sent.push(d.message()))
@@ -144,11 +152,15 @@ test('typed text is only text: nothing runs, is sent, or is saved', async ({ pag
     '{{constructor.constructor("window.ran=1")()}}',
     'javascript:window.ran=1',
   ]) {
-    await play.box.fill(bad)
-    await play.way('rtl')
-    await play.way('ltr')
-    await page.keyboard.press('Enter')
-    await play.box.press('Enter')
+    for (const box of boxes) {
+      await box.fill(bad)
+      await box.press('Enter')
+      await expect(box).toHaveAttribute('spellcheck', 'false')
+      await expect(box).toHaveAttribute('autocomplete', 'off')
+      await expect(box).toHaveAttribute('maxlength', '200')
+    }
+    for (const button of await page.locator('.play button[aria-pressed=false]').all()) await button.focus()
+    await expect(page.locator('.play')).toContainText(bad)
   }
   await page.waitForTimeout(1200)
   expect(await page.evaluate(() => window.ran)).toBeUndefined()
@@ -160,11 +172,11 @@ test('typed text is only text: nothing runs, is sent, or is saved', async ({ pag
 })
 
 test('a link can\'t fill the box', async ({ page }) => {
-  for (const extra of ['?text=hacked', '#hacked', '?q=hacked#text=hacked']) {
+  for (const extra of ['?text=hacked', '#hacked', 'isolation/?q=hacked#text=hacked']) {
     await page.goto(`${origins.ltr}/play/${extra}`)
     await wake(page)
     expect(await page.locator('main').innerText()).not.toContain('hacked')
-    await expect(page.getByRole('textbox')).not.toHaveValue(/hacked/)
+    for (const box of await page.getByRole('textbox').all()) await expect(box).not.toHaveValue(/hacked/)
   }
 })
 
@@ -205,4 +217,75 @@ test('pieces don\'t slide when the system asks for less motion', async ({ browse
     expect(await page.evaluate(() => window.slid) > 0, reducedMotion).toBe(moves)
     await context.close()
   }
+})
+
+const isolation = async (page, dir) => {
+  await page.goto(`${origins[dir]}/play/isolation/`)
+  await wake(page)
+  await page.evaluate(() => document.fonts.ready)
+  const result = name => page.locator('.results section').filter({ has: page.locator(`[data-result=${name}]`) })
+  return {
+    result,
+    says: async name => `${(await result(name).locator('.numbers b').allInnerTexts()).join(' ')} ${await result(name).locator('.verdict strong').innerText()}`,
+  }
+}
+
+// Each example, glued together. In tags, they're all fine.
+const glued = {
+  ltr: { 'Photos': '2 1 2 3 Mangled.', 'New user': '2 1 3 Mangled.', 'In stock': '1 2 3 Not mangled.', 'Long names': '1 2 3 Mangled.' },
+  rtl: { 'Photos': '1 2 3 2 Mangled.', 'New user': '1 2 3 Not mangled.', 'In stock': '2 1 3 Mangled.', 'Long names': '1 2 3 Not mangled.' },
+}
+for (const dir of dirs) {
+  test(`${dir}: isolation puts every piece back`, async ({ page }) => {
+    const { says } = await isolation(page, dir)
+    for (const [name, result] of Object.entries(glued[dir])) {
+      await page.getByRole('button', { name, exact: true }).click()
+      await expect.poll(() => says('glued'), name).toBe(result)
+      expect(await says('tagged'), name).toBe('1 2 3 Not mangled.')
+    }
+    // Without the tags, the second one is as bad as the first.
+    await page.getByRole('button', { name: 'Photos', exact: true }).click()
+    for (const box of await page.getByRole('checkbox', { name: 'Wrap with <bdi>' }).all()) await box.uncheck()
+    await expect.poll(() => says('tagged')).toBe(glued[dir].Photos)
+  })
+}
+
+test('the isolation tool wraps and isolates each piece', async ({ page }) => {
+  const { result } = await isolation(page, 'ltr')
+  const shown = result('tagged')
+  await page.getByRole('button', { name: 'Long names' }).click()
+  await expect(shown.locator('.shown bdi')).toHaveCount(3)
+  await expect(shown).toContainText('(עברית עם אנגלית (english parenthetical))')
+  await page.getByRole('checkbox', { name: 'Wrap with <bdi>' }).first().uncheck()
+  await expect(shown.locator('.shown bdi')).toHaveCount(2)
+  await page.getByRole('textbox').first().fill('שלום')
+  await page.getByRole('checkbox', { name: 'Wrap with parentheses' }).first().check()
+  await expect(shown.locator('.shown')).toContainText('(שלום)')
+  await expect(shown.locator('.source')).toHaveText('<span>(piece1)</span> <bdi>(piece2)</bdi> <bdi>piece3</bdi>')
+  await expect(result('glued').locator('.source')).toHaveText('(piece1) (piece2) piece3')
+})
+
+test('ready-made texts go to the piece you were in', async ({ page }) => {
+  await isolation(page, 'ltr')
+  const third = page.getByRole('textbox').nth(2)
+  await third.fill('')
+  await expect(page.getByText('Add some to piece 3')).toBeVisible()
+  await page.getByRole('button', { name: 'שלום hello' }).click()
+  await expect(third).toHaveValue('שלום')
+  await page.getByRole('button', { name: '2027' }).click()
+  await expect(third).toHaveValue('שלום 2027')
+})
+
+test('every topic has the same tabs, and the flip stays on the topic', async ({ page }) => {
+  await page.goto(`${origins.ltr}/play/`)
+  const tabs = page.getByRole('navigation', { name: 'Playground' })
+  const names = await tabs.getByRole('link').allInnerTexts()
+  for (const name of names) {
+    await tabs.getByRole('link', { name }).click()
+    await expect(tabs.locator('[aria-current=page]')).toHaveText(name)
+    expect(await tabs.getByRole('link').allInnerTexts()).toEqual(names)
+    await expect(page).toHaveURL(/\/play\//)
+  }
+  await page.locator('.flip').click()
+  await expect(page).toHaveURL(`${origins.rtl}/play/isolation/`)
 })

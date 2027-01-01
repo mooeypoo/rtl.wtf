@@ -65,6 +65,17 @@ from = "/request-a-talk/"
 to = "/contact/"
 status = 301
 
+# The isolation demo is part of the playground now.
+[[redirects]]
+from = "/explained/tools/multistringisolation.html"
+to = "/play/isolation/"
+status = 301
+
+[[redirects]]
+from = "/explained/tools/multistringisolation"
+to = "/play/isolation/"
+status = 301
+
 # The talks live on moriel.tech now.
 [[redirects]]
 from = "/talks/"
