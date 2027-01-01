@@ -36,11 +36,18 @@ Moriel shared the slides of an older talk, and they changed three things:
 
 - **Ranges.** The first draft called "14 - 1" broken. In Hebrew that's how a range is supposed to run; the trouble is that people see both orders. The page now says so, and the fix is a word instead of a dash.
 - **Calendars and charts.** The slides show real ones going each way, in Hebrew and Arabic. `layout.charts-and-timelines` became `layout.direction-of-time`. Our samples are drawn from scratch, because most of the pictures belong to other people.
+- **Photos.** The snack sign, the toy boxes and the mug are Moriel's own, and they're used with their OK. The parking signs aren't, so they're not here.
 - **Icons.** Undo, redo, article and quotation mark icons flip. Clocks don't.
+
+## Easier to find, 2027-01-01
+
+Moriel found the list too hard to get to. Now it's in the main menu, has its own section on the home page with all 15 links, and is at the end of every page. Each concept links to "What is BiDi?". "Understand" in the menu is now called "Resources", which is what that page is.
 
 ## Learned while writing
 
-Measured in Chromium and Firefox, 2027-01-01:
+- A Hebrew username that ends with a number looks the same with and without `<bdi>`. One that starts with a number doesn't.
+
+Measured in Chromium and Firefox, 2027-01-01.
 
 - After a Hebrew word, "1-14" keeps its order and "1 - 14" turns around. After an Arabic word, both turn around.
 - An empty `dir="auto"` box counts as left-to-right, even on a right-to-left page, so its hint sits on the left.

@@ -28,6 +28,14 @@
 .demo astro-island { display: contents; }
 
 
+.problems { padding: clamp(48px, 7vi, 100px) var(--pad); background: var(--bg-2); }
+.problems > p { margin-block-start: .8rem; max-inline-size: 55ch; }
+.problems > div { margin-block-start: 2.4rem; columns: 3 17rem; column-gap: clamp(28px, 4vi, 64px); }
+.problems section { margin-block-end: 2rem; break-inside: avoid; }
+.problems h3 { font-size: 1.5rem; }
+.problems ul { margin: .6rem 0 0; padding: 0; list-style: none; }
+.problems li a { display: inline-block; padding-block: 7px; color: var(--ink); font-size: 1.2rem; line-height: 1.35; }
+
 .wild { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vi, 80px); align-items: center; padding: clamp(48px, 7vi, 100px) var(--pad); }
 .wild img { display: block; inline-size: 100%; block-size: auto; }
 .wild p { margin-block-start: 1rem; max-inline-size: 44ch; }

@@ -46,6 +46,15 @@ samples:
     dir: rtl
     lang: he
     html: <p>סגור 06:00 עד 23:00</p>
+photos:
+  - src: /concepts/snack-hours.jpg
+    alt: 'A snack bar sign in Hebrew. The night deal says "between the hours 22:00-05:00", and the morning deal says "between the hours 06:00-10:00".'
+    caption: Night and morning snacks, with the hours from left to right. Read from the right, like the rest of the sign, the night deal starts at 5 in the morning.
+    credit: Moriel Schottlender
+  - src: /concepts/toy-ages.jpg
+    alt: Two toy boxes next to each other on a shelf. The one on the left says 6-36M, and the one on the right says 36-6 in Hebrew.
+    caption: Two toys for the same ages, 6 to 36 months. The left box was printed abroad, and the right one in Israel.
+    credit: Moriel Schottlender
 detection:
   level: partial
   human_questions:
@@ -75,4 +84,4 @@ Ranges are where this hurts. In Hebrew, a range is supposed to run from right to
 
 Arabic adds its own twist: after an Arabic word, the range turns around even without spaces.
 
-There's [a printed ticket for children aged 1 to 41](/wild/children-1-to-41/) to show for it. The whole story is in [the intro to the bidirectional algorithm](/explained/bidiintro.html).
+There's [a printed ticket for children aged 1 to 41](/wild/children-1-to-41/) to show for it.

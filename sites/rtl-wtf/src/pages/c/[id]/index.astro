@@ -5,6 +5,7 @@ import Isolation from '../../../components/demos/Isolation.vue'
 import MirrorOrNot from '../../../components/demos/MirrorOrNot.vue'
 import TextBox from '../../../components/demos/TextBox.vue'
 import { concepts } from '../../../concepts'
+import sizes from '../../../image-sizes.json'
 import Article from '../../../layouts/Article.astro'
 import '../../../styles/demos.css'
 import '../../../styles/samples.css'
@@ -17,7 +18,7 @@ export async function getStaticPaths() {
   }))
 }
 const { entry, related } = Astro.props
-const { title, summary, status, assumption, affects, samples, explorable, detection, fixes, agent_rule, lint, standards, sources } = entry.data
+const { title, summary, status, assumption, affects, samples, photos, explorable, detection, fixes, agent_rule, lint, standards, sources } = entry.data
 const { Content } = await render(entry)
 
 const demos = ['isolation', 'text-box', 'mirror-or-not', 'chat']
@@ -31,7 +32,11 @@ const findable = {
   runtime: 'A tool can find this, but only on a running page.',
   human: 'No tool can find this. It needs someone who looks.',
 }[detection.level]
-const seeIt = samples.length > 0 || explorable
+const pictureOf = (path: string) => {
+  const { light, width, height } = (sizes as Record<string, { light?: string, width: number, height: number }>)[path]!
+  return { src: light ?? path, width, height }
+}
+const seeIt = samples.length > 0 || photos.length > 0 || explorable
 const sections = [
   seeIt && ['see-it', 'See it'],
   ['who', 'Who runs into it'],
@@ -63,6 +68,13 @@ const name = Object.fromEntries(sections)
       ))}
     </div>
   )}
+  {photos.length > 0 && (
+    <div class="photos">
+      {photos.map(({ src, alt, caption, credit }) => (
+        <figure><img {...pictureOf(src)} alt={alt} loading="lazy" /><figcaption>{caption} <span>Photo: {credit}</span></figcaption></figure>
+      ))}
+    </div>
+  )}
   {explorable && (
     <div class="try dark">
       {explorable === 'isolation' && <Isolation client:visible={{ rootMargin: '600px' }} />}
@@ -77,6 +89,7 @@ const name = Object.fromEntries(sections)
 
   <h2 id="why">{name.why}</h2>
   <Content />
+  <p class="tip">Want to know how browsers decide which way text goes? Start with <a href="/explained/bidiintro.html">What is BiDi?</a></p>
 
   {fixes.length > 0 && <h2 id="fix">{name.fix}</h2>}
   {fixes.map(({ context, before, after, note }) => (

@@ -7,6 +7,16 @@
     "width": 640,
     "height": 480
   },
+  "/concepts/snack-hours.jpg": {
+    "width": 1152,
+    "height": 1330,
+    "light": "/concepts/snack-hours.webp"
+  },
+  "/concepts/toy-ages.jpg": {
+    "width": 1330,
+    "height": 690,
+    "light": "/concepts/toy-ages.webp"
+  },
   "/gifs/bill_ted_whoa.gif": {
     "width": 300,
     "height": 150,
@@ -89,6 +99,21 @@
   "/inthewild/mixed-content-terminal-sql_rtl_result-konsole.png": {
     "width": 1024,
     "height": 178
+  },
+  "/inthewild/tradition-mug-arabic.jpg": {
+    "width": 1200,
+    "height": 1060,
+    "light": "/inthewild/tradition-mug-arabic.webp"
+  },
+  "/inthewild/tradition-mug-front.jpg": {
+    "width": 1200,
+    "height": 1060,
+    "light": "/inthewild/tradition-mug-front.webp"
+  },
+  "/inthewild/tradition-mug-hebrew.jpg": {
+    "width": 1200,
+    "height": 1060,
+    "light": "/inthewild/tradition-mug-hebrew.webp"
   },
   "/talks/2015-11-02-Wikimedia.png": {
     "width": 890,

@@ -4,6 +4,7 @@ import Wordmark from '@rtl-works/ui/Wordmark.astro'
 import ticket from '../assets/ticket.jpg'
 import Cat from '../components/Cat.astro'
 import Next from '../components/Next.astro'
+import { conceptGroups } from '../concepts'
 import Chat from '../components/demos/Chat.vue'
 import Isolation from '../components/demos/Isolation.vue'
 import MirrorOrNot from '../components/demos/MirrorOrNot.vue'
@@ -12,6 +13,8 @@ import Base from '../layouts/Base.astro'
 import { description, isRtl, mark, twinUrl } from '../site'
 import '../styles/demos.css'
 import '../styles/home.css'
+
+const groups = await conceptGroups()
 ---
 <Base home>
   <section class="hero gold fill">
@@ -53,7 +56,7 @@ import '../styles/home.css'
   </section>
 
   <section id="break-something">
-    <div class="intro"><h2>Go on, break something</h2><p>Four small things that go wrong every day when two directions meet. <a href="/c/">See all the others</a></p></div>
+    <div class="intro"><h2>Go on, break something</h2><p>Four small things that go wrong every day when two directions meet.</p></div>
     <div class="demos">
       <section class="demo blue fill" id="isolation">
         <h3>Words that won't stay in line</h3>
@@ -80,6 +83,19 @@ import '../styles/home.css'
         <Chat client:visible={{ rootMargin: '600px' }} />
         <a href="/c/ai.chat-mixed-direction/">Why this happens, and the fix</a>
       </section>
+    </div>
+  </section>
+
+  <section class="problems" id="what-goes-wrong">
+    <h2>What goes wrong, and how to fix it</h2>
+    <p>One short page for each problem: what it looks like, why it happens, and what to do.</p>
+    <div>
+      {groups.map(({ title, concepts }) => (
+        <section>
+          <h3>{title}</h3>
+          <ul>{concepts.map(c => <li><a href={`/c/${c.id}/`}>{c.data.title}</a></li>)}</ul>
+        </section>
+      ))}
     </div>
   </section>
 

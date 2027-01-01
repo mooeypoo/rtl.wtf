@@ -321,6 +321,7 @@ _(Thanks MatmaRex for pointing out I should at least mention this difference)_
 
 ## Useful Links
 
+* [What goes wrong, and how to fix it](/c/): one short page for each problem
 * [Unicode Bidirectional Algorithm official report](http://www.unicode.org/reports/tr9/)
 * Blast from the 90s #1: [Hebrew/English web fonts for Windows 3.1](https://web.archive.org/web/20160816134741/http://www.rannet.com/help/fonts.html)
 * Blast from the 90s #2: [Tools to write and read Hebrew online](http://www.morim.com/tools.html)

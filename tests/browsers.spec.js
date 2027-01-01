@@ -202,6 +202,8 @@ for (const dir of dirs) {
     let at = await samples('bidi.isolate-user-content')
     expect(await drawn(at(0).locator('p').last())).toMatch(/^3 - .* reviews$/)
     expect(await drawn(at(1).locator('p').last())).toMatch(/- 3 reviews$/)
+    expect(await drawn(at(2))).toMatch(/^User 123 /)
+    expect(await drawn(at(3))).toMatch(/ 123 sent you a message$/)
 
     at = await samples('bidi.neutral-characters')
     expect(await drawn(at(0))).toMatch(/!$/)
