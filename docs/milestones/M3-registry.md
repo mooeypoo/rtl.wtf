@@ -1,6 +1,6 @@
 # M3: The concept registry
 
-**Status:** ready to publish, with all 14 concepts marked as drafts. Started 2027-01-01.
+**Status:** published 2027-01-01, with all 14 concepts marked as drafts.
 
 **Goal:** about 15 things that go wrong, each written once and used everywhere: a page on rtl.wtf, a line in `llms.txt`, and data for the tools to come.
 
@@ -77,4 +77,4 @@ Measured in Chromium and Firefox, 2027-01-01.
 
 ## Outcome
 
-To be written when it's published.
+Published 2027-01-01 with pull request 48. All 14 pages open on both sites, and the flip works between them. Still open: Moriel's approval of each page, the three claims without a source, and a screen reader.

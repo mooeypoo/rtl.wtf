@@ -2,8 +2,9 @@
 
 **Status (2027-01-01)**
 1. The new rtl.wtf and ltr.wtf are live. That was [M2](milestones/M2-content.md), and a few of its checks are still open.
-2. [M3](milestones/M3-registry.md), the concept pages, is ready to publish. Merging `m3` into `main` does it.
-3. Waiting on Moriel: approving each concept so it stops being a draft, and the questions marked "Before M3" and "Before M5".
+2. [M3](milestones/M3-registry.md), the concept pages, is live too. Its pages are drafts until Moriel approves each one.
+3. [M4](milestones/M4-explorables.md), things to play with, is planned and waiting for Moriel's OK.
+4. Waiting on Moriel: approving each concept so it stops being a draft, and the questions marked "Before M3", "Before M4" and "Before M5".
 
 | File | What's in it |
 |---|---|
