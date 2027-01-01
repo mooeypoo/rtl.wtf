@@ -65,13 +65,17 @@ Neutral types are the funn'est. Neutral characters are character types that can 
 
 According to the Unicode bidirectionality algorithm specifications, [neutral types resolve their directionality according to the surrounding text](http://www.unicode.org/reports/tr9/#Resolving_Neutral_Types).
 
-### Implicit Level Types: When what you type is not quite what you get
+<a name="implicit-level-types-when-what-you-type-is-not-quite-what-you-get"></a>
+
+### Mirrored characters: When what you type is not quite what you get
 
 So we have strong types, weak types and neutral types, but that's not where our directionality double-take ends. In fact, the real doozies are characters that are resolved differently (as in, they take literally different shapes) in either RTL or LTR.
 
 Yes, you read that right, they actually literally and quite visibly look different when written inside an LTR string versus inside an RTL string.
 
 The best examples for this are parentheses and (my personal best friend) the bracket. These symbols are, in fact, icons that represent direction already. The button on your keyboard that has "(" on it is not quite that, but rather a symbol of "open parentheses". In English (which is left-to-right) the symbol is naturally ( to open parentheses, and ) to close them. But in Hebrew and Arabic and the other RTL languages, the "open parentheses" symbol is the reverse ), since the string is right to left. So this symbol would appear on your screen either ( or ) depending where you typed it.
+
+Officially, these are neutral types too. They just come with an extra rule: [inside right-to-left text, they get mirrored](http://www.unicode.org/reports/tr9/#Mirroring).
 
 <div style="text-align:center">
 
@@ -83,7 +87,7 @@ I know, right?
 
 ## Mishmashing Both Ways
 
-In general, if one uses only one direction in a document (specifically online) the problems are not as noticeable, because the strongly typed text surrounds all other weak and implicit-level character types, making them its own type by default.
+In general, if one uses only one direction in a document (specifically online) the problems are not as noticeable, because the strongly typed text surrounds all other weak and neutral character types, making them its own type by default.
 
 The issues come up when we have to mix languages and directions, or use RTL language inside a block that is meant for LTR. This happens a lot online &mdash; if there is no explicit `dir="rtl"` anywhere in the HTML document, the document defaults to LTR directionality. The directionality of the page (either by using `dir='rtl'` or `dir='ltr'` or not using `dir=` attribute at all and relying on its default fallback to 'LTR') is considered to explicitly set the directionality of the expected text. So, any characters of ambiguous directionality will take on the direction that was set by that attribute.
 
@@ -214,11 +218,11 @@ I know. I... know.
 
 ### The Ugly Things
 
-Now we move to the ugly area, the things that are not just difficult behavior, but are also producing visually different results. Remember those weak typed and implicit-level types? That's where these come in, and they, I tell you, they have a blast confusing us thoroughly.
+Now we move to the ugly area, the things that are not just difficult behavior, but are also producing visually different results. Remember those weak types, neutral types and mirrored characters? That's where these come in, and they, I tell you, they have a blast confusing us thoroughly.
 
 #### White Spaces
 
-White spaces are implicit-level types, which means they are defined by the text they live in. The spaces in the sentence you're reading right now are implicitly LTR, since they are inside an English text. The white spaces here:
+White spaces are neutral types, which means they are defined by the text they live in. The spaces in the sentence you're reading right now are implicitly LTR, since they are inside an English text. The white spaces here:
 
 במשפט הזה יש רווחים ואלה מוגדרים ימין לשמאל
 
@@ -230,7 +234,7 @@ This sounds weird? The behavior is even weirder. See this, for instance:
 
 <textarea style="width: 95%;">Start 11 22 33 44 55 66 77 88 99 100 End</textarea>
 
-I purposefully encapsulated those numbers in an RTL text, and so the whitespaces that separate these are still LTR. What do you think would happen, though, if I replace those english words with Hebrew (RTL) ones?
+I purposefully encapsulated those numbers in an LTR text, and so the whitespaces that separate these are still LTR. What do you think would happen, though, if I replace those english words with Hebrew (RTL) ones?
 
 Well, this example is exactly the same sentence and sequence of numbers, in the same exact order, with the single difference that "Start" and "End" were replaced by their prospective Hebrew words.
 
