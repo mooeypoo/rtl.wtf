@@ -30,8 +30,9 @@ export const measure = (element: HTMLElement): Glyph[] => {
   return characters(node.data).map((text) => {
     range.setStart(node, at)
     range.setEnd(node, at += text.length)
-    const { left, width } = range.getBoundingClientRect()
-    return { text, left, width }
+    // Safari adds an empty box where the neighboring piece starts, so only the widest one is the character.
+    const [box] = [...range.getClientRects()].sort((a, b) => b.width - a.width)
+    return { text, left: box?.left ?? 0, width: box?.width ?? 0 }
   })
 }
 
