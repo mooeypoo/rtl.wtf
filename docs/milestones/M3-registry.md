@@ -1,6 +1,6 @@
 # M3: The concept registry
 
-**Status:** built and passing its checks. Waiting for Moriel to review the wording. Started 2027-01-01.
+**Status:** ready to publish, with all 14 concepts marked as drafts. Started 2027-01-01.
 
 **Goal:** about 15 things that go wrong, each written once and used everywhere: a page on rtl.wtf, a line in `llms.txt`, and data for the tools to come.
 
@@ -17,18 +17,17 @@ Work merges into the `m3` branch. Merging `m3` into `main` publishes it.
 - [x] Each home page demo links to its concept
 - [x] No axe violations, everything works by keyboard, both directions
 - [x] The mixed-text and movement samples do what their captions say, tested in each browser
-- [ ] Moriel has reviewed the wording, and the Hebrew
-- [ ] IDs made permanent
+- [x] Moriel is fine with publishing it as it is (2027-01-01), and may adjust the wording later. Pages stay drafts until each one is approved
+- [x] IDs made permanent
 - [ ] Listened to with a screen reader
 
-## For Moriel to check first
+## For Moriel to check before a page stops being a draft
 
 1. **Hebrew samples.** All of them are new: `bidi.html-dir-lang`, `bidi.isolate-user-content`, `bidi.neutral-characters`, `bidi.code-stays-ltr`, `layout.logical-properties`, `layout.text-align-start`, `layout.transforms-and-positioning`, `layout.direction-of-time`.
 2. **Claims from general knowledge, without a source we could quote:**
    - `layout.do-not-mirror`: Arabic question marks face the other way while Hebrew ones don't.
    - `script.font-coverage`: Hebrew and Arabic can look smaller than English at the same size, and not every Arabic font has the Persian and Urdu letters.
    - `ai.agent-physical-css-default`: a lot of the code agents learn from says left and right. Your [What AI assumes](https://moriel.tech/projects/what-ai-assumes) page doesn't mention direction. If those two runs show it, real numbers would be stronger.
-3. **The IDs.** They're permanent after the merge, so now is the time to rename one.
 
 ## From Moriel's slides, 2027-01-01
 

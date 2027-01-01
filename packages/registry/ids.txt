@@ -1,0 +1,14 @@
+ai.agent-physical-css-default
+ai.chat-mixed-direction
+bidi.code-stays-ltr
+bidi.dir-auto-on-inputs
+bidi.html-dir-lang
+bidi.isolate-user-content
+bidi.neutral-characters
+layout.direction-of-time
+layout.do-not-mirror
+layout.logical-properties
+layout.mirror-icons
+layout.text-align-start
+layout.transforms-and-positioning
+script.font-coverage
