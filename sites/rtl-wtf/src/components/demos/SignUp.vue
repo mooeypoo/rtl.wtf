@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, reactive, ref, useId } from 'vue'
 import { textFrom, useCarried } from '../../play/carry'
-import { characters, isMangled, isOutOfPlace, measure, piecesOf, readFromRight, readSentence } from '../../play/order'
+import { characters } from '../../play/order'
 import { boxSettings, escaped, languageOf, uncover, useSpoken } from '../../play/typing'
 
 // Not a real form: nothing is sent, there's no account, and it never asks for a password.
@@ -17,7 +17,7 @@ const people = [
 ]
 const boxes = [
   { key: 'name', label: 'Name', best: 'auto', why: 'It goes the way the name goes.', mode: 'text' },
-  { key: 'email', label: 'Email', best: 'ltr', why: 'It reads from the left in every language.', mode: 'email' },
+  { key: 'email', label: 'Email', best: 'ltr', why: 'So the @ stays put while you type.', mode: 'email' },
   { key: 'phone', label: 'Phone number', best: 'ltr', why: 'Numbers read from the left in every language.', mode: 'tel' },
   { key: 'website', label: 'Website', best: 'ltr', why: 'It reads from the left in every language.', mode: 'url' },
 ] as const
@@ -94,25 +94,10 @@ const back = async () => {
 
 // What the site does with the name. Its own words are English, so these sentences go left to right.
 const username = computed(() => `@${name.value.split(/\s+/)[0]}_92`)
-const places = computed(() => [
+const places = [
   { key: 'welcome', title: 'At the top of the page', before: 'Welcome, ', after: '!' },
   { key: 'members', title: 'In the list of members', before: '', after: ' - 3 posts' },
-])
-const boxRulers = ref<HTMLElement[]>([])
-const userRuler = ref<HTMLElement>()
-const rulers = ref<HTMLElement[]>([])
-const mangled = reactive<Record<string, boolean>>({})
-const look = () => {
-  if (!userRuler.value) return
-  for (const ruler of [userRuler.value, ...boxRulers.value]) {
-    const text = ruler.textContent
-    mangled[ruler.dataset.line!] = isMangled(piecesOf(measure(ruler), getComputedStyle(ruler).direction === 'rtl'), readFromRight(text))
-  }
-  const drawn = Object.fromEntries(rulers.value.map(ruler => [ruler.dataset.line!, readSentence(ruler)]))
-  for (const { key } of places.value) mangled[key] = isOutOfPlace(drawn[`${key} now`]!, drawn[`${key} right`]!)
-}
-onMounted(look)
-watch([form, fixed, direction], look, { flush: 'post' })
+]
 
 useCarried(() => ({ form, open: open.value, tried: tried.value, inside: inside.value, fixed: fixed.value, dir: direction.value }), (state) => {
   const sent = (state.form ?? {}) as Partial<Record<Key, unknown>>
@@ -124,10 +109,7 @@ useCarried(() => ({ form, open: open.value, tried: tried.value, inside: inside.v
   direction.value = directions.find(d => d === state.dir) ?? 'none'
 })
 
-const say = (key: string) => mangled[key] ? 'Mangled.' : 'Not mangled.'
-const spoken = useSpoken([form, fixed, tried, open, inside, direction], () => inside.value
-  ? `Username: ${say('username')} ${places.value.map(p => `${p.title}: ${say(p.key)}`).join(' ')}`
-  : `${refused.value ? `The form says: ${error.value} ` : ''}${boxes.map(b => `${b.label}: ${say(b.key)}`).join(' ')}`)
+const spoken = useSpoken([form, tried, open, inside], () => refused.value ? `The form says: ${error.value}` : '')
 </script>
 
 <template>
@@ -148,7 +130,7 @@ const spoken = useSpoken([form, fixed, tried, open, inside, direction], () => in
         <p class="pretend">It's pretend. There's no account, and nothing is sent.</p>
         <div class="boxes">
           <div v-for="b in boxes" :key="b.key" class="place">
-            <div class="head"><label :for="`${id}-${b.key}`">{{ b.label }}</label> <p class="verdict"><strong>{{ say(b.key) }}</strong></p></div>
+            <div class="head"><label :for="`${id}-${b.key}`">{{ b.label }}</label></div>
             <input :id="`${id}-${b.key}`" v-model="form[b.key]" :dir="dirOf(b)" v-bind="boxSettings" :inputmode="b.mode" :data-box="b.key" :aria-invalid="b.key === 'name' && refused" :aria-describedby="b.key === 'name' && refused ? `${id}-says` : undefined" @keydown="stop" @keydown.enter="signUp">
             <div class="orders">
               <p class="source"><code>&lt;input{{ dirOf(b) ? ` dir="${dirOf(b)}"` : '' }}&gt;</code></p>
@@ -189,12 +171,12 @@ const spoken = useSpoken([form, fixed, tried, open, inside, direction], () => in
       </div>
       <div class="places">
         <div class="place">
-          <div class="head"><label :for="`${id}-user`">Username</label> <p class="verdict"><strong>{{ say('username') }}</strong></p></div>
+          <div class="head"><label :for="`${id}-user`">Username</label></div>
           <input :id="`${id}-user`" :value="username" readonly :dir="fixed ? 'auto' : undefined" v-bind="boxSettings" data-place="username">
           <div class="orders"><p class="source"><code>&lt;input{{ fixed ? ' dir="auto"' : '' }} value="<bdi data-color="0">{{ escaped(username).replaceAll('"', '&amp;quot;') }}</bdi>" readonly&gt;</code></p></div>
         </div>
         <div v-for="p in places" :key="p.key" class="place">
-          <div class="head"><h3>{{ p.title }}</h3> <p class="verdict"><strong>{{ say(p.key) }}</strong></p></div>
+          <div class="head"><h3>{{ p.title }}</h3></div>
           <p class="shown" :dir="fixed ? 'ltr' : undefined" :data-place="p.key">{{ p.before }}<component :is="fixed ? 'bdi' : 'span'" data-color="0">{{ name }}</component>{{ p.after }}</p>
           <div class="orders"><p class="source"><code>&lt;p{{ fixed ? ' dir="ltr"' : '' }}&gt;{{ p.before }}{{ fixed ? '<bdi>' : '' }}<bdi data-color="0">{{ escaped(name) }}</bdi>{{ fixed ? '</bdi>' : '' }}{{ p.after }}&lt;/p&gt;</code></p></div>
         </div>
@@ -203,11 +185,6 @@ const spoken = useSpoken([form, fixed, tried, open, inside, direction], () => in
     </section>
 
     <p class="unseen" aria-live="polite">{{ spoken }}</p>
-    <div class="unseen" aria-hidden="true">
-      <p v-for="b in boxes" :key="b.key" ref="boxRulers" class="ruler" :dir="dirOf(b)" :data-line="b.key">{{ form[b.key] }}</p>
-      <p ref="userRuler" class="ruler" data-line="username" :dir="fixed ? 'auto' : undefined">{{ username }}</p>
-      <template v-for="p in places" :key="p.key"><p v-for="way in ['now', 'right']" :key="way" ref="rulers" class="ruler" :dir="fixed || way === 'right' ? 'ltr' : undefined" :data-line="`${p.key} ${way}`"><span>{{ p.before }}</span><component :is="fixed || way === 'right' ? 'bdi' : 'span'">{{ name }}</component><span>{{ p.after }}</span></p></template>
-    </div>
   </div>
 </template>
 
@@ -239,7 +216,6 @@ const spoken = useSpoken([form, fixed, tried, open, inside, direction], () => in
 .card > .head { padding: 0; }
 .card > .head h2 { color: var(--ink); font-size: 1.5rem; font-weight: 700; }
 .head :is(h3, label) { padding: 0; color: var(--ink); font-family: var(--text); font-size: 1.25rem; font-weight: 700; font-stretch: normal; line-height: 1.4; }
-.play .verdict { margin: 0; }
 .play .place :is(.shown, input) { min-block-size: 0; margin: 0; padding: 8px 18px; border: 2px solid var(--line-strong); border-radius: 8px 8px 0 0; background: #fff; color: #111; font-size: clamp(1.375rem, 2.2vi, 1.6rem); line-height: 1.7; overflow-wrap: anywhere; white-space: pre-wrap; }
 .shown [data-color] { padding-block: 4px; border-radius: 4px; }
 .play .orders { align-content: start; padding-block: 8px; }

@@ -160,7 +160,8 @@ for (const path of ['/play/', '/play/isolation/', '/play/sign-up/']) test(`${pat
       await expect(box).toHaveAttribute('maxlength', '200')
     }
     for (const button of await page.locator('.play button[aria-pressed=false]').all()) await button.focus()
-    await expect(page.locator('.play')).toContainText(bad)
+    // The sign-up form shows it in its boxes only.
+    if (path !== '/play/sign-up/') await expect(page.locator('.play')).toContainText(bad)
   }
   await page.waitForTimeout(1200)
   expect(await page.evaluate(() => window.ran)).toBeUndefined()
@@ -399,29 +400,51 @@ const signUp = async (page, dir) => {
   await page.evaluate(() => document.fonts.ready)
   return {
     press: name => page.getByRole('button', { name, exact: true }).click(),
-    // In the form: name, email, phone, website. After signing up: username, welcome, list of members.
-    says: () => page.locator('.place .verdict').allInnerTexts().then(all => all.map(v => v === 'Mangled.' ? 'X' : 'ok').join(' ')),
   }
 }
 const hebrew = 'דנה כהן Dana Cohen'
+/** The characters from left to right, where the browser drew them. A box is drawn as a line of text with the same direction. */
+const drawn = locator => locator.evaluate((el) => {
+  let line = el
+  if (el.matches('input')) {
+    line = document.createElement('p')
+    line.textContent = el.value
+    line.style.cssText = `position: absolute; white-space: pre; direction: ${getComputedStyle(el).direction}`
+    document.body.append(line)
+  }
+  const nodes = document.createTreeWalker(line, NodeFilter.SHOW_TEXT), range = document.createRange(), all = []
+  while (nodes.nextNode()) [...nodes.currentNode.data].forEach((c, i) => {
+    range.setStart(nodes.currentNode, i)
+    range.setEnd(nodes.currentNode, i + 1)
+    all.push([[...range.getClientRects()].sort((a, b) => b.width - a.width)[0].left, c])
+  })
+  if (line !== el) line.remove()
+  return all.sort((a, b) => a[0] - b[0]).map(c => c[1]).join('')
+})
 
 for (const dir of dirs) {
-  test(`${dir}: each box of the form breaks in the wrong direction, and not in the recommended one`, async ({ page }) => {
-    const { press, says } = await signUp(page, dir)
-    const broken = ['X ok X X', 'ok ok X X'], fine = ['ok ok ok ok', 'ok ok ok ok']
+  test(`${dir}: each box of the form falls apart right to left, and not in the recommended direction`, async ({ page }) => {
+    const { press } = await signUp(page, dir)
+    const boxes = async () => Promise.all((await page.locator('.boxes input').all()).map(drawn))
+    const fine = ['Dana C.', 'dana@example.com', '+1 (555) 010-0199', 'https://example.com/dana/']
+    // Brackets are drawn mirrored, so they look like (555).
+    const broken = ['.Dana C', 'dana@example.com', '010-0199 )555( 1+', '/https://example.com/dana']
     for (const [way, results] of [['none', dir === 'rtl' ? broken : fine], ['ltr', fine], ['rtl', broken], ['Recommended', fine]]) {
       await press(way)
-      for (const [i, name] of ['Dana C.', hebrew].entries()) {
-        await press(name)
-        await expect.poll(says, `${way} ${name}`).toBe(results[i])
-      }
+      await expect.poll(boxes, way).toEqual(results)
     }
     expect(await page.locator('.boxes input').evaluateAll(all => all.map(el => el.dir))).toEqual(['auto', 'ltr', 'ltr', 'ltr'])
     await expect(page.locator('.boxes .source').nth(1)).toHaveText('<input dir="ltr">')
+    await press(hebrew)
+    await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveCSS('direction', 'rtl')
     // An email address only breaks while someone types it.
     await press('rtl')
-    await page.getByRole('textbox', { name: 'Email' }).fill('dana@')
-    await expect.poll(says).toBe('ok X X X')
+    const email = page.getByRole('textbox', { name: 'Email' })
+    for (const [typed, seen] of [['dana@', '@dana'], ['dana@example.', '.dana@example']]) {
+      await email.fill(typed)
+      expect(await drawn(email)).toBe(seen)
+    }
+    await expect(page.locator('.play')).not.toContainText('angled')
   })
 }
 
@@ -437,8 +460,7 @@ test('the form types itself, and stops when someone else types', async ({ page }
     window.seen = []
     const look = () => {
       const now = document.querySelector('[data-box=email]')
-      const says = `${now.value} ${now.closest('.place').querySelector('.verdict').textContent.trim()}`
-      if (window.seen.at(-1) !== says) window.seen.push(says)
+      if (window.seen.at(-1) !== now.value) window.seen.push(now.value)
       requestAnimationFrame(look)
     }
     look()
@@ -447,8 +469,8 @@ test('the form types itself, and stops when someone else types', async ({ page }
   await expect(website).toHaveValue('')
   await expect(website).toHaveValue('https://example.com/dana/', { timeout: 15000 })
   const seen = await page.evaluate(() => window.seen)
-  expect(seen).toContain('dana@ Mangled.')
-  expect(seen.at(-1)).toBe('dana@example.com Not mangled.')
+  expect(seen).toContain('dana@')
+  expect(seen.at(-1)).toBe('dana@example.com')
   await expect(page.getByRole('button', { name: 'Type it for me' })).toBeVisible()
   await press('Type it for me')
   await email.press('x')
@@ -491,18 +513,25 @@ test('the strict form refuses real names, and the open one takes them', async ({
   await expect(page.locator('input[type=password]')).toHaveCount(0)
 })
 
-for (const [dir, results] of [['ltr', { [hebrew]: 'X ok X', 'Dana Cohen': 'ok ok ok', 'Bo Li': 'ok ok ok' }], ['rtl', { [hebrew]: 'ok X X', 'Dana Cohen': 'X X ok', 'Bo Li': 'X X ok' }]]) {
+// Username, welcome, list of members, from left to right. Hebrew letters come out backwards.
+const right = { [hebrew]: ['92_הנד@', 'Welcome, ןהכ הנד!', 'ןהכ הנד - 3 posts'], 'Bo Li': ['@Bo_92', 'Welcome, Bo Li!', 'Bo Li - 3 posts'] }
+const wrong = {
+  ltr: { [hebrew]: ['@92_הנד', 'Welcome, ןהכ הנד!', '3 - ןהכ הנד posts'], 'Bo Li': right['Bo Li'] },
+  rtl: { [hebrew]: ['92_הנד@', '!ןהכ הנד ,Welcome', 'posts 3 - ןהכ הנד'], 'Bo Li': ['Bo_92@', '!Welcome, Bo Li', 'Bo Li - 3 posts'] },
+}
+for (const dir of dirs) {
   test(`${dir}: a name breaks on the page, and the fix puts it back`, async ({ page }) => {
-    const { press, says } = await signUp(page, dir)
+    const { press } = await signUp(page, dir)
+    const places = async () => Promise.all((await page.locator('[data-place]').all()).map(drawn))
     await press('Sign up')
     await press('Fix the form')
     const fix = page.getByRole('checkbox', { name: 'Fix the page too' })
-    for (const [name, result] of Object.entries(results)) {
+    for (const name of [hebrew, 'Bo Li']) {
       await press(name)
       await fix.uncheck()
-      await expect.poll(says, name).toBe(result)
+      await expect.poll(places, name).toEqual(wrong[dir][name])
       await fix.check()
-      await expect.poll(says, name).toBe('ok ok ok')
+      await expect.poll(places, name).toEqual(right[name])
     }
     await expect(page.locator('.source')).toHaveText(['<input dir="auto" value="@Bo_92" readonly>', '<p dir="ltr">Welcome, <bdi>Bo Li</bdi>!</p>', '<p dir="ltr"><bdi>Bo Li</bdi> - 3 posts</p>'])
   })

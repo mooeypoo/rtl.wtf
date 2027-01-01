@@ -62,6 +62,8 @@ Moriel, 2027-01-01: the biggest problem in a sign-up is an email address or a ph
 
 The page also warns about counting characters, and links to Moriel's [video about it](https://www.youtube.com/watch?v=FvicVgN8gUg).
 
+There's no "mangled" or "not mangled" here (Moriel, 2027-01-01). A finished email address looks fine right to left, and is still hard to type.
+
 It's pretend, and says so. It never asks for a password, and nothing is sent.
 
 ### Ready-made texts

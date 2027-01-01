@@ -17,7 +17,7 @@ import Playground from '../../../layouts/Playground.astro'
     <p><strong>Always left to right:</strong> email addresses, phone numbers, websites, card numbers and codes. They read from the left in every language. So they need <code>dir="ltr"</code>, even on a page in Hebrew.</p>
     <p><strong>It depends on the person:</strong> names, street addresses and comments. With <code>dir="auto"</code>, the box goes the way the first letter goes.</p>
     <p><strong>Phone numbers get some help.</strong> A box with <code>type="tel"</code> already goes left to right. Email and website boxes don't.</p>
-    <p>An email address looks fine once it's finished. While someone types it, the @ jumps to the other side and back, and they stop to check what they did wrong.</p>
+    <p><strong>Email is the sneaky one.</strong> Once it's finished, it looks fine. But in a right-to-left box it's hard to type: the @ jumps to the other side and back, and so does every dot.</p>
   </div>
   <div class="why">
     <h2>Expect names you didn't expect</h2>
@@ -27,7 +27,7 @@ import Playground from '../../../layouts/Playground.astro'
   <div class="why">
     <h2>Be careful when you count characters</h2>
     <p>"At least 6 characters" sounds simple, until you ask what a character is. <bdi lang="he">דָּנָה</bdi> has 3 letters, and JavaScript counts 6, because it counts the vowel marks too. An é can count as 1 or 2, and one family emoji as 8. So a name can be too long for a form when it isn't long at all.</p>
-    <p>Moriel made a video about it: <a href="https://www.youtube.com/watch?v=FvicVgN8gUg">What are we even counting? The problem of character counters</a></p>
+    <p>I have a video about it: <a href="https://www.youtube.com/watch?v=FvicVgN8gUg">What are we even counting? The problem of character counters</a></p>
   </div>
   <div class="why">
     <h2>Why does the name break after that?</h2>
