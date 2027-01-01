@@ -1,0 +1,46 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vi, 64px); align-items: center; padding: clamp(28px, 4vi, 60px) var(--pad); }
+.hero .name { margin-block-end: clamp(30px, 3.4vi, 54px); }
+.hero h1 { max-inline-size: 23ch; font-size: clamp(2.2rem, 3.9vi, 4.1rem); }
+.hero .lead { margin-block-start: 1.2rem; font-size: clamp(1.2rem, 1.8vi, 1.5rem); text-wrap: balance; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 1.6rem; }
+.hero .actions a { display: inline-flex; align-items: center; min-block-size: 52px; font-weight: 700; font-size: 1.2rem; }
+.hero .button { padding-inline: 1.4rem; border-radius: 99px; background: var(--on-fill); color: #fff; text-decoration: none; }
+.hero .button:hover { text-decoration: underline; }
+
+.question { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px clamp(28px, 6vi, 100px); align-items: center; padding: clamp(48px, 7vi, 100px) var(--pad); }
+.question h2 { font-size: clamp(2.7rem, 6.6vi, 6.4rem); font-stretch: 75%; line-height: .92; }
+.question p { margin-block-start: 1.2rem; max-inline-size: 46ch; font-size: 1.25rem; }
+.question dl { display: grid; gap: 16px; margin: 0; }
+.question dl div { padding: 20px 22px; background: #fff; color: #111; }
+.question dd { margin: 6px 0 0; font-weight: 700; font-size: clamp(1.45rem, 2.7vi, 2.2rem); line-height: 1.3; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px clamp(28px, 6vi, 100px); padding: clamp(52px, 7vi, 110px) var(--pad); }
+.about div { display: grid; gap: 1rem; max-inline-size: 58ch; font-size: 1.3rem; }
+
+.intro { padding: clamp(44px, 6vi, 84px) var(--pad) 32px; background: var(--bg-2); }
+.intro p { margin-block-start: .8rem; max-inline-size: 55ch; }
+.demos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.demo { display: flex; flex-direction: column; grid-column: span 7; gap: 16px; align-items: start; padding: clamp(28px, 4vi, 60px) var(--pad); }
+.demo:nth-child(2), .demo:nth-child(3) { grid-column: span 5; }
+.demo.dark { background: var(--card); }
+.demo > p { max-inline-size: 44ch; font-size: 1.25rem; }
+.demo > a { margin-block-start: auto; font-weight: 700; font-size: 1.2rem; }
+.demo astro-island { display: contents; }
+.demo-body { display: flex; flex-direction: column; gap: 16px; align-items: start; align-self: stretch; }
+
+.pick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
+.pick legend { padding: 0 0 8px; font-size: 1.2rem; }
+.pick button { min-block-size: 46px; padding-inline: 16px; border: 2px solid currentcolor; border-radius: 8px; background: none; font-weight: 700; cursor: pointer; }
+.pick button[aria-pressed="true"] { border-color: var(--on-fill); background: var(--on-fill); color: #fff; }
+.dark .pick button { border-color: var(--line-strong); }
+.dark .pick button[aria-pressed="true"] { background: var(--ink); color: var(--on-fill); }
+
+.wild { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vi, 80px); align-items: center; padding: clamp(48px, 7vi, 100px) var(--pad); }
+.wild img { display: block; inline-size: 100%; block-size: auto; }
+.wild p { margin-block-start: 1rem; max-inline-size: 44ch; }
+.wild .credit { color: var(--mute); }
+
+@media (width <= 820px) {
+  .hero, .question, .about, .wild { grid-template-columns: minmax(0, 1fr); }
+  .demo:nth-child(n) { grid-column: 1 / -1; }
+}

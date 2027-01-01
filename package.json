@@ -1,38 +1,39 @@
 {
-  "name": "rtl.wtf",
-  "version": "0.0.1",
-  "description": "A one-stop-shop for explanation about Right to Left languages online.",
-  "main": "index.js",
-  "authors": {
-    "name": "Moriel Schottlender",
-    "email": "moriel@gmail.com"
+  "name": "rtl-family",
+  "private": true,
+  "description": "rtl.wtf, ltr.wtf and rtl.works: feel, understand and fix right-to-left problems.",
+  "license": "GPL-3.0-or-later",
+  "author": "Moriel Schottlender (https://moriel.tech)",
+  "repository": "github:mooeypoo/rtl.wtf",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
   },
-  "repository": "https://github.com/mooeypoo/rtl.wtf",
+  "workspaces": [
+    "packages/*",
+    "sites/*"
+  ],
   "scripts": {
-    "dev": "vuepress dev src",
-    "build": "vuepress build src",
-    "netlify:rtl": "SITE_DIR=rtl netlify dev",
-    "netlify:ltr": "SITE_DIR=ltr netlify dev",
-    "build:ltr": "SITE_DIR=ltr vuepress build src",
-    "build:rtl": "SITE_DIR=rtl vuepress build src"
+    "dev": "npm run dev:rtl",
+    "dev:rtl": "SITE_DIR=rtl npm run dev -w sites/rtl-wtf",
+    "dev:ltr": "SITE_DIR=ltr npm run dev -w sites/rtl-wtf",
+    "build:rtl": "SITE_DIR=rtl npm run build -w sites/rtl-wtf",
+    "build:ltr": "SITE_DIR=ltr npm run build -w sites/rtl-wtf",
+    "build:both": "node scripts/build-both.mjs",
+    "preview": "node scripts/serve.mjs",
+    "brand": "node packages/ui/make-brand.mjs",
+    "lint": "stylelint \"{packages,sites}/**/*.{css,astro,vue}\"",
+    "typecheck": "SITE_DIR=rtl npm run check -w sites/rtl-wtf",
+    "test:browser": "playwright test",
+    "test": "npm run lint && npm run typecheck && npm run build:both && npm run test:browser"
   },
-  "license": "MIT",
   "devDependencies": {
-    "@mdi/font": "^5.9.55",
-    "@vuepress/plugin-blog": "^1.9.4",
-    "@vuepress/theme-default": "^1.8.2",
-    "deepmerge": "^4.2.2",
-    "postcss": ">=8.2.10",
-    "sass": "^1.32.13",
-    "sass-loader": "^11.1.1",
-    "vuepress": "^1.5.3",
-    "vuepress-plugin-seo": "^0.1.4",
-    "vuepress-plugin-social-share": "^1.0.0",
-    "vuepress-theme-default-rtl": "^1.0.1",
-    "vuetify": "^2.5.0"
-  },
-  "dependencies": {
-    "axios": "^0.21.1",
-    "vue-tweet-embed": "^2.4.0"
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "fontkit": "3.1.1",
+    "postcss-html": "2.0.1",
+    "sharp": "0.35.6",
+    "stylelint": "18.3.0",
+    "stylelint-plugin-logical-css": "2.1.1"
   }
 }

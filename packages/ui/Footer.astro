@@ -1,0 +1,12 @@
+---
+import Arrow from './Arrow.astro'
+---
+<footer>
+  <p>Made by Moriel Schottlender: human-centered software engineering. <a href="https://moriel.tech">RTL is just one of the assumptions software makes about people <Arrow /></a></p>
+  <slot />
+</footer>
+
+<style>
+  /* The space at the end keeps the last line clear of the flip bar. */
+  footer { display: grid; gap: 12px; padding: 28px var(--pad) 110px; background: var(--deep); color: var(--soft); }
+</style>

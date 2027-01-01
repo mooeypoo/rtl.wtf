@@ -17,11 +17,11 @@ prev: /inthewild/
 
 Plain-text SQL results give us an example of the pitfall of displaying multilingual user-generated content. We can learn from this about how to protect and support Bidirectionality when creating user interfaces and applications in general.
 
-A friend sent me a screenshot the other day with a plaintext SQL query and a result in Azerbaijani, and a completely reversed output*, in KDE’s Konsole — a terminal application that supports Bidirectionality:
+A friend sent me a screenshot the other day with a plaintext SQL query and a result in Azerbaijani (written in Arabic script), and a completely reversed output*, in KDE’s Konsole — a terminal application that supports Bidirectionality:
 
 <div style="text-align:center">
 
-![SQL result that contains Hebrew, presented in KDE Konsole. The Arabic is rendered correctly, but the table is mangled.](/inthewild/mixed-content-terminal-sql_rtl_result-konsole.png)
+![SQL result that contains Azerbaijani in Arabic script, presented in KDE Konsole. The Azerbaijani is rendered correctly, but the table is mangled.](/inthewild/mixed-content-terminal-sql_rtl_result-konsole.png)
 
 </div>
 
@@ -65,7 +65,7 @@ In applications that don’t support bidirectionality, Right-to-Left text is pri
 
 <div style="text-align:center">
 
-![SQL result that contains Hebrew, presented in GNOME Terminal. The Arabic is rendered backwards.](/inthewild/mixed-content-terminal-sql_rtl_result-gnome-terminal.png)
+![SQL result that contains Azerbaijani in Arabic script, presented in GNOME Terminal. The Azerbaijani is rendered backwards.](/inthewild/mixed-content-terminal-sql_rtl_result-gnome-terminal.png)
 
 </div>
 
@@ -75,13 +75,13 @@ What would this look like in an application that does support BiDi, though? Amus
 
 <div style="text-align:center">
 
-![SQL result that contains Hebrew, presented in Atom. The Arabic is rendered correctly, but the table is mangled.](/inthewild/mixed-content-terminal-sql_rtl_result-atom.png)
+![SQL result that contains Azerbaijani in Arabic script, presented in Atom. The Azerbaijani is rendered correctly, but the table is mangled.](/inthewild/mixed-content-terminal-sql_rtl_result-atom.png)
 
 </div>
 
 <div style="text-align:center">
 
-![SQL result that contains Hebrew, presented in KDE Konsole. The Arabic is rendered correctly, but the table is mangled.](/inthewild/mixed-content-terminal-sql_rtl_result-konsole.png)
+![SQL result that contains Azerbaijani in Arabic script, presented in KDE Konsole. The Azerbaijani is rendered correctly, but the table is mangled.](/inthewild/mixed-content-terminal-sql_rtl_result-konsole.png)
 
 </div>
 Because the ‘fake_target_url’ in the first result ends with Arabic script (Right-to-Left strong character) it affects the directionality of the weak and neutral characters that come after it — and in this case, all characters after it are either weak (the numbers) or neutral (the pipe) – so that whole section is flipping.

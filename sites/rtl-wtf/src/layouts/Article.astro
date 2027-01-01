@@ -1,0 +1,52 @@
+---
+import type { MarkdownHeading } from 'astro'
+import Next from '../components/Next.astro'
+import Base from './Base.astro'
+
+interface Props { title: string, description: string, headings: MarkdownHeading[], assumption: string }
+const { title, description, headings, assumption } = Astro.props
+const sections = headings.filter(h => h.depth === 2)
+---
+<Base title={title} description={description}>
+  <header class="title blue fill"><h1>{title}</h1></header>
+  <div class="article">
+    <article class="prose"><slot /></article>
+    {sections.length > 1 && (
+      <nav class="contents" aria-labelledby="on-this-page">
+        <h2 id="on-this-page">On this page</h2>
+        <ul>{sections.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+  <Next assumption={assumption} />
+</Base>
+
+<style is:global>
+  /* Articles: color at the top, then calm. */
+  .title { padding: clamp(32px, 5vi, 72px) var(--pad); }
+  .title h1 { max-inline-size: 16ch; font-size: clamp(2.6rem, 6vi, 5.6rem); }
+  .article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: 40px clamp(32px, 6vi, 110px); max-inline-size: 76rem; margin-inline: auto; padding: clamp(36px, 5vi, 72px) var(--pad); }
+  .prose { max-inline-size: 62ch; color: var(--soft); font-size: 1.3125rem; line-height: 1.65; overflow-wrap: break-word; }
+  .prose > * { margin: 0; }
+  .prose > * + * { margin-block-start: 1.25em; }
+  .prose h2 { margin-block-start: 2em; color: var(--ink); font-size: clamp(1.9rem, 3.4vi, 2.7rem); }
+  .prose h3 { margin-block-start: 1.8em; color: var(--ink); font-size: clamp(1.5rem, 2.4vi, 1.95rem); }
+  .prose strong { color: var(--ink); }
+  .prose code { color: var(--secondary); font-size: .9em; overflow-wrap: anywhere; }
+  .prose img { display: block; max-inline-size: 100%; block-size: auto; }
+  .prose :is(ul, ol) { padding-inline-start: 1.3em; }
+  .prose li + li { margin-block-start: .4em; }
+  .prose blockquote { padding: 4px 26px; border-inline-start: 8px solid var(--primary); }
+  .tip { padding: 22px 26px; background: var(--accent); color: var(--on-fill); }
+  .tip * + * { margin-block-start: .8em; }
+  .tip :is(strong, a, code) { color: inherit; }
+  .contents { position: sticky; inset-block-start: 24px; align-self: start; max-block-size: calc(100vb - 110px); overflow: auto; }
+  .contents h2 { font-size: 1.35rem; }
+  .contents ul { display: grid; gap: 4px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .contents a { display: inline-block; padding-block: 6px; color: var(--soft); }
+
+  @media (width <= 820px) {
+    .article { grid-template-columns: minmax(0, 1fr); }
+    .contents { position: static; order: -1; max-block-size: none; }
+  }
+</style>

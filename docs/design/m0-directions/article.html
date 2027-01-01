@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RTL family article page</title>
+<meta name="claude:search" content="A clickable mockup of an article page for RTL:WTF and LTR:WTF: an introduction to how browsers handle mixed-direction text, with editable text boxes and a table. A reviewer reads it in both directions. Dark plum page with a blue title band.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="review" aria-label="Mockup controls">
+  <span>Round 3:</span>
+  <a href="index.html" data-keep>Home page</a>
+  <a href="article.html" aria-current="page">Article page</a>
+  <a href="fonts.html">Hebrew, Arabic and Farsi</a>
+  <a class="old" href="round-2.html">Round 2</a>
+  <a href="round-1.html">Round 1</a>
+</section>
+
+<div class="screen" id="screen" dir="rtl">
+  <nav class="strip" aria-label="The RTL family">
+    <a href="#" aria-current="true"><span><span class="here">RTL:WTF</span> — understand</span></a>
+    <a href="#">RTL:WORKS — fix</a>
+    <a class="by" href="https://moriel.tech">by Moriel <span class="arr">→</span></a>
+  </nav>
+  <header class="head">
+    <a href="index.html" data-keep style="text-decoration:none"><span class="wm" dir="ltr" id="wm"></span></a>
+    <span class="small">a <a href="https://moriel.tech">Moriel</a> project</span>
+    <nav aria-label="Main"><a href="article.html" data-keep aria-current="page">Understand</a><a href="#">In the wild</a><a href="#">Talks</a><a href="index.html">About</a></nav>
+  </header>
+
+  <main>
+    <header class="title blue fill"><h1>Intro to the Bidirectional Algorithm</h1><p>Last reviewed: date goes here</p></header>
+    <div class="article">
+      <article class="prose">
+        <p>English is written left to right. Hebrew is written right to left. We know that. Browsers (for the most part) know that too, just like they know that the default directionality of a web page is left-to-right (LTR), and that if there is a setting that explicitly defines the direction to right-to-left, the page should flip like a mirror. Browsers are smart like that. Mostly.</p>
+        <p>But even browsers have problems when deciding what to do when languages are mixed up, and that, my friends, is a recipe for really weird issues when typing and viewing bidirectional text.</p>
+        <div class="tip"><p><strong>Blast from the Past:</strong></p><p>Those days, Hebrew was, in fact, typed backwards. If I wanted to write the Hebrew word "<bdi lang="he">שלום</bdi>", which starts with the hebrew letter "<bdi lang="he">ש</bdi>", I would have to type it backwards, starting with the letter "<bdi lang="he">ם</bdi>", and produce "<bdi lang="he">םולש</bdi>", because the letters would appear sequentially from left to right.</p></div>
+        <h2 id="types">Character Directionality Types</h2>
+        <p>Unicode, which is the encoding system most common online, <a href="http://www.unicode.org/reports/tr9/#Bidirectional_Character_Types">defines character type directionality for groups of characters</a> as either "strong", "weak" or "neutral". These types control how these characters are presented inside a string.</p>
+        <h3>Strong Types</h3>
+        <p>Strong types are character sets that have explicit directionality. Hebrew is right-to-left, always. English is left-to-right, always. When I type in either of those character-sets, my characters would appear in sequence, one after the other, according to the directionality.</p>
+        <h2 id="punctuation">Punctuation Marks</h2>
+        <p>What happens, though, if I write a Hebrew sentence in an LTR box, or the other way around, an English sentence in an RTL textbox? That's when our lovely friends, the weakly typed punctuation marks, come out to play.</p>
+        <div><label for="a">English in a box with <bdi><code>dir="rtl"</code></bdi></label><textarea id="a" dir="rtl">This is an English sentence inside an RTL textbox. The first sentence ends with a period. So is the second and the last one.</textarea></div>
+        <p>Whoops, where's the final period?</p>
+        <p>Here's the reverse version:</p>
+        <div><label for="b">Hebrew in a box with <bdi><code>dir="ltr"</code></bdi></label><textarea id="b" dir="ltr" lang="he">זהו משפט בעברית בתוך קופסת טקסט משמאל לימין. המשפט הראשון נגמר בנקודה. כך גם המשפטים השני והשלישי.</textarea></div>
+        <p>Where'd <strong>that</strong> final period go?</p>
+        <figure><img id="gif" src="spock-still.jpg" alt="Spock raising a single eyebrow"><button type="button" id="play" aria-pressed="false">Play the GIF</button></figure>
+        <h2 id="brackets">Parentheses and Brackets</h2>
+        <p>Brackets and parentheses are, in fact, representing "start-of" and "end-of" which means that depending where they are inserted, they may appear on different directions on your screen.</p>
+        <table><thead><tr><th scope="col">Direction</th><th scope="col">HTML</th><th scope="col">Result</th></tr></thead>
+          <tbody><tr><td>LTR</td><td><bdi><code>&lt;span dir="ltr"&gt;[&lt;/span&gt;</code></bdi></td><td><span dir="ltr">[</span></td></tr><tr><td>RTL</td><td><bdi dir="ltr"><code>&lt;span dir="rtl"&gt;<bdi dir="ltr">[</bdi>&lt;/span&gt;</code></bdi></td><td><span dir="rtl">[</span></td></tr></tbody></table>
+        <p>Yes, I clicked the same button on the keyboard. Yes, I'm sure. You're welcome to go over the source.</p>
+      </article>
+      <nav class="toc" aria-labelledby="toc"><h2 id="toc">On this page</h2><ul><li><a href="#types">Character types</a></li><li><a href="#punctuation">Punctuation marks</a></li><li><a href="#brackets">Parentheses and brackets</a></li></ul></nav>
+    </div>
+    <section class="next">
+      <div class="blue fill"><h3>Ready to fix it?</h3><p>Tools to find and fix RTL and bidi problems: in your site, your code and your AI agent.</p><a href="#">Go to rtl.works</a></div>
+      <div class="under"><h3>The assumption underneath</h3><p>That text only ever goes one way, and punctuation always comes last on the right.</p><a href="https://moriel.tech">More assumptions software makes about people</a></div>
+    </section>
+  </main>
+  <footer class="foot">Made by Moriel Schottlender: human-centered software engineering. <a href="https://moriel.tech">RTL is just one of the assumptions software makes about people <span class="arr">→</span></a></footer>
+  <button class="flip" type="button" data-flip><i></i><span id="fl"></span></button>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id), s = $('screen'), all = q => document.querySelectorAll(q)
+  const draw = () => {
+    const rtl = s.dir === 'rtl', me = rtl ? 'RTL' : 'LTR'
+    $('wm').innerHTML = `<b class="${rtl ? 'pink' : 'blue'}">${me}</b><i>:</i><b class="${rtl ? 'blue' : 'pink'}">WTF</b>`
+    document.querySelector('.here').textContent = me + ':WTF'
+    $('fl').textContent = rtl ? 'This breaks my brain. Flip it!' : 'I\'m brave. Show me RTL!'
+    all('.arr').forEach(a => { a.textContent = rtl ? '←' : '→' })
+    all('[data-keep]').forEach(a => { a.hash = s.dir })
+  }
+  const hash = () => { const h = location.hash.slice(1); if (h === 'ltr' || h === 'rtl') s.dir = h; draw() }
+  addEventListener('click', e => {
+    if (e.target.closest('[data-flip]')) { const y = scrollY; s.dir = s.dir === 'rtl' ? 'ltr' : 'rtl'; draw(); scrollTo(0, y); history.replaceState(null, '', '#' + s.dir) }
+    else if (e.target.closest('a[href="#"]')) e.preventDefault()
+    else if (e.target.closest('#play')) { const on = $('play').getAttribute('aria-pressed') !== 'true'; $('gif').src = on ? 'spock.gif' : 'spock-still.jpg'; $('play').setAttribute('aria-pressed', on); $('play').textContent = on ? 'Stop the GIF' : 'Play the GIF' }
+  })
+  addEventListener('hashchange', hash); hash()
+}
+</script>
+</body>
+</html>

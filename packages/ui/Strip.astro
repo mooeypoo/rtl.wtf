@@ -1,0 +1,40 @@
+---
+import Arrow from './Arrow.astro'
+import Wordmark from './Wordmark.astro'
+
+// The same strip on every site in the family. On phones it's also the header's logo, to save
+// a row, and it leaves out what each site is for: the end of every page says that.
+interface Props {
+  current: 'wtf' | 'works'
+  wtfName: 'RTL:WTF' | 'LTR:WTF'
+  worksUrl?: string
+  /** The home page has a giant wordmark already, so phones get plain text there. */
+  plain?: boolean
+}
+const { current, wtfName, worksUrl, plain = false } = Astro.props
+const mark = wtfName.startsWith('RTL') ? 'RTL' : 'LTR'
+---
+<nav class="strip" aria-label="The RTL family">
+  <a href={current === 'wtf' ? '/' : 'https://rtl.wtf'} aria-current={current === 'wtf' ? 'true' : undefined}><span class:list={{ wide: !plain }}><bdi>{wtfName}</bdi><span class="wide"> — understand</span></span>{!plain && <span class="narrow"><Wordmark name={mark} /></span>}</a>
+  {worksUrl
+    ? <a href={worksUrl} aria-current={current === 'works' ? 'true' : undefined}><span><bdi>RTL:WORKS</bdi><span class="wide"> — fix</span></span></a>
+    : <span class="soon wide"><span><bdi>RTL:WORKS</bdi> — fix, coming soon</span></span>}
+  <a class="by" href="https://moriel.tech">by Moriel <Arrow /></a>
+</nav>
+
+<style>
+  .strip { display: flex; flex-wrap: wrap; gap: 0 26px; padding-inline: var(--pad); background: var(--deep); font-size: 1.0625rem; }
+  .strip > * { display: inline-flex; align-items: center; gap: .3em; min-block-size: 44px; color: var(--soft); text-decoration: none; }
+  .strip a:hover { text-decoration: underline; }
+  .strip a[aria-current] { box-shadow: inset 0 -3px var(--primary); color: var(--ink); font-weight: 700; }
+  .strip .soon { color: var(--mute); }
+  .strip .by { margin-inline-start: auto; }
+  .narrow { display: none; }
+
+  @media (width <= 640px) {
+    .strip { flex-wrap: nowrap; gap: 0 18px; }
+    .strip .wide { display: none; }
+    .narrow { --mark-size: 1.0625rem; display: block; }
+    .strip a:has(.narrow) { box-shadow: none; }
+  }
+</style>
