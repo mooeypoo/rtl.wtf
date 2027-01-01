@@ -20,14 +20,12 @@ const wrap = (text: string, parens: boolean) => parens ? `(${text})` : text
 /** The same pieces three ways. The last one isn't shown: it's what the others should look like. */
 const versions = ['glued', 'tagged', 'right'] as const
 const tagOf = (version: typeof versions[number], bdi: boolean) => version === 'right' || (version === 'tagged' && bdi) ? 'bdi' : 'span'
-const code = {
-  glued: computed(() => fields.map((f, i) => wrap(`piece${i + 1}`, f.parens)).join(' ')),
-  tagged: computed(() => fields.map((f, i) => `<${tagOf('tagged', f.bdi)}>${wrap(`piece${i + 1}`, f.parens)}</${tagOf('tagged', f.bdi)}>`).join(' ')),
-}
 const shown = [
-  { version: 'tagged', title: 'Each piece in its own tag', code: code.tagged },
-  { version: 'glued', title: 'All in one string', code: code.glued },
+  { version: 'glued', title: 'All in one string' },
+  { version: 'tagged', title: 'Each piece in its own tag' },
 ] as const
+/** The way someone would write it in HTML. */
+const escaped = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 
 const rulers = ref<HTMLElement[]>([])
 const results = reactive({ glued: { order: [] as number[], mangled: false }, tagged: { order: [] as number[], mangled: false } })
@@ -89,11 +87,15 @@ const spoken = useSpoken([fields, full], () => shown.map(({ version, title }) =>
 
     <div ref="preview" class="results" :class="{ stays }">
       <section v-for="{ version, title } in shown" :key="version" :aria-labelledby="`${id}-${version}`">
-        <h2 :id="`${id}-${version}`">{{ title }}</h2>
+        <div class="head">
+          <h2 :id="`${id}-${version}`">{{ title }}</h2>
+          <p class="numbers"><span class="unseen">The pieces, in order:</span> <b v-for="(n, i) in results[version].order" :key="i" class="badge" :data-color="n - 1">{{ n }}</b></p>
+          <p class="verdict"><strong>{{ say(results[version].mangled) }}</strong></p>
+        </div>
         <p class="shown" :data-result="version"><template v-for="(f, i) in fields" :key="i">{{ i ? ' ' : '' }}<component :is="tagOf(version, f.bdi)" :data-color="i">{{ wrap(f.text, f.parens) }}</component></template></p>
         <div class="orders">
-          <p class="numbers"><span class="unseen">The pieces, in order:</span> <b v-for="(n, i) in results[version].order" :key="i" class="badge" :data-color="n - 1">{{ n }}</b></p>
-          <p class="verdict"><strong>{{ say(results[version].mangled) }}</strong> <span class="more">{{ results[version].mangled ? 'Some of it isn\'t where it belongs.' : 'Every piece is in its place.' }}</span></p>
+          <!-- Each piece is isolated here, so the code itself stays readable. -->
+          <p class="source"><span class="unseen">The HTML:</span> <code :data-source="version">&lt;p&gt;<template v-for="(f, i) in fields" :key="i">{{ i ? ' ' : '' }}<template v-if="version === 'tagged'">&lt;{{ tagOf(version, f.bdi) }}&gt;</template><bdi :data-color="i">{{ escaped(wrap(f.text, f.parens)) }}</bdi><template v-if="version === 'tagged'">&lt;/{{ tagOf(version, f.bdi) }}&gt;</template></template>&lt;/p&gt;</code></p>
         </div>
       </section>
     </div>
@@ -121,16 +123,6 @@ const spoken = useSpoken([fields, full], () => shown.map(({ version, title }) =>
 
     <AddText :to="` to piece ${last + 1}`" @add="add" />
 
-    <div class="sources">
-      <h2>The code</h2>
-      <dl>
-        <div v-for="{ version, title, code: source } in shown" :key="version">
-          <dt>{{ title }}</dt>
-          <dd><code :data-source="version">{{ source.value }}</code></dd>
-        </div>
-      </dl>
-    </div>
-
     <p class="unseen" aria-live="polite">{{ spoken }}</p>
     <div class="unseen" aria-hidden="true"><p v-for="version in versions" :key="version" ref="rulers" class="ruler"><template v-for="(f, i) in fields" :key="i">{{ i ? ' ' : '' }}<component :is="tagOf(version, f.bdi)">{{ wrap(f.text, f.parens) }}</component></template></p></div>
   </div>
@@ -138,18 +130,21 @@ const spoken = useSpoken([fields, full], () => shown.map(({ version, title }) =>
 
 <style scoped>
 /* A grid item can only stick inside its parent, so the whole tool is one grid. */
-.isolation { gap: 18px; }
+.isolation { gap: 16px; }
 .isolation h2 { color: var(--ink); font-size: 1.25rem; font-weight: 700; }
 .about { margin-block-start: 10px; color: var(--soft); }
 
 .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; padding-block: 12px; background: var(--bg); }
 .stays { position: sticky; z-index: 2; inset-block-start: 0; }
-.results section { display: grid; grid-template-rows: auto 1fr auto; }
-.results h2 { padding-block-end: 8px; }
-.shown { padding: 14px 18px; border: 2px solid var(--line-strong); border-radius: 8px 8px 0 0; background: #fff; color: #111; font-size: clamp(1.4rem, 2.6vi, 1.8rem); line-height: 1.7; overflow-wrap: anywhere; }
+.results section { display: grid; grid-template-rows: auto auto 1fr; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding-block-end: 6px; }
+.shown { padding: 8px 18px; border: 2px solid var(--line-strong); border-radius: 8px 8px 0 0; background: #fff; color: #111; font-size: clamp(1.4rem, 2.6vi, 1.8rem); line-height: 1.7; overflow-wrap: anywhere; }
 .shown [data-color] { padding-block: 5px; border-radius: 4px; }
-.play .orders { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding-block: 10px; }
+.play .orders { align-content: start; padding-block: 8px; }
+.head h2 { margin-inline-end: auto; }
 .numbers { display: flex; flex-wrap: wrap; gap: 6px; }
+.source code { display: block; direction: ltr; text-align: start; color: var(--ink); font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
+.source [data-color] { padding-block: 1px; border-radius: 3px; }
 .play .verdict { margin: 0; }
 
 .pieces { display: grid; gap: 16px; }
@@ -164,26 +159,22 @@ const spoken = useSpoken([fields, full], () => shown.map(({ version, title }) =>
 /* Focus never hides behind the preview. */
 .pieces input, .isolation :deep(.row button) { scroll-margin-block-start: 290px; }
 
-.sources dl { display: grid; gap: 12px; margin: 10px 0 0; }
-.sources dt { color: var(--soft); font-size: 1.125rem; }
-.sources dd { margin: 0; overflow-wrap: anywhere; }
-.sources code { direction: ltr; unicode-bidi: isolate; color: var(--secondary); font-size: 1.0625rem; }
-
 @media (width <= 820px) {
   .fields, .results { grid-template-columns: minmax(0, 1fr); }
   .fields { gap: 10px; }
 }
 
 @media (width <= 640px) {
-  .isolation { gap: 14px; }
+  .isolation { gap: 10px; }
   .examples .row { gap: 6px; }
   .examples button { padding-inline: 8px; font-size: 1.0625rem; }
   .about { margin-block-start: 10px; font-size: 1.125rem; }
   .results { padding-block: 8px; }
-  .results h2 { padding-block-end: 4px; font-size: 1.125rem; }
-  .shown { padding: 5px 12px; font-size: 1.375rem; }
+  .head { padding-block-end: 3px; font-size: 1.125rem; }
+  .results h2 { font-size: inherit; }
+  .shown { padding: 3px 12px; font-size: 1.375rem; }
   .play .orders { padding: 6px 12px; }
-  .more { display: none; }
+  .numbers { display: none; }
   .checks { column-gap: 16px; font-size: 1.125rem; }
 }
 

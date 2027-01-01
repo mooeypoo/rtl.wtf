@@ -261,8 +261,15 @@ test('the isolation tool wraps and isolates each piece', async ({ page }) => {
   await page.getByRole('textbox').first().fill('שלום')
   await page.getByRole('checkbox', { name: 'Parentheses' }).first().check()
   await expect(shown.locator('.shown')).toContainText('(שלום)')
-  await expect(page.locator('[data-source=tagged]')).toHaveText('<span>(piece1)</span> <bdi>(piece2)</bdi> <bdi>piece3</bdi>')
-  await expect(page.locator('[data-source=glued]')).toHaveText('(piece1) (piece2) piece3')
+  const html = version => page.locator(`[data-source=${version}]`)
+  await expect(html('tagged')).toHaveText('<p><span>(שלום)</span> <bdi>(עברית עם אנגלית (english parenthetical))</bdi> <bdi>ויקידאטא Q12345</bdi></p>')
+  await expect(html('glued')).toHaveText('<p>(שלום) (עברית עם אנגלית (english parenthetical)) ויקידאטא Q12345</p>')
+  // It's the HTML that gives this text, and not the text itself.
+  await page.getByRole('textbox').first().fill('a < b & c')
+  await expect(html('glued')).toContainText('(a &lt; b &amp; c)')
+  await expect(result('glued').locator('.shown')).toContainText('(a < b & c)')
+  const written = await html('tagged').innerText()
+  expect(await page.evaluate(h => new DOMParser().parseFromString(h, 'text/html').body.textContent, written)).toBe(await shown.locator('.shown').textContent())
 })
 
 test('the whole sentence comes before its pieces, and stays in view while they change', async ({ page }) => {
