@@ -16,29 +16,6 @@ export const pages = filesIn('rtl')
   .filter(f => f.endsWith('.html'))
   .map(file => ({ file, path: '/' + file.replace(/(^|\/)index\.html$/, '$1') }))
 
-/**
- * Old pages that haven't been moved yet. Links to them are allowed for now.
- * M2 empties this list, and a page that exists has to leave it.
- */
-export const notMovedYet = [
-  '/intro/',
-  '/explained/',
-  '/explained/bidiintro.html',
-  '/explained/tools/multistringisolation.html',
-  '/inthewild/',
-  '/wild/mangled-subject-gmail/',
-  '/wild/mixed-content-terminal/',
-  '/wild/children-1-to-41/',
-  '/talks/',
-  '/talks/2018-08-23-bidi-wat.html',
-  '/talks/2017-10-30-strangeloop.html',
-  '/talks/2016-11-02-linux-conf-au.html',
-  '/talks/2015-11-02-wikimedia.html',
-  '/contact/',
-  '/tags.html',
-  '/config/',
-]
-
 /** Brings each demo into view and waits until it has started, then goes back to the top. */
 export const wake = async (page) => {
   const demos = page.locator('astro-island')

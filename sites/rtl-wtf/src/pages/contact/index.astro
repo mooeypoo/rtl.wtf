@@ -1,0 +1,10 @@
+---
+import { getEntry, render } from 'astro:content'
+import Article from '../../layouts/Article.astro'
+
+const entry = (await getEntry('pages', 'contact'))!
+const { Content, headings } = await render(entry)
+---
+<Article {...entry.data} headings={headings}>
+  <Content />
+</Article>

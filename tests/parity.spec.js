@@ -59,3 +59,10 @@ test('a preview flips to the other preview, and the live site to the live site',
   expect(resolveTwin('rtl', preview('production', 'https://main--rtlwtf.netlify.app'))).toBe('https://ltr.wtf')
   expect(resolveTwin('ltr', {})).toBe('https://rtl.wtf')
 })
+
+test('the flip knows small headings too', async ({ page }) => {
+  await page.goto(`${origins.ltr}/explained/bidiintro.html`)
+  await page.locator('#punctuation-marks').evaluate(el => el.scrollIntoView())
+  await page.locator('.flip').click()
+  await expect(page).toHaveURL(`${origins.rtl}/explained/bidiintro.html#punctuation-marks`)
+})

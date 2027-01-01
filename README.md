@@ -29,7 +29,6 @@ npm run preview      # rtl on localhost:4401, ltr on localhost:4402
 | `sites/rtl-wtf/` | The site. Articles are in `src/content/` |
 | `packages/tokens/` | Colors and fonts |
 | `packages/ui/` | The strip, footer, wordmarks and flip bar |
-| `src/` | The old site's pages that haven't moved yet |
 | `docs/` | Plan, decisions and progress. [Start here](docs/README.md) |
 
 Pages shouldn't ask which site they're on. What may differ is listed in `sites/rtl-wtf/src/site.ts`, and a test fails on anything else.
