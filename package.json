@@ -16,7 +16,7 @@
     "build:ltr": "SITE_DIR=ltr vuepress build src",
     "build:rtl": "SITE_DIR=rtl vuepress build src"
   },
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "devDependencies": {
     "@mdi/font": "^5.9.55",
     "@vuepress/plugin-blog": "^1.9.4",
