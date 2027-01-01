@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content'
 import { conceptGroups } from '../concepts'
 import { addressOf, wildPosts } from '../posts'
+import { topics } from '../play/topics'
 import { description } from '../site'
 
 // A plain list of what's here, for AI assistants. Addresses are rtl.wtf on both sites.
@@ -24,8 +25,7 @@ ${concepts.join('\n')}
 ## Articles and demos
 
 ${articles.join('\n')}
-${line('Playground: mixed text', '/play/', 'Type Hebrew, English and numbers together, and see the order typed next to the order on the screen.')}
-${line('Playground: isolation', '/play/isolation/', 'Combine strings of different directions, with and without <bdi>.')}
+${topics.map(t => line(`Playground: ${t.title}`, t.href, t.about)).join('\n')}
 ${line('RTL Resources', '/explained/', 'Everything above, and good places to read more.')}
 
 ## Real-life examples

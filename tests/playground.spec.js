@@ -685,3 +685,17 @@ test('a flip takes the sign along', async ({ page }) => {
   await expect(page.getByRole('button', { name: '– Long dash' })).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(readings).toEqual(before)
 })
+
+test('the home page, Resources and llms.txt link to every tab', async ({ page, request }) => {
+  await page.goto(`${origins.ltr}/play/`)
+  const tabs = await page.locator('nav.tabs a').evaluateAll(all => all.map(a => a.getAttribute('href')))
+  expect(tabs.length).toBeGreaterThan(3)
+  for (const [path, where] of [['/', '#playground'], ['/explained/', 'article']]) {
+    await page.goto(origins.ltr + path)
+    for (const tab of tabs) await expect(page.locator(`${where} a[href="${tab}"]`), `${path} to ${tab}`).toHaveCount(1)
+  }
+  const list = await (await request.get(`${origins.ltr}/llms.txt`)).text()
+  for (const tab of tabs) expect(list).toContain(`(https://rtl.wtf${tab})`)
+  await page.goto(`${origins.ltr}/explained/bidiintro.html`)
+  await expect(page.locator('article a[href="/play/"]').first()).toBeVisible()
+})
