@@ -190,6 +190,8 @@ Overall "chunk" direction was RTL. Each chunk had its own internal direction. Wh
 
 And that happened exactly the same (only in reverse) in the second textbox. With LTR instead of RTL, and vice versa.
 
+Want to see the chunks for yourself? [Type your own text in the playground](/play/), and it numbers each one and shows you where it went.
+
 ::gif[Nathan Fillion frustrated, giving up]{file=nevermind_nathan_fillion}
 
 I know. I... know.
@@ -220,7 +222,7 @@ Well, this example is exactly the same sentence and sequence of numbers, in the 
 
 The numbers are reversed! The numbers... are... Head spinning yet?
 
-This might be weird, but it makes sense; the spaces are now encapsulated in an RTL text which means they are now RTL. The space in rtl sentences is right-to-left, so the grouping of numbers go from the right and to the left.
+This might be weird, but it makes sense; the spaces are now encapsulated in an RTL text which means they are now RTL. The space in rtl sentences is right-to-left, so the grouping of numbers go from the right and to the left. This happens on real signs, too: [can you tell when this shop is closed?](/play/signs/)
 
 But I think your head isn't spinning fast enough just yet. What would happen if we added spaces inside the number grouping itself? I mean, the numbers are internally LTR, but the space is RTL, so we will add a space to break the group and.. and the group will go... spinning?
 
@@ -322,6 +324,7 @@ _(Thanks MatmaRex for pointing out I should at least mention this difference)_
 ## Useful Links
 
 * [What goes wrong, and how to fix it](/c/): one short page for each problem
+* [The playground](/play/): type your own text, and see what moves
 * [Unicode Bidirectional Algorithm official report](http://www.unicode.org/reports/tr9/)
 * Blast from the 90s #1: [Hebrew/English web fonts for Windows 3.1](https://web.archive.org/web/20160816134741/http://www.rannet.com/help/fonts.html)
 * Blast from the 90s #2: [Tools to write and read Hebrew online](http://www.morim.com/tools.html)

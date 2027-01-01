@@ -1,6 +1,6 @@
 # M4: The playground
 
-**Status:** live since 2027-01-01 with Mixed text, Isolation and Signing up. Signs is next, and then the links from other pages.
+**Status:** live since 2027-01-01 with Mixed text, Isolation, Signing up and Signs. The links from other pages are the last step.
 
 **Goal:** one place to play with mixed-direction text, one topic at a time, with ready-made Hebrew for people who can't type any.
 
@@ -145,7 +145,7 @@ In Chromium and Firefox, 2027-01-01. The browser can tell us where it drew each 
 2. ☑ **Isolation**, and the redirect from the old page.
 3. ☑ **Signing up**.
 4. ☑ **Signs**, which covers [issue 7](https://github.com/mooeypoo/rtl.wtf/issues/7).
-5. Links from the home page, "What is BiDi?" and Resources.
+5. ☑ Links from the home page, "What is BiDi?" and Resources. The playground isn't in the top menu.
 
 Each one is its own pull request, so they can be tried one at a time.
 

@@ -27,6 +27,12 @@
 .demo > a { margin-block-start: auto; font-weight: 700; font-size: 1.2rem; }
 .demo astro-island { display: contents; }
 
+.playground { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px clamp(28px, 6vi, 100px); padding: clamp(48px, 7vi, 100px) var(--pad); }
+.playground h2 { font-size: clamp(2.2rem, 4.4vi, 4.1rem); }
+.playground div p { margin-block-start: 1rem; max-inline-size: 42ch; font-size: 1.25rem; }
+.playground ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; margin: 0; padding: 0; list-style: none; }
+.playground a { display: inline-block; padding-block: 6px; font-weight: 700; font-size: 1.5rem; }
+.playground li p { max-inline-size: 34ch; }
 
 .problems { padding: clamp(48px, 7vi, 100px) var(--pad); background: var(--bg-2); }
 .problems > p { margin-block-start: .8rem; max-inline-size: 55ch; }
@@ -38,6 +44,10 @@
 .wild .credit { color: var(--mute); }
 
 @media (width <= 820px) {
-  .hero, .question, .about, .wild { grid-template-columns: minmax(0, 1fr); }
+  .hero, .question, .about, .playground, .wild { grid-template-columns: minmax(0, 1fr); }
   .demo:nth-child(n) { grid-column: 1 / -1; }
+}
+
+@media (width <= 560px) {
+  .playground ul { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }

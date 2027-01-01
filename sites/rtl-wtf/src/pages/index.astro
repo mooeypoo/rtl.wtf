@@ -11,6 +11,7 @@ import Isolation from '../components/demos/Isolation.vue'
 import MirrorOrNot from '../components/demos/MirrorOrNot.vue'
 import TextBox from '../components/demos/TextBox.vue'
 import Base from '../layouts/Base.astro'
+import { topics } from '../play/topics'
 import { description, isRtl, mark, twinUrl } from '../site'
 import '../styles/demos.css'
 import '../styles/home.css'
@@ -79,7 +80,7 @@ const six = ['bidi.html-dir-lang', 'bidi.code-stays-ltr', 'script.font-coverage'
         <h3>The text box that won't turn around</h3>
         <TextBox client:visible={{ rootMargin: '600px' }} />
         <a href="/c/bidi.dir-auto-on-inputs/">Why this happens, and the fix</a>
-        <a href="/explained/bidiintro.html">Try more text boxes</a>
+        <a href="/play/sign-up/">Try a whole sign-up form</a>
       </section>
       <section class="demo dark" id="chat">
         <h3>Your AI assistant, in Hebrew</h3>
@@ -88,6 +89,11 @@ const six = ['bidi.html-dir-lang', 'bidi.code-stays-ltr', 'script.font-coverage'
         <a href="/c/ai.chat-mixed-direction/">Why this happens, and the fix</a>
       </section>
     </div>
+  </section>
+
+  <section class="playground gold fill" id="playground">
+    <div><h2>Now break your own text</h2><p>The playground shows you what moved, and why. There's Hebrew ready to use, so you don't need to know any.</p></div>
+    <ul>{topics.map(t => <li><a href={t.href}>{t.title}</a><p>{t.about}</p></li>)}</ul>
   </section>
 
   <section class="problems" id="what-goes-wrong">
