@@ -1,0 +1,35 @@
+/* What every topic in the playground shares. */
+.play { display: grid; gap: clamp(28px, 4vi, 44px); font-size: 1.25rem; }
+.play .row { display: flex; flex-wrap: wrap; gap: 8px; min-inline-size: 0; padding: 0; border: 0; }
+.play :is(legend, label) { display: block; padding: 0 0 10px; color: var(--ink); font-weight: 700; }
+.play legend code { color: var(--secondary); }
+.play button { min-block-size: 48px; padding-inline: 16px; border: 2px solid var(--line-strong); border-radius: 8px; background: none; color: var(--ink); font-weight: 700; cursor: pointer; }
+.play button[aria-pressed="true"] { background: var(--ink); color: var(--on-fill); }
+.play .means { margin-inline-start: 6px; color: var(--mute); font-weight: 400; }
+.play button[aria-pressed="true"] .means { color: inherit; }
+.play input[type="text"] { display: block; inline-size: 100%; min-block-size: 56px; padding-inline: 14px; border: 2px solid var(--line-strong); border-radius: 8px; background: #fff; color: #111; }
+.play input:focus-visible { position: relative; }
+
+/* Attached to the bottom of the text it's about. */
+.play .orders { display: grid; gap: 6px; padding: 14px 18px 18px; border: 2px solid var(--line-strong); border-block-start: 0; border-radius: 0 0 8px 8px; background: var(--card-2); }
+.play h2 { margin: 0; color: var(--soft); font-family: var(--text); font-size: 1.0625rem; font-weight: 400; font-stretch: normal; line-height: 1.4; }
+.play .verdict { margin-block-start: 10px; line-height: 1.5; }
+
+/* A piece has the same color and number everywhere on the page. */
+.play [data-color] { background: var(--accent); color: var(--on-fill); }
+.play [data-color="1"] { background: var(--secondary); }
+.play [data-color="2"] { background: var(--primary); }
+.play [data-color="3"] { background: var(--ink); }
+.play .badge { flex: none; display: inline-grid; place-items: center; min-inline-size: 28px; block-size: 28px; padding-inline: 6px; border-radius: 14px; font-size: 1.0625rem; line-height: 1; }
+.play .badge:not([data-color]) { background: var(--on-fill); color: #fff; }
+
+/* The HTML of what's above it. */
+.play .source code { display: block; direction: ltr; text-align: start; color: var(--ink); font-size: 1.0625rem; line-height: 1.5; overflow-wrap: anywhere; }
+.play .source [data-color] { padding-block: 1px; border-radius: 3px; }
+
+/* Measured, and never seen. */
+.play .ruler { inline-size: max-content; font-size: 24px; font-variant-ligatures: none; white-space: pre; }
+
+@media (width <= 640px) {
+  .play button { padding-inline: 12px; }
+}

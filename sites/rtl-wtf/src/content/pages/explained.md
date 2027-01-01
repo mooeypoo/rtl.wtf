@@ -15,7 +15,7 @@ Short pages, one problem each, with examples and fixes: [see all of them](/c/).
 
 ## RTL tools, helpers and demos
 
-- [Multi-string bidirectional isolation](/explained/tools/multistringisolation.html)
+- The playground: [mixed text](/play/), and [isolation](/play/isolation/)
 - [Four small things to break](/#break-something), on the home page
 
 

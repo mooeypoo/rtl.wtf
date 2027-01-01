@@ -1,0 +1,10 @@
+---
+// The biggest difference in the playground is the page itself, so this stands out.
+import { twinUrl } from '../site'
+---
+<p class="flip-it gold fill"><strong><slot /></strong> <a href={twinUrl + Astro.url.pathname} data-flip>Flip the page and compare</a>. Your text comes along.</p>
+
+<style>
+  .flip-it { padding: 14px 18px; border-radius: 8px; font-size: 1.25rem; line-height: 1.5; }
+  .flip-it a { display: inline-block; padding-block: 6px; font-weight: 700; text-decoration: underline; }
+</style>
