@@ -7,6 +7,7 @@ const all = process.env.CI || process.env.ALL_BROWSERS
 
 export default defineConfig({
   testDir: 'tests',
+  globalSetup: './tests/counted.js',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   workers: 4,

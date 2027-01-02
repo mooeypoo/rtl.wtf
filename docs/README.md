@@ -13,6 +13,7 @@
 | [decisions/](decisions/) | Decisions, with the options we turned down and why |
 | [design/m0-directions/](design/m0-directions/README.md) | The clickable mockup, now in round 3, with the earlier rounds |
 | [brand.md](brand.md) | Colors with measured contrast, type, wordmarks, voice |
+| [analytics.md](analytics.md) | What can be counted about visits, and what never is. [How to turn it on](plausible-setup.md) |
 | [registry.md](registry.md) | How the concept registry works, and how to add or approve a concept |
 | [content-inventory.md](content-inventory.md) | Every live URL and where it goes |
 | [later.md](later.md) | Topics to talk through later, with what we know so far |

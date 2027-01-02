@@ -10,6 +10,9 @@ if (dir !== 'rtl' && dir !== 'ltr') {
   throw new Error('Set SITE_DIR to rtl or ltr, or use npm run build:rtl / npm run build:ltr.')
 }
 
+// Visitor statistics, off unless the owner turns them on in Netlify, and never in previews. See docs/analytics.md.
+const counting = process.env.COUNT_VISITS === 'on' && process.env.CONTEXT === 'production'
+
 export default defineConfig({
   site: `https://${dir}.wtf`,
   // Netlify publishes dist/ for both sites. Local checks need both at once, so they set OUT_DIR.
@@ -29,10 +32,12 @@ export default defineConfig({
     }),
   },
   security: {
-    // Pages may only load from, and talk to, our own site: no trackers, no AI calls.
+    // Pages may only load from, and talk to, our own site: no AI calls, and nobody else's scripts.
+    // With statistics on, they may also send a visit to Plausible.
     csp: {
       directives: [
         "default-src 'self'",
+        ...(counting ? ["connect-src 'self' https://plausible.io"] : []),
         "img-src 'self' data:",
         "base-uri 'self'",
         // No page has a form that goes anywhere.
@@ -44,6 +49,7 @@ export default defineConfig({
   vite: {
     define: {
       __SITE_DIR__: JSON.stringify(dir),
+      __COUNT_VISITS__: JSON.stringify(counting),
       __TWIN_URL__: JSON.stringify(resolveTwin(dir, process.env)),
     },
   },
