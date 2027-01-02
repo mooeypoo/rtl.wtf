@@ -10,8 +10,10 @@ if (dir !== 'rtl' && dir !== 'ltr') {
   throw new Error('Set SITE_DIR to rtl or ltr, or use npm run build:rtl / npm run build:ltr.')
 }
 
+// Netlify sets this. Previews and local copies aren't live.
+const live = process.env.CONTEXT === 'production'
 // Visitor statistics, off unless the owner turns them on in Netlify, and never in previews. See docs/analytics.md.
-const counting = process.env.COUNT_VISITS === 'on' && process.env.CONTEXT === 'production'
+const counting = process.env.COUNT_VISITS === 'on' && live
 
 export default defineConfig({
   site: `https://${dir}.wtf`,
@@ -49,6 +51,7 @@ export default defineConfig({
   vite: {
     define: {
       __SITE_DIR__: JSON.stringify(dir),
+      __LIVE__: JSON.stringify(live),
       __COUNT_VISITS__: JSON.stringify(counting),
       __TWIN_URL__: JSON.stringify(resolveTwin(dir, process.env)),
     },

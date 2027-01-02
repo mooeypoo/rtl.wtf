@@ -2,9 +2,12 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
 import { stringify } from 'yaml'
 import { load } from '../packages/registry/check.ts'
+import { readCounted } from './counted.js'
+import { dirs, pages, read } from './pages.js'
 
 const good = {
   id: 'bidi.one', title: 'One', status: 'draft', platforms: ['web'], assumption: 'It is fine.',
@@ -41,3 +44,12 @@ for (const [what, files, says, published] of [
   ['retired with no redirect', { ...one({ status: 'deprecated', replaced_by: 'bidi.two' }), 'bidi/two.md': { ...good, id: 'bidi.two' } }, 'redirect'],
   ['a published ID that disappeared', one({}), 'permanent', ['bidi.one', 'bidi.old']],
 ]) test(`the registry check catches ${what}`, () => expect(check(files, published)).toContain(says))
+
+test('only previews and local copies say that a page is a draft', () => {
+  const notice = 'This page is a draft', concepts = pages.filter(p => p.path.startsWith('/c/'))
+  // The ordinary build isn't live. The counted one is built the way Netlify builds the live sites.
+  const drafts = concepts.filter(({ file }) => read('rtl', file).includes(notice))
+  const sources = load(fileURLToPath(new URL('../packages/registry/concepts', import.meta.url)), [], '').entries.filter(e => e.status === 'draft')
+  expect(drafts).toHaveLength(sources.length)
+  for (const dir of dirs) for (const { file, path } of concepts) expect(readCounted(dir, file).toString(), dir + path).not.toContain(notice)
+})

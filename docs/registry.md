@@ -5,7 +5,7 @@
 - **One Markdown file per concept**, at `packages/registry/concepts/<namespace>/<slug>.md`. Structured fields at the top, the explanation below.
 - **Each one is a page** at `/c/<namespace>.<slug>/`, a line in `llms.txt`, and an entry in `build/registry.json` for the tools to come.
 - **IDs are permanent** once they're in `packages/registry/ids.txt`. To retire a concept, mark it `deprecated` with `replaced_by`, and add a redirect.
-- **Drafts say so on the page.** Moriel reviews the wording before any becomes `stable`.
+- **Drafts say so on previews and local copies**, and never on the live sites. Moriel reviews the wording before any becomes `stable`.
 
 ## Adding a concept
 
