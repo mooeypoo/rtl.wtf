@@ -21,9 +21,12 @@ Do this after moriel.tech and the blog are set up ([steps](https://github.com/mo
    | Name | Steps | What it helps decide |
    |---|---|---|
    | Do people play? | Introduction Viewed → Direction Changed → Example Used → Explanation Viewed | Which step loses people |
+   | Do people try the examples? | Introduction Viewed → Example Used → Explanation Viewed | Many people may try an example without flipping the page first. The funnel above leaves them out |
    | Explanation first | Explanation Viewed → Direction Changed → Example Used | Many people arrive on an explanation from a search, and never see the home page |
    | Do they find Moriel? | Brand Link Visible → Brand Link Clicked | Whether the end of the page does its job |
 
-6. Test it in a private window: open ltr.wtf, press **Flip it!**, use a demo on the home page, and open "Why this happens, and the fix". Each step of the first funnel should go up by one, with **one** visitor.
+   To see how many people used an example and never flipped the page that day, ask Claude to query Plausible: has done `Example Used`, has not done `Direction Changed`.
+
+6. Test it in a private window: open ltr.wtf, press **Flip it!**, use a demo on the home page, and open "Why this happens, and the fix". Each step of the first two funnels should go up by one, with **one** visitor.
 
 **To stop:** delete `COUNT_VISITS` in both Netlify projects and deploy.
