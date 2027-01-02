@@ -37,5 +37,10 @@
     "sharp": "0.35.6",
     "stylelint": "18.3.0",
     "stylelint-plugin-logical-css": "2.1.1"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.0"
   }
 }
