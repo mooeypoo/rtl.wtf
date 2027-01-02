@@ -57,6 +57,13 @@ I'm Moriel Schottlender. My first language is Hebrew, and I've been working on r
 
 This site is part of something bigger that I care about: the guesses that software makes about people. Which way you read is only one of them. I build things about that, and talk and write about it, at [moriel.tech](https://moriel.tech).
 
+### Want me to talk about this?
+
+I give talks about localization, software architecture, and the assumptions we make about the people who use our software.
+
+- [Watch a talk](https://moriel.tech/talks/wait-tahw)
+- [Invite me to speak](https://moriel.tech/speaking)
+
 ## License and sharing
 
 * The content on this website is licensed under Creative Commons [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
