@@ -20,10 +20,13 @@ Do this after moriel.tech and the blog are set up ([steps](https://github.com/mo
 
    | Name | Steps | What it helps decide |
    |---|---|---|
-   | Do people play? | Introduction Viewed → Direction Changed → Example Used → Explanation Viewed | Which step loses people |
-   | Explanation first | Explanation Viewed → Direction Changed → Example Used | Many people arrive on an explanation from a search, and never see the home page |
+   | Do people flip the page? | Introduction Viewed → Direction Changed | Whether the flip gets noticed |
+   | Do people try the examples? | Introduction Viewed → Example Used → Explanation Viewed | Which step loses people, whether they flipped or not |
+   | Explanation first | Explanation Viewed → Example Used | Many people arrive on an explanation from a search, and never see the home page |
    | Do they find Moriel? | Brand Link Visible → Brand Link Clicked | Whether the end of the page does its job |
 
-6. Test it in a private window: open ltr.wtf, press **Flip it!**, use a demo on the home page, and open "Why this happens, and the fix". Each step of the first funnel should go up by one, with **one** visitor.
+   **A flip has to be the last step of a funnel.** Plausible counts somebody who flips as two visitors, one on rtl.wtf and one on ltr.wtf, even though the sites share a property. So it can't tell who used an example after a flip, and the total number of visitors counts people who flip twice.
+
+6. Test it in a private window: open ltr.wtf, press **Flip it!**, use a demo on the home page, and open "Why this happens, and the fix". Expect **two** visitors, one on each hostname. The one on ltr.wtf did both steps of the first funnel, and the one on rtl.wtf did all the steps of the second.
 
 **To stop:** delete `COUNT_VISITS` in both Netlify projects and deploy.
