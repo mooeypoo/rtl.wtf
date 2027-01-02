@@ -49,7 +49,7 @@ const headings = sections.map(([slug, text]) => ({ depth: 2, slug, text }))
 const name = Object.fromEntries(sections)
 ---
 <Article title={title} description={summary} headings={headings} back={{ href: '/c/', text: 'See everything that goes wrong' }}>
-  {status === 'draft' && <p class="box-note">This page is a draft. The wording may still change.</p>}
+  {status === 'draft' && !__LIVE__ && <p class="box-note">This page is a draft. The wording may still change.</p>}
   <p class="summary">{summary}</p>
   {seeIt && <h2 id="see-it">{name['see-it']}</h2>}
   {samples.length > 0 && (
