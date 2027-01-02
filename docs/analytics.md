@@ -6,7 +6,7 @@ rtl.wtf and ltr.wtf can count visits with [Plausible](https://plausible.io), wit
 
 With `COUNT_VISITS` set to `on` in Netlify, the live site counts visits. Without it nothing is counted, Plausible's code isn't downloaded, and the page's security policy doesn't allow sending anything to it. Previews and local copies never count. A change needs a new deploy, and the Privacy page follows it by itself.
 
-Both sites need the same value. They share one property, `rtl.wtf`, because a flip moves people from one to the other. To see one of them, filter by Hostname.
+Both sites need the same value. They share one property, `rtl.wtf`, because a flip moves people from one to the other. To see one of them, filter by Hostname. Plausible still counts somebody who flips as two visitors, one on each site.
 
 ## What's sent
 
